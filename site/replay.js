@@ -6,7 +6,7 @@ function startReplay(run) {
     binance: { title: "Binance trades" },
     files: { title: "Brokerage files" },
     lake: { title: "Landing area" },
-    bronze: { title: "Raw copy", says: "Auto Loader finds the new files in the data lake and copies them into Delta Lake tables, exactly as they came." },
+    bronze: { title: "Raw copy", says: "Auto Loader copies the new files into Delta Lake tables, exactly as they came." },
     market: { title: "Market trades", says: "Apache Spark cleans the trades and adds them up into minute bars." },
     accounts: { title: "Accounts", says: "A Delta Lake MERGE puts account changes back in the right order." },
     orders: { title: "Client orders", says: "Each client order is checked against its account." },
@@ -24,13 +24,13 @@ function startReplay(run) {
     w: 1060, h: 440, bw: 134, bh: 54, across: true,
     at: { binance: [68, 150], files: [68, 280], lake: [262, 215], bronze: [452, 215], market: [640, 120], orders: [640, 215], accounts: [640, 310], fills: [808, 167], positions: [976, 120], ledger: [976, 285] },
     heads: [["Sources", 68, 82], ["Bronze", 452, 82], ["Silver", 724, 82], ["Gold", 976, 82]],
-    frames: [["Azure Data Lake Storage", 180, 2, 878, 436, 262], ["Apache Spark on Azure Databricks, Delta Lake tables", 370, 36, 680, 372, 710]],
+    frames: [["Azure Data Lake Storage", 180, 2, 878, 436, 196, 24], ["Apache Spark on Azure Databricks, Delta Lake tables", 370, 36, 680, 372, 386, 58]],
   };
   const TALL = {
-    w: 340, h: 640, bw: 98, bh: 50, across: false,
+    w: 340, h: 690, bw: 98, bh: 50, across: false,
     at: { binance: [90, 28], files: [250, 28], lake: [170, 138], bronze: [170, 268], market: [62, 372], orders: [170, 372], accounts: [278, 372], fills: [116, 476], positions: [72, 580], ledger: [262, 580] },
     heads: [],
-    frames: [["Azure Data Lake Storage", 1, 76, 338, 562, 170], ["Apache Spark, Delta Lake tables", 7, 192, 326, 438, 170]],
+    frames: [["Azure Data Lake Storage", 1, 76, 338, 612, 14, 677], ["Apache Spark, Delta Lake tables", 7, 192, 326, 458, 18, 639]],
   };
 
   const days = run.batches.filter((b) => !b.batch.endsWith("-late")).sort((a, b) => a.batch.localeCompare(b.batch));
@@ -64,8 +64,8 @@ function startReplay(run) {
     svg.querySelectorAll("g").forEach((g) => g.remove());
     const areas = element("g"), lines = element("g"), dots = element("g"), boxes = element("g");
     svg.append(areas, lines, dots, boxes);
-    for (const [text, x, y, width, height, middle] of frames) {
-      areas.append(element("rect", { class: "area", x, y, width, height, rx: 12 }), element("text", { class: "place", x: middle, y: y + 22, "text-anchor": "middle" }, text));
+    for (const [text, x, y, width, height, left, base] of frames) {
+      areas.append(element("rect", { class: "area", x, y, width, height, rx: 12 }), element("text", { class: "place", x: left, y: base }, text));
     }
     parts = { nodes: {}, edges: [] };
     for (const [text, x, y] of heads) boxes.append(element("text", { class: "layer", x, y, "text-anchor": "middle" }, text));
