@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 import tempfile
 import time
 from datetime import date
@@ -9,15 +10,22 @@ from pathlib import Path
 
 from pyspark.sql import functions as F
 
-from brokerage import binance, bronze, checker, generator, market
-from brokerage.lakehouse import TABLES, Lakehouse
+from brokerage import accounts, binance, bronze, checker, generator, market, synthetic, truth
+from brokerage.lakehouse import SOURCES, TABLES, Lakehouse
 
 
 class Run:
     """Every day can be a separate process: what a batch did is kept in files, not in memory."""
 
-    def __init__(self, lake: Lakehouse, pairs: list[str], market_url: str = binance.PUBLIC_URL):
-        self.lake, self.pairs, self.market_url = lake, pairs, market_url
+    def __init__(
+        self,
+        lake: Lakehouse,
+        pairs: list[str],
+        brokerage: Path,
+        market_url: str = binance.PUBLIC_URL,
+    ):
+        """`brokerage` holds the generator's files and the Truth file."""
+        self.lake, self.pairs, self.brokerage, self.market_url = lake, pairs, brokerage, market_url
         lake.create_tables()
 
     def land_market_trades(self, batch_id: str, day: date, pairs: list[str] | None = None) -> None:
@@ -29,11 +37,23 @@ class Run:
             reference = self.lake.files / "reference" / "bars"
             binance.fetch(self.market_url, binance.bars_file(pair, day), reference)
 
+    def land_brokerage(self, batch_id: str) -> None:
+        for file in (self.brokerage / "sources").glob(f"*/{batch_id}.jsonl"):
+            folder = self.lake.landing(file.parent.name)
+            shutil.copyfile(file, folder / f"_{file.name}")
+            (folder / f"_{file.name}").rename(folder / file.name)
+
     def process(self, batch_id: str) -> None:
         """Process whatever has landed since the last batch."""
+
+        def load_bronze():
+            for source in SOURCES:
+                bronze.ingest(self.lake, source, batch_id)
+
         steps = {
-            "bronze": lambda: bronze.ingest(self.lake, "market_trades", batch_id),
+            "bronze": load_bronze,
             "market": lambda: market.process_market_trades(self.lake, batch_id),
+            "accounts": lambda: accounts.process_account_changes(self.lake, batch_id),
         }
         seconds = {}
         for name, step in steps.items():
@@ -44,6 +64,7 @@ class Run:
 
     def day(self, day: date) -> None:
         self.land_market_trades(str(day), day)
+        self.land_brokerage(str(day))
         self.process(str(day))
 
     def _log(self, kind: str, name: str, entry: dict) -> None:
@@ -74,7 +95,6 @@ class Run:
             .where("count > 1")
             .count()
         )
-        quarantine = lake.table("silver.quarantine").groupBy("source", "reason").count().collect()
         return {
             "version": checker.VERSION,
             "files": self._logged("landed"),
@@ -93,7 +113,7 @@ class Run:
                     for r in trades.join(bars, "pair", "full").collect()
                 },
             },
-            "quarantine": {f"{r.source}/{r.reason}": r["count"] for r in quarantine},
+            "truth": truth.compare(lake, self.brokerage / "truth"),
         }
 
 
@@ -116,7 +136,8 @@ def main() -> None:
                 trades = generator.market_trades(pair, day, args.trades)
                 generator.write_binance_file(root / "binance", pair, day, trades)
         lake = Lakehouse(spark, "spark_catalog", root / "files")
-        run = Run(lake, pairs, (root / "binance").as_uri())
+        synthetic.simulate(days, synthetic.TINY).write(root / "brokerage")
+        run = Run(lake, pairs, root / "brokerage", (root / "binance").as_uri())
         for day in days:
             print(f"Processing {day}", flush=True)
             run.day(day)

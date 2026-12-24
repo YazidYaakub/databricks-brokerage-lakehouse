@@ -9,7 +9,7 @@ FILE_NAME = r"([A-Z0-9]+)-trades-(\d{4}-\d{2}-\d{2})"
 
 
 def process_market_trades(lake: Lakehouse, batch_id: str) -> None:
-    landed = lake.table("bronze.market_trades").where(F.col("batch_id") == batch_id)
+    landed = lake.landed("market_trades", batch_id)
     affected = (
         landed.select("source_file")
         .distinct()
@@ -24,11 +24,7 @@ def process_market_trades(lake: Lakehouse, batch_id: str) -> None:
     pairs, days = sql_list(r.pair for r in affected), sql_list(r.day for r in affected)
 
     parsed = _parse(landed)
-    lake.replace(
-        "silver.quarantine",
-        parsed.where("reason IS NOT NULL").withColumn("source", F.lit("market_trades")),
-        f"source = 'market_trades' AND batch_id = '{batch_id}'",
-    )
+    lake.quarantine("market_trades", batch_id, parsed.where("reason IS NOT NULL"))
 
     parsed.where("reason IS NULL").dropDuplicates(["pair", "trade_id"]).createOrReplaceTempView(
         "new_market_trades"

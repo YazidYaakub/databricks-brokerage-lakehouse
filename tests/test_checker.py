@@ -19,7 +19,7 @@ GOOD = {
             "BTCUSDT": {"trades": 5, "bar_trades": 5, "quantity": "1.50", "bar_quantity": "1.5"}
         },
     },
-    "quarantine": {},
+    "truth": {t: {"compared": 3, "different": 0} for t in checker.TRUTH_TABLES},
 }  # fmt: skip
 
 
@@ -75,3 +75,18 @@ def test_bars_missing_trades_fail(results):
 def test_bar_quantity_that_differs_fails(results):
     results["market"]["pairs"]["BTCUSDT"]["bar_quantity"] = "1.4"
     expect(results, "Minute bar quantity 1.4")
+
+
+def test_table_that_differs_from_the_truth_file_fails(results):
+    results["truth"]["accounts"]["different"] = 1
+    expect(results, "accounts: 1 of 3 rows differ")
+
+
+def test_table_not_compared_with_the_truth_file_fails(results):
+    del results["truth"]["accounts"]
+    expect(results, "accounts: not compared")
+
+
+def test_empty_comparison_fails(results):
+    results["truth"]["accounts"]["compared"] = 0
+    expect(results, "accounts: nothing to compare")

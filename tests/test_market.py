@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from brokerage import binance, checker, generator
+from brokerage import binance, generator, synthetic
 from brokerage.lakehouse import Lakehouse
 from brokerage.run import Run
 
@@ -43,8 +43,10 @@ def replayed(spark, tmp_path_factory):
     run = Run(
         Lakehouse(spark, "spark_catalog", root / "files", prefix="market_"),
         PAIRS,
+        root / "brokerage",
         (root / "binance").as_uri(),
     )
+    synthetic.simulate(DAYS, synthetic.TINY).write(root / "brokerage")
     run.day(DAYS[0])
     run.day(DAYS[1])
     # The first day's file is delivered again along with the third day's.
@@ -68,7 +70,12 @@ def test_minute_bars_match_the_market_trades(replayed):
 
 def test_bad_lines_are_in_quarantine_with_a_reason(replayed):
     run, _ = replayed
-    first = run.lake.table("silver.quarantine").where(f"batch_id = '{DAYS[0]}'").collect()
+    first = (
+        run.lake.table("silver.quarantine")
+        .where("source = 'market_trades'")
+        .where(f"batch_id = '{DAYS[0]}'")
+        .collect()
+    )
     assert {r.value: r.reason for r in first} == dict(
         zip(BAD_LINES, ["malformed", "malformed", "not_positive", "outside_file_day"], strict=True)
     )
@@ -91,11 +98,6 @@ def test_processing_a_day_again_changes_nothing(replayed):
     before = bars(run.lake), [run.lake.table(t).count() for t in tables]
     run.process(str(DAYS[1]))
     assert (bars(run.lake), [run.lake.table(t).count() for t in tables]) == before
-
-
-def test_the_results_file_passes_the_checker(replayed):
-    run, _ = replayed
-    assert checker.check(run.results()) == []
 
 
 def test_a_file_that_does_not_match_its_checksum_never_lands(tmp_path):

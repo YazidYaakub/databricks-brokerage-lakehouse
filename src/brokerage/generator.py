@@ -18,7 +18,7 @@ START_PRICES = {"BTCUSDT": Decimal("60000"), "DOGEUSDT": Decimal("0.075")}
 def market_trades(pair: str, day: date, count: int, seed: int = 1) -> list[tuple]:
     """(id, price, quantity, time in microseconds) in the order Binance would list them."""
     rng = random.Random(f"{seed}-{pair}-{day}")
-    midnight = _midnight(day)
+    start = midnight(day)
     times = sorted(rng.randrange(DAY) for _ in range(count))
     first_id = day.toordinal() * 1_000_000
     tick = START_PRICES[pair] / 10_000
@@ -27,7 +27,7 @@ def market_trades(pair: str, day: date, count: int, seed: int = 1) -> list[tuple
     for i, t in enumerate(times):
         price = max(tick, price + tick * rng.randint(-5, 5))
         quantity = Decimal(rng.randint(1, 500_000)) / 100
-        trades.append((first_id + i, price, quantity, midnight + t))
+        trades.append((first_id + i, price, quantity, start + t))
     return trades
 
 
@@ -38,11 +38,11 @@ def write_binance_file(
     lines = [f"{i},{p:.8f},{q:.8f},{p * q:.8f},{t},True,True" for i, p, q, t in trades]
     _write_zip(root, trades_file(pair, day), [*lines, *extra_lines])
 
-    midnight = _midnight(day)
+    first = midnight(day)
     bars = minute_bars(trades)
     last_price = trades[0][1]
     lines = []
-    for start in range(midnight, midnight + DAY, MINUTE):
+    for start in range(first, first + DAY, MINUTE):
         # Binance lists quiet minutes too, with no quantity.
         o, h, lo, c, q, n = bars.get(start, (*[last_price] * 4, Decimal(0), 0))
         last_price = c
@@ -72,7 +72,7 @@ def _write_zip(root: Path, file: str, lines: list[str]) -> None:
     path.with_name(f"{name}.zip.CHECKSUM").write_text(f"{digest}  {name}.zip\n")
 
 
-def _midnight(day: date) -> int:
+def midnight(day: date) -> int:
     return int(datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp()) * 1_000_000
 
 
