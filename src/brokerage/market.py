@@ -1,5 +1,8 @@
 """Market trades: Bronze to Silver, then Minute bars."""
 
+import re
+from collections import defaultdict
+
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
@@ -10,18 +13,10 @@ FILE_NAME = r"([A-Z0-9]+)-trades-(\d{4}-\d{2}-\d{2})"
 
 def process_market_trades(lake: Lakehouse, batch_id: str) -> None:
     landed = lake.landed("market_trades", batch_id)
-    affected = (
-        landed.select("source_file")
-        .distinct()
-        .select(
-            F.regexp_extract("source_file", FILE_NAME, 1).alias("pair"),
-            F.regexp_extract("source_file", FILE_NAME, 2).alias("day"),
-        )
-        .collect()
-    )
-    if not affected:
+    by_day = pairs_by_day(lake, batch_id)
+    if not by_day:
         return
-    pairs, days = sql_list(r.pair for r in affected), sql_list(r.day for r in affected)
+    days, pairs = sql_list(by_day), sql_list(p for ps in by_day.values() for p in ps)
 
     parsed = _parse(landed)
     lake.quarantine("market_trades", batch_id, parsed.where("reason IS NOT NULL"))
@@ -51,6 +46,16 @@ def process_market_trades(lake: Lakehouse, batch_id: str) -> None:
         bars.withColumns({"open": F.col("first_trade.price"), "close": F.col("last_trade.price")}),
         where,
     )
+
+
+def pairs_by_day(lake: Lakehouse, batch_id: str) -> dict[str, list[str]]:
+    """Which days and Trading pairs a batch brought Market trades for, from its file names."""
+    files = lake.landed("market_trades", batch_id).select("source_file").distinct().collect()
+    by_day = defaultdict(list)
+    for f in files:
+        pair, day = re.search(FILE_NAME, f.source_file).groups()
+        by_day[day].append(pair)
+    return dict(by_day)
 
 
 def _parse(landed: DataFrame) -> DataFrame:

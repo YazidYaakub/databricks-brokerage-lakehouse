@@ -6,14 +6,22 @@ from decimal import Decimal
 from pathlib import Path
 
 VERSION = 1
-TRUTH_TABLES = ("accounts", "account_history", "quarantine")
+TRUTH_TABLES = ("accounts", "account_history", "client_orders", "quarantine")
+
+FILL_FACTS = {
+    "too_early": "Fills are from before their Client order",
+    "reference_too_late": "reference prices are from after their Client order",
+    "skipped_a_trade": "Fills skipped an earlier Market trade",
+    "not_a_market_trade": "Fills do not match a Market trade",
+    "unfilled_with_a_later_trade": "Client orders are unfilled although a later trade exists",
+}
 
 
 def check(results: dict) -> list[str]:
     """Every problem found, or an empty list."""
     if results.get("version") != VERSION:
         return [f"results file version {results.get('version')}, expected {VERSION}"]
-    return [*_files(results), *_market(results), *_truth(results)]
+    return [*_files(results), *_market(results), *_fills(results), *_truth(results)]
 
 
 def _files(results: dict) -> list[str]:
@@ -49,6 +57,22 @@ def _market(results: dict) -> list[str]:
             problems.append(
                 f"{pair}: Minute bar quantity {m['bar_quantity']}, Silver has {m['quantity']}"
             )
+    return problems
+
+
+def _fills(results: dict) -> list[str]:
+    f = results["fills"]
+    problems = []
+    if not f["filled"]:
+        problems.append("no Client orders filled")
+    if f["filled"] + f["unfilled"] != f["accepted"]:
+        problems.append(
+            f"{f['accepted']} Client orders accepted, but {f['filled']} filled "
+            f"and {f['unfilled']} unfilled"
+        )
+    for fact, meaning in FILL_FACTS.items():
+        if f[fact]:
+            problems.append(f"{f[fact]} {meaning}")
     return problems
 
 

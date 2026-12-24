@@ -19,6 +19,8 @@ GOOD = {
             "BTCUSDT": {"trades": 5, "bar_trades": 5, "quantity": "1.50", "bar_quantity": "1.5"}
         },
     },
+    "fills": {"accepted": 5, "filled": 4, "unfilled": 1, "no_reference": 0,
+              **dict.fromkeys(checker.FILL_FACTS, 0)},
     "truth": {t: {"compared": 3, "different": 0} for t in checker.TRUTH_TABLES},
 }  # fmt: skip
 
@@ -90,3 +92,14 @@ def test_table_not_compared_with_the_truth_file_fails(results):
 def test_empty_comparison_fails(results):
     results["truth"]["accounts"]["compared"] = 0
     expect(results, "accounts: nothing to compare")
+
+
+@pytest.mark.parametrize("fact", checker.FILL_FACTS)
+def test_wrong_fills_fail(results, fact):
+    results["fills"][fact] = 2
+    expect(results, f"2 {checker.FILL_FACTS[fact]}")
+
+
+def test_missing_fill_fails(results):
+    results["fills"]["filled"] = 3
+    expect(results, "5 Client orders accepted, but 3 filled and 1 unfilled")

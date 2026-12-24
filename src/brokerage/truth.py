@@ -22,6 +22,13 @@ def compare(lake: Lakehouse, truth: Path) -> dict:
             ),
             f"{account}, sequence BIGINT, valid_from_us BIGINT, valid_to_us BIGINT",
         ),
+        "client_orders": (
+            lake.table("silver.client_orders")
+            .where("rejected IS NULL")
+            .withColumn("placed_at_us", F.unix_micros("placed_at")),
+            "order_id STRING, account_id STRING, pair STRING, side STRING, "
+            "quantity DECIMAL(18,8), placed_at_us BIGINT",
+        ),
         "quarantine": (
             lake.table("silver.quarantine")
             .groupBy("source", "reason")
@@ -30,9 +37,17 @@ def compare(lake: Lakehouse, truth: Path) -> dict:
         ),
     }
     return {
-        table: _compare(ours, lake.spark.read.schema(schema).json(str(truth / f"{table}.jsonl")))
+        table: _compare(ours, _read(lake, truth / f"{table}.jsonl", schema))
         for table, (ours, schema) in produced.items()
     }
+
+
+def _read(lake: Lakehouse, path: Path, schema: str) -> DataFrame:
+    # Quantities are written as text, so that they are never floating point.
+    text = lake.spark.read.schema(schema.replace("DECIMAL(18,8)", "STRING")).json(str(path))
+    if "DECIMAL" in schema:
+        text = text.withColumn("quantity", F.col("quantity").cast("decimal(18,8)"))
+    return text
 
 
 def _compare(ours: DataFrame, expected: DataFrame) -> dict:
