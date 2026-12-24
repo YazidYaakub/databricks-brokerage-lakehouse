@@ -4,6 +4,16 @@ The back office of a crypto brokerage, built in plain PySpark on Azure Databrick
 
 This is a demo project, not something that has run in production.
 
+[![The recorded month playing: files land in Azure Data Lake Storage, Apache Spark on Azure Databricks turns them into Bronze, Silver and Gold tables day by day, and the numbers for 10 November correct themselves when its missing files arrive.](docs/replay.gif)](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)
+
+## Watch it run
+
+**[Open the replay](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)**. The animation above is a recording of it. The page plays the month in about a minute, and you can pause it or drag to any day: each day's files moving through the pipeline, the files that go missing on 10 November, and the numbers correcting themselves when they arrive. Every number comes from [the recording](results/run.json), and the results of all the checks are below it.
+
+## What it does
+
+A Run replays the days of a month one at a time, as a daily job would. Each day's files land, and only those files are read. The recorded Run covers all of November 2026: 278 million trades in 10 trading pairs, in 1 hour 39 minutes of job time.
+
 ```mermaid
 flowchart TB
   binance[Binance trades<br>real]
@@ -31,14 +41,6 @@ flowchart TB
 ```
 
 Bronze, Silver and Gold are Delta Lake tables, stored in the same data lake.
-
-## Watch it run
-
-**[Open the replay](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)**. It starts by itself and plays a recorded month in about a minute: each day's files moving through the pipeline, the files that go missing on 10 November, and the numbers correcting themselves when they arrive. Every number comes from [the recording](results/run.json), and the results of all the checks are below it.
-
-## What it does
-
-A Run replays the days of a month one at a time, as a daily job would. Each day's files land, and only those files are read. The recorded Run covers all of November 2026: 278 million trades in 10 trading pairs, in 1 hour 39 minutes of job time.
 
 | Problem in the source data | What the pipeline does |
 |---|---|
