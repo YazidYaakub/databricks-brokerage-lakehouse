@@ -79,6 +79,15 @@ TABLES = {
         """,
         None,
     ),
+    # `profit` is the change in value since the day before, minus the net cost of the day's
+    # buys and sells.
+    "gold.positions": (
+        """
+        account_id STRING, pair STRING, day DATE, quantity DECIMAL(18,8), close DECIMAL(18,8),
+        value DECIMAL(28,8), net_cost DECIMAL(28,8), profit DECIMAL(28,8)
+        """,
+        "day",
+    ),
 }
 
 
