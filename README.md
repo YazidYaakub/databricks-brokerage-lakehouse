@@ -6,7 +6,7 @@
 
 ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&logoColor=white)
 ![Databricks](https://img.shields.io/badge/Databricks-FF3621?logo=databricks&logoColor=white)
-![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4?logo=delta&logoColor=white)
+![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4)
 ![Azure Data Lake Storage](https://img.shields.io/badge/Azure%20Data%20Lake%20Storage-0078D4)
 ![Unity Catalog](https://img.shields.io/badge/Unity%20Catalog-1B3139)
 ![Terraform](https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white)
