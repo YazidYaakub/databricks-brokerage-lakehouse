@@ -8,17 +8,15 @@ This is a demo project, not something that has run in production.
 flowchart TB
   binance[Binance trades<br>real]
   brokerage[Brokerage files<br>synthetic]
+  landing[(Azure Data Lake Storage<br>files as delivered)]
 
-  subgraph lake [Azure Data Lake Storage Gen2]
-    landing[(Landing area<br>files as delivered)]
-    subgraph spark [Delta Lake tables, processed by Apache Spark on Azure Databricks]
-      direction LR
-      bronze[(Bronze<br>every record<br>as it landed)]
-      silver[(Silver<br>trades, accounts,<br>orders, fills)]
-      gold[(Gold<br>positions, minute bars,<br>bank differences)]
-      bronze e4@-->|PySpark, MERGE| silver
-      silver e5@-->|PySpark| gold
-    end
+  subgraph spark [Apache Spark on Azure Databricks]
+    direction LR
+    bronze[(Bronze<br>every record<br>as it landed)]
+    silver[(Silver<br>trades, accounts,<br>orders, fills)]
+    gold[(Gold<br>positions, minute bars,<br>bank differences)]
+    bronze e4@-->|PySpark, MERGE| silver
+    silver e5@-->|PySpark| gold
   end
 
   binance e1@--> landing
@@ -31,6 +29,8 @@ flowchart TB
   e4@{ animation: fast }
   e5@{ animation: fast }
 ```
+
+Bronze, Silver and Gold are Delta Lake tables, stored in the same data lake.
 
 ## Watch it run
 
