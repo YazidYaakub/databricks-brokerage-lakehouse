@@ -1,5 +1,6 @@
 """Compare the tables with the Truth file, row by row."""
 
+import re
 from pathlib import Path
 
 from pyspark.sql import DataFrame
@@ -32,6 +33,15 @@ def compare(lake: Lakehouse, truth: Path) -> dict:
         "holdings": (
             _holdings(lake),
             "account_id STRING, pair STRING, quantity DECIMAL(18,8)",
+        ),
+        "cash_entries": (
+            lake.table("silver.ledger").where("kind != 'fill'"),
+            "entry_id STRING, movement_id STRING, book STRING, account_id STRING, "
+            "amount DECIMAL(28,8)",
+        ),
+        "breaks": (
+            lake.table("gold.breaks").withColumn("closed", F.col("closed_by").isNotNull()),
+            "reference STRING, type STRING, difference DECIMAL(28,8), closed BOOLEAN",
         ),
         "quarantine": (
             lake.table("silver.quarantine")
@@ -69,11 +79,12 @@ def _holdings(lake: Lakehouse) -> DataFrame:
 
 
 def _read(lake: Lakehouse, path: Path, schema: str) -> DataFrame:
-    # Quantities are written as text, so that they are never floating point.
-    text = lake.spark.read.schema(schema.replace("DECIMAL(18,8)", "STRING")).json(str(path))
-    if "DECIMAL" in schema:
-        text = text.withColumn("quantity", F.col("quantity").cast("decimal(18,8)"))
-    return text
+    """Numbers with decimals are written as text, so that they are never floating point."""
+    as_text = re.sub(r"DECIMAL\(\d+,\d+\)", "STRING", schema)
+    rows = lake.spark.read.schema(as_text).json(str(path))
+    for column, kind in re.findall(r"(\w+) (DECIMAL\(\d+,\d+\))", schema):
+        rows = rows.withColumn(column, F.col(column).cast(kind))
+    return rows
 
 
 def _compare(ours: DataFrame, expected: DataFrame) -> dict:

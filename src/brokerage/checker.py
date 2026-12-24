@@ -6,7 +6,15 @@ from decimal import Decimal
 from pathlib import Path
 
 VERSION = 1
-TRUTH_TABLES = ("accounts", "account_history", "client_orders", "holdings", "quarantine")
+TRUTH_TABLES = (
+    "accounts",
+    "account_history",
+    "client_orders",
+    "holdings",
+    "cash_entries",
+    "breaks",
+    "quarantine",
+)
 
 FILL_FACTS = {
     "too_early": "Fills are from before their Client order",
@@ -28,6 +36,7 @@ def check(results: dict) -> list[str]:
         *_market(results),
         *_fills(results),
         *_positions(results),
+        *_ledger(results),
         *_truth(results),
     ]
 
@@ -97,6 +106,33 @@ def _positions(results: dict) -> list[str]:
     if Decimal(p["profit"]) != expected:
         problems.append(
             f"daily profits add up to {p['profit']}, but final value less net cost is {expected}"
+        )
+    return problems
+
+
+def _ledger(results: dict) -> list[str]:
+    ledger = results["ledger"]
+    books = {name: Decimal(total) for name, total in ledger["books"].items()}
+    problems = []
+    if set(books) != {"bank", "customers", "market"}:
+        return [f"the Ledger has entries for {sorted(books)} only"]
+    if sum(books.values()):
+        problems.append(f"the Ledger adds up to {sum(books.values())}, not zero")
+    if ledger["unbalanced_movements"]:
+        problems.append(f"{ledger['unbalanced_movements']} cash movements do not balance")
+    if ledger["misbooked_fill_entries"]:
+        problems.append(
+            f"{ledger['misbooked_fill_entries']} Ledger entries are missing or extra for Fills"
+        )
+    cost = Decimal(results["positions"]["net_cost"])
+    if books["market"] != -cost:
+        problems.append(
+            f"the Ledger shows {-books['market']} paid to the market, Positions cost {cost}"
+        )
+    gap = Decimal(ledger["statement_total"]) - books["bank"]
+    if gap != Decimal(ledger["open_break_total"]):
+        problems.append(
+            f"bank and Ledger differ by {gap}, open Breaks explain {ledger['open_break_total']}"
         )
     return problems
 

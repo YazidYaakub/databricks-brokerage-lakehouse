@@ -6,17 +6,28 @@ from pathlib import Path
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
+# Wide enough for any total here, with room to subtract without Spark rounding the result.
+MONEY = "decimal(28,8)"
+
 BRONZE = """
     value STRING, source_file STRING, batch_id STRING, loaded_at TIMESTAMP
 """
 
-SOURCES = ("market_trades", "account_changes", "client_orders")
+SOURCES = (
+    "market_trades",
+    "account_changes",
+    "client_orders",
+    "ledger_entries",
+    "statement_lines",
+)
 
 # table -> (columns, partition column)
 TABLES = {
     "bronze.market_trades": (BRONZE, "batch_id"),
     "bronze.account_changes": (BRONZE, "batch_id"),
     "bronze.client_orders": (BRONZE, "batch_id"),
+    "bronze.ledger_entries": (BRONZE, "batch_id"),
+    "bronze.statement_lines": (BRONZE, "batch_id"),
     "silver.market_trades": (
         """
         pair STRING, trade_id BIGINT, price DECIMAL(18,8), quantity DECIMAL(18,8),
@@ -68,6 +79,21 @@ TABLES = {
         """,
         None,
     ),
+    # A debit is positive, a credit negative. `pair` is empty for deposits and withdrawals.
+    "silver.ledger": (
+        """
+        entry_id STRING, movement_id STRING, kind STRING, book STRING, account_id STRING,
+        pair STRING, amount DECIMAL(28,8), booked_at TIMESTAMP, booked_date DATE
+        """,
+        "booked_date",
+    ),
+    "silver.statement_lines": (
+        """
+        line_id STRING, reference STRING, amount DECIMAL(28,8), statement_date DATE,
+        batch_id STRING
+        """,
+        None,
+    ),
     "silver.quarantine": (
         "source STRING, reason STRING, value STRING, source_file STRING, batch_id STRING",
         None,
@@ -87,6 +113,14 @@ TABLES = {
         value DECIMAL(28,8), net_cost DECIMAL(28,8), profit DECIMAL(28,8)
         """,
         "day",
+    ),
+    # `opened_by` and `closed_by` are the batches that found the Break and resolved it.
+    "gold.breaks": (
+        """
+        day DATE, reference STRING, type STRING, ledger_amount DECIMAL(28,8),
+        bank_amount DECIMAL(28,8), difference DECIMAL(28,8), opened_by STRING, closed_by STRING
+        """,
+        None,
     ),
 }
 

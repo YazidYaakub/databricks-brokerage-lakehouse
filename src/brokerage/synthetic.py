@@ -28,10 +28,11 @@ class Size:
     updated: int  # per day
     closed: int  # per day
     orders: int  # per day
+    movements: int  # deposits and withdrawals per day
 
 
-FULL = Size(accounts=20_000, opened=200, updated=1_000, closed=100, orders=50_000)
-TINY = Size(accounts=30, opened=4, updated=10, closed=3, orders=60)
+FULL = Size(accounts=20_000, opened=200, updated=1_000, closed=100, orders=50_000, movements=2_000)
+TINY = Size(accounts=30, opened=4, updated=10, closed=3, orders=60, movements=20)
 
 
 @dataclass
@@ -61,6 +62,7 @@ def simulate(days: list[date], pairs: list[str], size: Size, seed: int = 1) -> B
     _deliver_account_changes(brokerage, days, changes, random.Random(f"{seed}-delivery"))
     orders = _client_orders(days, pairs, size, changes, random.Random(f"{seed}-orders"))
     _deliver_client_orders(brokerage, days, orders, random.Random(f"{seed}-order-delivery"))
+    _cash(brokerage, days, size, changes, random.Random(f"{seed}-cash"))
     return brokerage
 
 
@@ -290,6 +292,122 @@ def _deliver_client_orders(
             if lines:
                 brokerage.quarantined["client_orders", reason] += len(lines)
         rng.shuffle(files[batch])
+
+
+def _cash(
+    brokerage: Brokerage, days: list[date], size: Size, changes: list[dict], rng: random.Random
+) -> None:
+    """Deposits and withdrawals in the Ledger, and the bank's statement of the same payments."""
+    entries, lines = brokerage.files["ledger_entries"], brokerage.files["statement_lines"]
+    truth = brokerage.truth
+    ids = [c["after"]["account_id"] for c in changes if c["op"] == "c"]
+    batches = [str(d) for d in days]
+    line_numbers = itertools.count(1)
+
+    def book(batch: str, reference: str, account: str, amount: Decimal, at: int) -> None:
+        for name, signed in (("bank", amount), ("customers", -amount)):
+            entry = {
+                "entry_id": f"{reference}-{name}",
+                "movement_id": reference,
+                "book": name,
+                "account_id": account,
+            }
+            line = json.dumps(
+                {
+                    **entry,
+                    "kind": "deposit" if amount > 0 else "withdrawal",
+                    "direction": "DEBIT" if signed > 0 else "CREDIT",
+                    "amount": f"{abs(signed):f}",
+                    "booked_at_us": at,
+                }
+            )
+            entries[batch].append(line)
+            if rng.random() < 0.02:
+                entries[batch].append(line)
+            truth["cash_entries"].append({**entry, "amount": f"{signed:f}"})
+
+    def state(batch: str, reference: str, amount: Decimal) -> None:
+        line = {
+            "line_id": f"S{next(line_numbers):07d}",
+            "reference": reference,
+            "amount": f"{amount:f}",
+            "statement_date": batch,
+        }
+        lines[batch].append(json.dumps(line))
+        if rng.random() < 0.02:
+            lines[batch].append(json.dumps(line))
+
+    def expect(reference: str, kind: str, difference: Decimal, closed: bool) -> None:
+        row = {"reference": reference, "type": kind, "difference": f"{difference:f}"}
+        truth["breaks"].append({**row, "closed": closed})
+
+    for i, (day, batch) in enumerate(zip(days, batches, strict=True)):
+        following = batches[i + 1] if i + 1 < len(batches) else None
+        problems = ["bank_late", "bank_never", "ledger_late", "ledger_never", "wrong", "twice"]
+        for n in range(size.movements):
+            reference = f"P{i:02d}{n:05d}"
+            account = rng.choice(ids)
+            at = midnight(day) + rng.randrange(DAY)
+            amount = Decimal(rng.randint(1_000, 500_000)) / 100
+            if rng.random() < 0.3:
+                amount = -(amount / 10).quantize(Decimal("0.01"))
+            # One of each problem every day, and a few more.
+            if n < len(problems):
+                problem = problems[n]
+            else:
+                problem = rng.choice(problems) if rng.random() < 0.02 else None
+
+            if problem == "ledger_late" and following:
+                book(following, reference, account, amount, at)
+                expect(reference, "missing_from_ledger", amount, closed=True)
+            elif problem in ("ledger_late", "ledger_never"):
+                expect(reference, "missing_from_ledger", amount, closed=False)
+            else:
+                book(batch, reference, account, amount, at)
+
+            if problem == "bank_late" and following:
+                state(following, reference, amount)
+                expect(reference, "missing_from_bank", -amount, closed=True)
+            elif problem in ("bank_late", "bank_never"):
+                expect(reference, "missing_from_bank", -amount, closed=False)
+            elif problem == "wrong":
+                state(batch, reference, amount + 1)
+                expect(reference, "amount_differs", Decimal(1), closed=False)
+            else:
+                state(batch, reference, amount)
+            if problem == "twice":
+                state(batch, reference, amount)
+                expect(reference, "duplicate_statement_line", amount, closed=False)
+
+        uneven = {"movement_id": f"X{i}", "kind": "deposit", "account_id": "A000001"}
+        uneven["booked_at_us"] = midnight(day)
+        entries[batch] += [
+            '{"entry_id": "X',
+            json.dumps(
+                {
+                    **uneven,
+                    "entry_id": f"X{i}-bank",
+                    "book": "bank",
+                    "direction": "DEBIT",
+                    "amount": "10.00",
+                }
+            ),
+            json.dumps(
+                {
+                    **uneven,
+                    "entry_id": f"X{i}-customers",
+                    "book": "customers",
+                    "direction": "CREDIT",
+                    "amount": "9.00",
+                }
+            ),
+        ]
+        lines[batch].append(json.dumps({"line_id": f"Y{i}", "amount": "ten"}))
+        brokerage.quarantined["ledger_entries", "malformed"] += 1
+        brokerage.quarantined["ledger_entries", "unbalanced"] += 2
+        brokerage.quarantined["statement_lines", "malformed"] += 1
+        rng.shuffle(entries[batch])
+        rng.shuffle(lines[batch])
 
 
 def _round(quantity: Decimal) -> Decimal:

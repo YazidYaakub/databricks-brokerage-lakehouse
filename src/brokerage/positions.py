@@ -3,11 +3,8 @@
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
 
-from brokerage import market, orders
-from brokerage.lakehouse import Lakehouse, sql_list
-
-# Wide enough for any total here, with room to subtract without Spark rounding the result.
-MONEY = "decimal(28,8)"
+from brokerage import scope
+from brokerage.lakehouse import MONEY, Lakehouse
 
 
 def process_positions(lake: Lakehouse, batch_id: str) -> None:
@@ -15,22 +12,27 @@ def process_positions(lake: Lakehouse, batch_id: str) -> None:
 
     Earlier days stay as they are: the day before is the starting point.
     """
-    first_days = _first_days(lake, batch_id)
+    first_days = scope.first_days(lake, batch_id)
     last_day = lake.table("silver.trade_minutes").agg(F.max("trade_date")).first()[0]
     if not first_days or last_day is None:
         return
     pairs = lake.spark.createDataFrame(list(first_days.items()), "pair STRING, first STRING")
     pairs = F.broadcast(pairs.withColumn("first", F.to_date("first")))
 
-    sign = F.when(F.col("side") == "BUY", 1).otherwise(-1)
+    # Negated, not multiplied by -1: that would make Spark drop decimals.
+    def signed(amount):
+        return F.when(F.col("side") == "BUY", amount).otherwise(-amount)
+
     bought = (
         lake.table("silver.fills")
         .join(pairs, "pair")
         .where("fill_date >= first")
         .groupBy("account_id", "pair", F.col("fill_date").alias("day"))
         .agg(
-            F.sum(F.col("quantity") * sign).alias("change"),
-            F.sum(F.col("quantity") * F.col("price") * sign).cast(MONEY).alias("net_cost"),
+            F.sum(signed(F.col("quantity"))).alias("change"),
+            F.sum(signed((F.col("quantity") * F.col("price")).cast(MONEY)))
+            .cast(MONEY)
+            .alias("net_cost"),
         )
     )
     before = (
@@ -77,23 +79,7 @@ def process_positions(lake: Lakehouse, batch_id: str) -> None:
         # An Account that sold everything has a last row on that day, for its profit.
         .where("quantity != 0 OR change IS NOT NULL")
     )
-    by_first = {}
-    for pair, first in first_days.items():
-        by_first.setdefault(first, []).append(pair)
-    where = " OR ".join(f"(day >= '{d}' AND pair IN ({sql_list(p)}))" for d, p in by_first.items())
-    lake.replace("gold.positions", positions, where)
-
-
-def _first_days(lake: Lakehouse, batch_id: str) -> dict[str, str]:
-    """For each Trading pair, the first day this batch can change."""
-    first = {}
-    for day, pairs in market.pairs_by_day(lake, batch_id).items():
-        for pair in pairs:
-            first[pair] = min(day, first.get(pair, day))
-    touched = orders.touched_by(lake, batch_id).groupBy("pair").agg(F.min("placed_date"))
-    for pair, day in touched.collect():
-        first[pair] = min(str(day), first.get(pair, str(day)))
-    return first
+    lake.replace("gold.positions", positions, scope.since(first_days, "day"))
 
 
 def _closing_prices(lake: Lakehouse, last_day) -> DataFrame:
