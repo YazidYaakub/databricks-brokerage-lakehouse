@@ -135,7 +135,7 @@ locals {
 resource "databricks_job" "run" {
   name                = "Replay the month"
   performance_target  = "STANDARD"
-  timeout_seconds     = 4 * 60 * 60
+  timeout_seconds     = 3 * 60 * 60
   max_concurrent_runs = 1
 
   parameter {

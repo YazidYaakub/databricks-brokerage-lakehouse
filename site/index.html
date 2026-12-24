@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databricks brokerage lakehouse: results</title>
 <meta name="description" content="Results of a recorded Run: real Binance trades and a synthetic brokerage, processed day by day in PySpark on Azure Databricks.">
+<link rel="canonical" href="https://yazidyaakub.github.io/databricks-brokerage-lakehouse/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Databricks brokerage lakehouse">
+<meta property="og:description" content="Results of a recorded Run: real Binance trades and a synthetic brokerage, processed day by day in PySpark on Azure Databricks.">
+<meta property="og:url" content="https://yazidyaakub.github.io/databricks-brokerage-lakehouse/">
+<meta property="og:image" content="https://yazidyaakub.github.io/databricks-brokerage-lakehouse/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -33,7 +42,7 @@
 
     <section>
       <h2>Day by day</h2>
-      <p>Each day reads only the files that are new.</p>
+      <p>Each day reads only the files that are new, so the time mostly follows the size of the day. The 2nd and the 29th each had 7.5 million trades and took 128 and 142 seconds, although by the 29th about 260 million trades were already stored.</p>
       <div id="charts"></div>
       <details><summary>Show the numbers as a table</summary>
         <div class="scroll"><table id="days"><thead><tr><th>Batch</th><th class="n">Market trades</th><th class="n">Seconds</th></tr></thead><tbody></tbody></table></div>

@@ -8,7 +8,7 @@ This is a demo project, not something that has run in production.
 
 ## What it does
 
-A Run replays the days of a month one at a time, as a daily job would. Each day's files land, and only those files are read.
+A Run replays the days of a month one at a time, as a daily job would. Each day's files land, and only those files are read. The recorded Run covers all of November 2026: 278 million trades in 10 trading pairs, in 1 hour 39 minutes of job time.
 
 ```mermaid
 flowchart LR
@@ -61,6 +61,13 @@ This costs money: Databricks bills serverless compute while a job runs. You need
 make deploy    # workspace, storage, Unity Catalog, the job, and a budget alert
 make run       # three real days, 10 trading pairs, 17 million trades
 make destroy   # removes everything
+```
+
+For the full month (278 million trades), replace `make deploy` with these two commands:
+
+```sh
+make wheel && terraform -chdir=infra init -input=false
+terraform -chdir=infra apply -var-file=full-month.tfvars.json
 ```
 
 The budget only sends alerts; it does not stop spending. The job has timeouts.
