@@ -20,7 +20,13 @@ variable "pairs" {
 variable "days" {
   description = "Days to replay, in order."
   type        = list(string)
-  default     = ["2026-11-01", "2026-11-02"]
+  default     = ["2026-11-01", "2026-11-02", "2026-11-03"]
+}
+
+variable "late" {
+  description = "The Trading pair and day whose files arrive after all the others. Not the first day."
+  type        = object({ pair = string, day = string })
+  default     = { pair = "SOLUSDT", day = "2026-11-02" }
 }
 
 variable "wheel" {

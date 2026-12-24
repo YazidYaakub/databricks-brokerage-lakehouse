@@ -27,6 +27,9 @@ GOOD = {
                "unbalanced_movements": 0, "misbooked_fill_entries": 0,
                "statement_total": "105.0", "open_break_total": "5",
                "open_breaks": 1, "closed_breaks": 1},
+    "late": {"pair": "BTCUSDT", "day": "2026-11-01",
+             "before": {"minute_bars": 0, "open_breaks": 9},
+             "after": {"minute_bars": 2, "open_breaks": 1}},
     "truth": {t: {"compared": 3, "different": 0} for t in checker.TRUTH_TABLES},
 }  # fmt: skip
 
@@ -141,3 +144,13 @@ def test_wrong_positions_fail(results, fact, value, text):
 def test_wrong_ledger_fails(results, fact, value, text):
     results["ledger"][fact] = value
     expect(results, text)
+
+
+def test_run_without_a_late_batch_fails(results):
+    results["late"] = None
+    expect(results, "no Late batch")
+
+
+def test_late_batch_that_changed_nothing_fails(results):
+    results["late"]["after"]["open_breaks"] = 9
+    expect(results, "did not change open breaks")

@@ -12,6 +12,9 @@ from brokerage.run import Run
 
 PAIRS = ["BTCUSDT", "DOGEUSDT"]
 DAYS = generator.days_from(date(2026, 11, 1), 3)
+# These Market trades, and this day's bank statement, arrive after the last day. So every test
+# below also shows that the tables corrected themselves.
+LATE = ("DOGEUSDT", DAYS[1])
 
 # Few trades per day, so many minutes have none and orders must look beyond their own minute.
 TRADES = {(p, d): generator.market_trades(p, d, 500) for p in PAIRS for d in DAYS}
@@ -23,12 +26,21 @@ def replayed(spark, tmp_path_factory):
     for pair in PAIRS:
         for day in DAYS:
             generator.write_binance_file(root / "binance", pair, day, TRADES[pair, day])
-    synthetic.simulate(DAYS, PAIRS, synthetic.TINY).write(root / "brokerage")
+    synthetic.simulate(DAYS, PAIRS, synthetic.TINY, late_day=LATE[1]).write(root / "brokerage")
     lake = Lakehouse(spark, "spark_catalog", root / "files", prefix="brokerage_")
-    run = Run(lake, PAIRS, root / "brokerage", (root / "binance").as_uri())
+    run = Run(lake, PAIRS, root / "brokerage", (root / "binance").as_uri(), late=LATE)
     for day in DAYS:
         run.day(day)
+    untouched = files_before(lake, LATE[1])
+    run.late_batch()
+    assert untouched and files_before(lake, LATE[1]) == untouched
     return run
+
+
+def files_before(lake, day):
+    """The data files behind Positions of earlier days."""
+    rows = lake.table("gold.positions").where(f"day < '{day}'").select("_metadata.file_path")
+    return {r.file_path for r in rows.distinct().collect()}
 
 
 def test_a_run_passes_the_checker(replayed):
@@ -86,6 +98,13 @@ def test_positions_match_adding_up_the_fills(replayed):
         assert r.quantity == quantity
         assert abs(r.value - worth) < Decimal("0.000001")
         assert abs(r.profit - profit) < Decimal("0.000001")
+
+
+def test_the_late_day_was_wrong_before_its_files_arrived(replayed):
+    late = replayed.results()["late"]
+    assert late["before"]["minute_bars"] == 0 < late["after"]["minute_bars"]
+    assert late["before"]["orders_filled_that_day"] == 0 < late["after"]["orders_filled_that_day"]
+    assert late["before"]["open_breaks"] > late["after"]["open_breaks"]
 
 
 def test_processing_a_day_again_changes_nothing(replayed):
