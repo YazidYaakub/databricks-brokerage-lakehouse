@@ -19,6 +19,7 @@ from brokerage import (
     generator,
     market,
     orders,
+    positions,
     synthetic,
     truth,
 )
@@ -67,6 +68,7 @@ class Run:
             "accounts": lambda: accounts.process_account_changes(self.lake, batch_id),
             "orders": lambda: orders.process_client_orders(self.lake, batch_id),
             "fills": lambda: fills.process_fills(self.lake, batch_id),
+            "positions": lambda: positions.process_positions(self.lake, batch_id),
         }
         seconds = {}
         for name, step in steps.items():
@@ -127,6 +129,7 @@ class Run:
                 },
             },
             "fills": fills.check(lake),
+            "positions": positions.check(lake),
             "truth": truth.compare(lake, self.brokerage / "truth"),
         }
 

@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 VERSION = 1
-TRUTH_TABLES = ("accounts", "account_history", "client_orders", "quarantine")
+TRUTH_TABLES = ("accounts", "account_history", "client_orders", "holdings", "quarantine")
 
 FILL_FACTS = {
     "too_early": "Fills are from before their Client order",
@@ -21,12 +21,18 @@ def check(results: dict) -> list[str]:
     """Every problem found, or an empty list."""
     if results.get("version") != VERSION:
         return [f"results file version {results.get('version')}, expected {VERSION}"]
-    return [*_files(results), *_market(results), *_fills(results), *_truth(results)]
+    if not results["files"]:
+        return ["no Market trade files recorded"]
+    return [
+        *_files(results),
+        *_market(results),
+        *_fills(results),
+        *_positions(results),
+        *_truth(results),
+    ]
 
 
 def _files(results: dict) -> list[str]:
-    if not results["files"]:
-        return ["no Market trade files recorded"]
     return [
         f"{f['file']}: checksum differs from the published one"
         for f in results["files"]
@@ -73,6 +79,25 @@ def _fills(results: dict) -> list[str]:
     for fact, meaning in FILL_FACTS.items():
         if f[fact]:
             problems.append(f"{f[fact]} {meaning}")
+    return problems
+
+
+def _positions(results: dict) -> list[str]:
+    p = results["positions"]
+    problems = []
+    if not p["rows"]:
+        return ["no Positions"]
+    if p["days"] != len({f["file"][-14:-4] for f in results["files"]}):
+        problems.append(f"Positions exist for {p['days']} days, which is not every day")
+    if p["negative"]:
+        problems.append(f"{p['negative']} Positions are negative")
+    if p["without_a_price"]:
+        problems.append(f"{p['without_a_price']} Positions have no price")
+    expected = Decimal(p["final_value"]) - Decimal(p["net_cost"])
+    if Decimal(p["profit"]) != expected:
+        problems.append(
+            f"daily profits add up to {p['profit']}, but final value less net cost is {expected}"
+        )
     return problems
 
 

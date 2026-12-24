@@ -29,6 +29,10 @@ def compare(lake: Lakehouse, truth: Path) -> dict:
             "order_id STRING, account_id STRING, pair STRING, side STRING, "
             "quantity DECIMAL(18,8), placed_at_us BIGINT",
         ),
+        "holdings": (
+            _holdings(lake),
+            "account_id STRING, pair STRING, quantity DECIMAL(18,8)",
+        ),
         "quarantine": (
             lake.table("silver.quarantine")
             .groupBy("source", "reason")
@@ -40,6 +44,28 @@ def compare(lake: Lakehouse, truth: Path) -> dict:
         table: _compare(ours, _read(lake, truth / f"{table}.jsonl", schema))
         for table, (ours, schema) in produced.items()
     }
+
+
+def _holdings(lake: Lakehouse) -> DataFrame:
+    """What each Account holds after the last day. Orders still unfilled are added, because
+    whether the market traded again after them is not for the Truth file to know."""
+    positions = lake.table("gold.positions")
+    last_day = positions.agg(F.max("day")).first()[0]
+    signed = F.when(F.col("side") == "BUY", F.col("quantity")).otherwise(-F.col("quantity"))
+    unfilled = (
+        lake.table("silver.client_orders")
+        .where("rejected IS NULL")
+        .join(lake.table("silver.fills"), "order_id", "left_anti")
+        .select("account_id", "pair", signed.alias("quantity"))
+    )
+    return (
+        positions.where(F.col("day") == F.lit(last_day))
+        .select("account_id", "pair", "quantity")
+        .unionByName(unfilled)
+        .groupBy("account_id", "pair")
+        .agg(F.sum("quantity").cast("decimal(18,8)").alias("quantity"))
+        .where("quantity != 0")
+    )
 
 
 def _read(lake: Lakehouse, path: Path, schema: str) -> DataFrame:

@@ -61,11 +61,38 @@ def test_fills_and_slippage_match_a_plain_search(replayed):
             assert abs(found[order_id][1] - slippage) <= Decimal("0.0001")
 
 
+def test_positions_match_adding_up_the_fills(replayed):
+    lake = replayed.lake
+    fills = lake.table("silver.fills").collect()
+    expected = {}
+    for account, pair in {(f.account_id, f.pair) for f in fills}:
+        quantity = value = Decimal(0)
+        for day in DAYS:
+            today = [
+                (f.quantity if f.side == "BUY" else -f.quantity, f.price)
+                for f in fills
+                if (f.account_id, f.pair, f.fill_date) == (account, pair, day)
+            ]
+            quantity += sum(q for q, _ in today)
+            if quantity or today:
+                worth = quantity * TRADES[pair, day][-1][1]
+                profit = worth - value - sum(q * p for q, p in today)
+                expected[account, pair, day] = (quantity, worth, profit)
+                value = worth
+    rows = lake.table("gold.positions").collect()
+    assert {(r.account_id, r.pair, r.day) for r in rows} == expected.keys()
+    for r in rows:
+        quantity, worth, profit = expected[r.account_id, r.pair, r.day]
+        assert r.quantity == quantity
+        assert abs(r.value - worth) < Decimal("0.000001")
+        assert abs(r.profit - profit) < Decimal("0.000001")
+
+
 def test_processing_a_day_again_changes_nothing(replayed):
     before = replayed.results()
     replayed.process(str(DAYS[1]))
     after = replayed.results()
-    assert (after["rows"], after["truth"]) == (before["rows"], before["truth"])
+    assert {**after, "batches": []} == {**before, "batches": []}
 
 
 def test_the_generator_is_repeatable():

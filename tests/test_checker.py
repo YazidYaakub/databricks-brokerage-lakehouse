@@ -21,6 +21,8 @@ GOOD = {
     },
     "fills": {"accepted": 5, "filled": 4, "unfilled": 1, "no_reference": 0,
               **dict.fromkeys(checker.FILL_FACTS, 0)},
+    "positions": {"rows": 7, "days": 1, "negative": 0, "without_a_price": 0,
+                  "profit": "2.5", "net_cost": "10", "final_value": "12.50"},
     "truth": {t: {"compared": 3, "different": 0} for t in checker.TRUTH_TABLES},
 }  # fmt: skip
 
@@ -103,3 +105,19 @@ def test_wrong_fills_fail(results, fact):
 def test_missing_fill_fails(results):
     results["fills"]["filled"] = 3
     expect(results, "5 Client orders accepted, but 3 filled and 1 unfilled")
+
+
+@pytest.mark.parametrize(
+    "fact, value, text",
+    [
+        ("rows", 0, "no Positions"),
+        ("days", 2, "Positions exist for 2 days"),
+        ("negative", 1, "1 Positions are negative"),
+        ("without_a_price", 4, "4 Positions have no price"),
+        ("profit", "2.6", "daily profits add up to 2.6"),
+        ("final_value", "13", "but final value less net cost is 3"),
+    ],
+)
+def test_wrong_positions_fail(results, fact, value, text):
+    results["positions"][fact] = value
+    expect(results, text)

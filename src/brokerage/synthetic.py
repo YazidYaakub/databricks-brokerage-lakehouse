@@ -233,6 +233,14 @@ def _deliver_client_orders(
             files[batches[min(last, day + rng.randint(0, 1))]].append(line)
         brokerage.truth["client_orders"].append(order)
 
+    held: dict[tuple, Decimal] = defaultdict(Decimal)
+    for order in orders:
+        sign = 1 if order["side"] == "BUY" else -1
+        held[order["account_id"], order["pair"]] += sign * Decimal(order["quantity"])
+    brokerage.truth["holdings"] = [
+        {"account_id": a, "pair": p, "quantity": f"{q:f}"} for (a, p), q in held.items() if q
+    ]
+
     closed = [r for r in brokerage.truth["accounts"] if r["deleted"]]
     closed_at = {
         r["account_id"]: r["valid_from_us"]
