@@ -1,5 +1,17 @@
 # Databricks brokerage lakehouse
 
+[![CI](https://github.com/YazidYaakub/databricks-brokerage-lakehouse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/YazidYaakub/databricks-brokerage-lakehouse/actions/workflows/ci.yml)
+[![Watch the replay](https://img.shields.io/badge/replay-watch_it_run-257de0)](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-555555)](LICENSE)
+
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&logoColor=white)
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?logo=databricks&logoColor=white)
+![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4?logo=delta&logoColor=white)
+![Azure Data Lake Storage](https://img.shields.io/badge/Azure%20Data%20Lake%20Storage-0078D4)
+![Unity Catalog](https://img.shields.io/badge/Unity%20Catalog-1B3139)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python%203.12-3776AB?logo=python&logoColor=white)
+
 The back office of a crypto brokerage, built in plain PySpark on Azure Databricks. The market trades are real: Binance's public trade files. The brokerage around them is synthetic, because no public data exists for a brokerage's customers or books.
 
 This is a demo project, not something that has run in production.
