@@ -2,9 +2,13 @@
 
 The back office of a crypto brokerage, built in plain PySpark on Azure Databricks. The market trades are real: Binance's public trade files. The brokerage around them is synthetic, because no public data exists for a brokerage's customers or books.
 
-**[Watch a recorded Run and see its results](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)**
-
 This is a demo project, not something that has run in production.
+
+![Real Binance trades and synthetic brokerage files are copied to Bronze, cleaned and matched in Silver, and turned into positions and a bank check in Gold. Below, one bar per day of November 2026 fills up, and the files missing on the 10th arrive at the end.](docs/pipeline.svg)
+
+## Watch it run
+
+**[Open the replay](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)**. It starts by itself and plays a recorded month in about a minute: each day's files moving through the pipeline, the files that go missing on 10 November, and the numbers correcting themselves when they arrive. Every number comes from [the recording](results/run.json), and the results of all the checks are below it.
 
 ## What it does
 
