@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d">
+  <title id="t">The pipeline, one month played day by day</title>
+  <desc id="d">Real Binance trades and synthetic brokerage files are copied to Bronze. Silver holds cleaned trades, accounts, checked orders and the fills that match them. Gold holds positions and a check against the bank statement. Below, one bar per day of November 2026 fills up; files missing on the 10th arrive at the end.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #191919; text-anchor: middle; }
+    .page { fill: #ffffff; stroke: #e2e2e2; } .name { font-size: 15px; font-weight: 600; } .note { font-size: 13px; fill: #5c5c5c; }
+    .box { fill: #ffffff; stroke: #c9c9c9; stroke-width: 1.5; } .wire { fill: none; stroke: #d5d5d5; stroke-width: 1.5; }
+    .real { fill: #257de0; } .made { fill: #767676; } .ahead { fill: #e2e2e2; }
+    .gap { fill: #ffffff; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 3 2; } .late { fill: #b45309; stroke: #b45309; stroke-width: 1.5; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #efefef; } .page { fill: #191919; stroke: #363636; } .note { fill: #a6a6a6; }
+      .box { fill: #191919; stroke: #4a4a4a; } .wire { stroke: #444444; }
+      .real { fill: #338ced; } .made { fill: #a6a6a6; } .ahead { fill: #363636; }
+      .gap { fill: #191919; stroke: #f0a04b; } .late { fill: #f0a04b; stroke: #f0a04b; }
+    }
+    @media (prefers-reduced-motion: reduce) { .move { display: none; } }
+  </style>
+  <rect class="page" x="0.5" y="0.5" width="959" height="499" rx="10"/>
+  <path id="binance-bronze" class="wire" d="M164,120C189,120 189,185 214,185"/>
+  <path id="files-bronze" class="wire" d="M164,250C189,250 189,185 214,185"/>
+  <path id="bronze-market" class="wire" d="M358,185C384,185 384,80 410,80"/>
+  <path id="bronze-orders" class="wire" d="M358,185C384,185 384,185 410,185"/>
+  <path id="bronze-accounts" class="wire" d="M358,185C384,185 384,290 410,290"/>
+  <path id="accounts-orders" class="wire" d="M482,263V212"/>
+  <path id="market-fills" class="wire" d="M554,80C581,80 581,132 608,132"/>
+  <path id="orders-fills" class="wire" d="M554,185C581,185 581,132 608,132"/>
+  <path id="fills-positions" class="wire" d="M752,132C774,132 774,80 796,80"/>
+  <path id="fills-ledger" class="wire" d="M752,132C774,132 774,250 796,250"/>
+  <path id="bronze-ledger" class="wire" d="M286,212V326q0,14 14,14H854q14,0 14,-14V277"/>
+  <g class="move">
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#binance-bronze"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.40s" repeatCount="indefinite"><mpath href="#binance-bronze"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.80s" repeatCount="indefinite"><mpath href="#binance-bronze"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#binance-bronze"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-1.60s" repeatCount="indefinite"><mpath href="#binance-bronze"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-2.00s" repeatCount="indefinite"><mpath href="#binance-bronze"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#files-bronze"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#files-bronze"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#bronze-market"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.40s" repeatCount="indefinite"><mpath href="#bronze-market"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.80s" repeatCount="indefinite"><mpath href="#bronze-market"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#bronze-market"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-1.60s" repeatCount="indefinite"><mpath href="#bronze-market"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-2.00s" repeatCount="indefinite"><mpath href="#bronze-market"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#bronze-orders"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#bronze-orders"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#bronze-accounts"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#accounts-orders"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#market-fills"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.48s" repeatCount="indefinite"><mpath href="#market-fills"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-0.96s" repeatCount="indefinite"><mpath href="#market-fills"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-1.44s" repeatCount="indefinite"><mpath href="#market-fills"/></animateMotion></circle>
+    <circle class="real" r="3.5"><animateMotion dur="2.4s" begin="-1.92s" repeatCount="indefinite"><mpath href="#market-fills"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#orders-fills"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#orders-fills"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#fills-positions"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#fills-positions"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#fills-ledger"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#fills-ledger"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="7s" begin="-0.00s" repeatCount="indefinite"><mpath href="#bronze-ledger"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="7s" begin="-2.33s" repeatCount="indefinite"><mpath href="#bronze-ledger"/></animateMotion></circle>
+    <circle class="made" r="3.5"><animateMotion dur="7s" begin="-4.67s" repeatCount="indefinite"><mpath href="#bronze-ledger"/></animateMotion></circle>
+  </g>
+  <text class="note" x="92" y="32">Files</text>
+  <text class="note" x="286" y="32">Bronze</text>
+  <text class="note" x="581" y="32">Silver</text>
+  <text class="note" x="868" y="32">Gold</text>
+  <rect class="box" x="20" y="93" width="144" height="54" rx="8"/><text class="name" x="92" y="117">Binance trades</text><text class="note" x="92" y="136">real</text>
+  <rect class="box" x="20" y="223" width="144" height="54" rx="8"/><text class="name" x="92" y="247">Brokerage files</text><text class="note" x="92" y="266">synthetic</text>
+  <rect class="box" x="214" y="158" width="144" height="54" rx="8"/><text class="name" x="286" y="182">Raw copy</text><text class="note" x="286" y="201">as it landed</text>
+  <rect class="box" x="410" y="53" width="144" height="54" rx="8"/><text class="name" x="482" y="77">Market trades</text><text class="note" x="482" y="96">and minute bars</text>
+  <rect class="box" x="410" y="158" width="144" height="54" rx="8"/><text class="name" x="482" y="182">Client orders</text><text class="note" x="482" y="201">checked</text>
+  <rect class="box" x="410" y="263" width="144" height="54" rx="8"/><text class="name" x="482" y="287">Accounts</text><text class="note" x="482" y="306">full history</text>
+  <rect class="box" x="608" y="105" width="144" height="54" rx="8"/><text class="name" x="680" y="129">Fills</text><text class="note" x="680" y="148">matched by time</text>
+  <rect class="box" x="796" y="53" width="144" height="54" rx="8"/><text class="name" x="868" y="77">Positions</text><text class="note" x="868" y="96">profit and loss</text>
+  <rect class="box" x="796" y="223" width="144" height="54" rx="8"/><text class="name" x="868" y="247">Bank check</text><text class="note" x="868" y="266">books vs statement</text>
+  <g class="ahead"><rect x="21.0" y="446.4" width="28.7" height="15.6" rx="2"/><rect x="51.7" y="428.4" width="28.7" height="33.6" rx="2"/><rect x="82.3" y="435.0" width="28.7" height="27.0" rx="2"/><rect x="113.0" y="414.1" width="28.7" height="47.9" rx="2"/><rect x="143.7" y="410.8" width="28.7" height="51.2" rx="2"/><rect x="174.3" y="425.2" width="28.7" height="36.8" rx="2"/><rect x="205.0" y="451.7" width="28.7" height="10.3" rx="2"/><rect x="235.7" y="442.1" width="28.7" height="19.9" rx="2"/><rect x="266.3" y="423.9" width="28.7" height="38.1" rx="2"/><rect x="297.0" y="423.3" width="28.7" height="38.7" rx="2"/><rect x="327.7" y="426.7" width="28.7" height="35.3" rx="2"/><rect x="358.3" y="425.0" width="28.7" height="37.0" rx="2"/><rect x="389.0" y="403.4" width="28.7" height="58.6" rx="2"/><rect x="419.7" y="388.0" width="28.7" height="74.0" rx="2"/><rect x="450.3" y="393.4" width="28.7" height="68.6" rx="2"/><rect x="481.0" y="418.1" width="28.7" height="43.9" rx="2"/><rect x="511.7" y="414.9" width="28.7" height="47.1" rx="2"/><rect x="542.3" y="425.7" width="28.7" height="36.3" rx="2"/><rect x="573.0" y="424.5" width="28.7" height="37.5" rx="2"/><rect x="603.7" y="399.0" width="28.7" height="63.0" rx="2"/><rect x="634.3" y="404.6" width="28.7" height="57.4" rx="2"/><rect x="665.0" y="423.6" width="28.7" height="38.4" rx="2"/><rect x="695.7" y="407.3" width="28.7" height="54.7" rx="2"/><rect x="726.3" y="416.4" width="28.7" height="45.6" rx="2"/><rect x="757.0" y="412.3" width="28.7" height="49.7" rx="2"/><rect x="787.7" y="427.5" width="28.7" height="34.5" rx="2"/><rect x="818.3" y="418.8" width="28.7" height="43.2" rx="2"/><rect x="849.0" y="439.7" width="28.7" height="22.3" rx="2"/><rect x="879.7" y="428.4" width="28.7" height="33.6" rx="2"/><rect x="910.3" y="417.8" width="28.7" height="44.2" rx="2"/></g>
+  <g class="real">
+    <rect x="21.0" y="446.4" width="28.7" height="15.6" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;15.6;15.6" keyTimes="0;0.0000;0.0240;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;446.4;446.4" keyTimes="0;0.0000;0.0240;1"/></rect>
+    <rect x="51.7" y="428.4" width="28.7" height="33.6" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;33.6;33.6" keyTimes="0;0.0240;0.0480;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;428.4;428.4" keyTimes="0;0.0240;0.0480;1"/></rect>
+    <rect x="82.3" y="435.0" width="28.7" height="27.0" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;27.0;27.0" keyTimes="0;0.0480;0.0720;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;435.0;435.0" keyTimes="0;0.0480;0.0720;1"/></rect>
+    <rect x="113.0" y="414.1" width="28.7" height="47.9" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;47.9;47.9" keyTimes="0;0.0720;0.0960;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;414.1;414.1" keyTimes="0;0.0720;0.0960;1"/></rect>
+    <rect x="143.7" y="410.8" width="28.7" height="51.2" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;51.2;51.2" keyTimes="0;0.0960;0.1200;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;410.8;410.8" keyTimes="0;0.0960;0.1200;1"/></rect>
+    <rect x="174.3" y="425.2" width="28.7" height="36.8" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;36.8;36.8" keyTimes="0;0.1200;0.1440;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;425.2;425.2" keyTimes="0;0.1200;0.1440;1"/></rect>
+    <rect x="205.0" y="451.7" width="28.7" height="10.3" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;10.3;10.3" keyTimes="0;0.1440;0.1680;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;451.7;451.7" keyTimes="0;0.1440;0.1680;1"/></rect>
+    <rect x="235.7" y="442.1" width="28.7" height="19.9" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;19.9;19.9" keyTimes="0;0.1680;0.1920;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;442.1;442.1" keyTimes="0;0.1680;0.1920;1"/></rect>
+    <rect x="266.3" y="423.9" width="28.7" height="38.1" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;38.1;38.1" keyTimes="0;0.1920;0.2160;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;423.9;423.9" keyTimes="0;0.1920;0.2160;1"/></rect>
+    <rect x="297.0" y="423.3" width="28.7" height="38.7" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;38.7;38.7" keyTimes="0;0.2160;0.2400;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;423.3;423.3" keyTimes="0;0.2160;0.2400;1"/></rect>
+    <rect x="327.7" y="426.7" width="28.7" height="35.3" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;35.3;35.3" keyTimes="0;0.2400;0.2640;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;426.7;426.7" keyTimes="0;0.2400;0.2640;1"/></rect>
+    <rect x="358.3" y="425.0" width="28.7" height="37.0" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;37.0;37.0" keyTimes="0;0.2640;0.2880;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;425.0;425.0" keyTimes="0;0.2640;0.2880;1"/></rect>
+    <rect x="389.0" y="403.4" width="28.7" height="58.6" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;58.6;58.6" keyTimes="0;0.2880;0.3120;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;403.4;403.4" keyTimes="0;0.2880;0.3120;1"/></rect>
+    <rect x="419.7" y="388.0" width="28.7" height="74.0" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;74.0;74.0" keyTimes="0;0.3120;0.3360;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;388.0;388.0" keyTimes="0;0.3120;0.3360;1"/></rect>
+    <rect x="450.3" y="393.4" width="28.7" height="68.6" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;68.6;68.6" keyTimes="0;0.3360;0.3600;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;393.4;393.4" keyTimes="0;0.3360;0.3600;1"/></rect>
+    <rect x="481.0" y="418.1" width="28.7" height="43.9" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;43.9;43.9" keyTimes="0;0.3600;0.3840;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;418.1;418.1" keyTimes="0;0.3600;0.3840;1"/></rect>
+    <rect x="511.7" y="414.9" width="28.7" height="47.1" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;47.1;47.1" keyTimes="0;0.3840;0.4080;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;414.9;414.9" keyTimes="0;0.3840;0.4080;1"/></rect>
+    <rect x="542.3" y="425.7" width="28.7" height="36.3" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;36.3;36.3" keyTimes="0;0.4080;0.4320;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;425.7;425.7" keyTimes="0;0.4080;0.4320;1"/></rect>
+    <rect x="573.0" y="424.5" width="28.7" height="37.5" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;37.5;37.5" keyTimes="0;0.4320;0.4560;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;424.5;424.5" keyTimes="0;0.4320;0.4560;1"/></rect>
+    <rect x="603.7" y="399.0" width="28.7" height="63.0" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;63.0;63.0" keyTimes="0;0.4560;0.4800;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;399.0;399.0" keyTimes="0;0.4560;0.4800;1"/></rect>
+    <rect x="634.3" y="404.6" width="28.7" height="57.4" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;57.4;57.4" keyTimes="0;0.4800;0.5040;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;404.6;404.6" keyTimes="0;0.4800;0.5040;1"/></rect>
+    <rect x="665.0" y="423.6" width="28.7" height="38.4" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;38.4;38.4" keyTimes="0;0.5040;0.5280;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;423.6;423.6" keyTimes="0;0.5040;0.5280;1"/></rect>
+    <rect x="695.7" y="407.3" width="28.7" height="54.7" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;54.7;54.7" keyTimes="0;0.5280;0.5520;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;407.3;407.3" keyTimes="0;0.5280;0.5520;1"/></rect>
+    <rect x="726.3" y="416.4" width="28.7" height="45.6" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;45.6;45.6" keyTimes="0;0.5520;0.5760;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;416.4;416.4" keyTimes="0;0.5520;0.5760;1"/></rect>
+    <rect x="757.0" y="412.3" width="28.7" height="49.7" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;49.7;49.7" keyTimes="0;0.5760;0.6000;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;412.3;412.3" keyTimes="0;0.5760;0.6000;1"/></rect>
+    <rect x="787.7" y="427.5" width="28.7" height="34.5" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;34.5;34.5" keyTimes="0;0.6000;0.6240;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;427.5;427.5" keyTimes="0;0.6000;0.6240;1"/></rect>
+    <rect x="818.3" y="418.8" width="28.7" height="43.2" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;43.2;43.2" keyTimes="0;0.6240;0.6480;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;418.8;418.8" keyTimes="0;0.6240;0.6480;1"/></rect>
+    <rect x="849.0" y="439.7" width="28.7" height="22.3" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;22.3;22.3" keyTimes="0;0.6480;0.6720;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;439.7;439.7" keyTimes="0;0.6480;0.6720;1"/></rect>
+    <rect x="879.7" y="428.4" width="28.7" height="33.6" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;33.6;33.6" keyTimes="0;0.6720;0.6960;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;428.4;428.4" keyTimes="0;0.6720;0.6960;1"/></rect>
+    <rect x="910.3" y="417.8" width="28.7" height="44.2" rx="2"><animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;44.2;44.2" keyTimes="0;0.6960;0.7200;1"/><animate attributeName="y" dur="12s" repeatCount="indefinite" values="462;462;417.8;417.8" keyTimes="0;0.6960;0.7200;1"/></rect>
+  </g>
+  <rect class="gap" x="297.0" y="412.3" width="28.7" height="8" rx="2"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.216"/></rect><rect class="late" x="297.0" y="412.3" width="28.7" height="8" rx="2"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.800"/></rect>
+  <text class="note" x="36.3" y="482">1 Nov</text>
+  <text class="note" x="312.3" y="482">10</text>
+  <text class="note" x="619.0" y="482">20</text>
+  <text class="note" x="925.7" y="482">30</text>
+</svg>
