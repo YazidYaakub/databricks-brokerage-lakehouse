@@ -4,7 +4,33 @@ The back office of a crypto brokerage, built in plain PySpark on Azure Databrick
 
 This is a demo project, not something that has run in production.
 
-![Real Binance trades and synthetic brokerage files are copied to Bronze, cleaned and matched in Silver, and turned into positions and a bank check in Gold. Below, one bar per day of November 2026 fills up, and the files missing on the 10th arrive at the end.](docs/pipeline.svg)
+```mermaid
+flowchart TB
+  binance[Binance trades<br>real]
+  brokerage[Brokerage files<br>synthetic]
+  landing[(Azure Data Lake Storage<br>files as delivered)]
+
+  subgraph spark [Apache Spark on Azure Databricks]
+    direction LR
+    bronze[(Bronze<br>every record<br>as it landed)]
+    silver[(Silver<br>trades, accounts,<br>orders, fills)]
+    gold[(Gold<br>positions, minute bars,<br>bank differences)]
+    bronze e4@-->|PySpark, MERGE| silver
+    silver e5@-->|PySpark| gold
+  end
+
+  binance e1@--> landing
+  brokerage e2@--> landing
+  landing e3@-->|Auto Loader| spark
+
+  e1@{ animation: fast }
+  e2@{ animation: fast }
+  e3@{ animation: fast }
+  e4@{ animation: fast }
+  e5@{ animation: fast }
+```
+
+Bronze, Silver and Gold are Delta Lake tables, stored in the same data lake.
 
 ## Watch it run
 
@@ -13,20 +39,6 @@ This is a demo project, not something that has run in production.
 ## What it does
 
 A Run replays the days of a month one at a time, as a daily job would. Each day's files land, and only those files are read. The recorded Run covers all of November 2026: 278 million trades in 10 trading pairs, in 1 hour 39 minutes of job time.
-
-```mermaid
-flowchart LR
-  B[Binance trade files] --> L[Landing area]
-  G[Synthetic brokerage:<br>accounts, orders,<br>payments, bank statement] --> L
-  L -->|Auto Loader| BR[Bronze<br>every record as it landed]
-  BR --> S[Silver<br>cleaned and matched]
-  BR -->|bad records, with a reason| Q[Quarantine]
-  S --> GO[Gold]
-  GO --- M[Minute bars]
-  GO --- P[Daily positions,<br>profit and loss]
-  GO --- SL[Slippage per fill]
-  GO --- K[Differences from<br>the bank statement]
-```
 
 | Problem in the source data | What the pipeline does |
 |---|---|

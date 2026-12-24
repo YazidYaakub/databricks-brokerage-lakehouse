@@ -5,28 +5,32 @@ function startReplay(run) {
   const NODES = {
     binance: { title: "Binance trades" },
     files: { title: "Brokerage files" },
-    bronze: { title: "Raw copy", says: "New files are copied in exactly as they came." },
-    market: { title: "Market trades", says: "Trades are cleaned and added up into minute bars." },
-    accounts: { title: "Accounts", says: "Account changes are put back in the right order." },
+    lake: { title: "Landing area" },
+    bronze: { title: "Raw copy", says: "Auto Loader copies the new files into Delta Lake tables, exactly as they came." },
+    market: { title: "Market trades", says: "Apache Spark cleans the trades and adds them up into minute bars." },
+    accounts: { title: "Accounts", says: "A Delta Lake MERGE puts account changes back in the right order." },
     orders: { title: "Client orders", says: "Each client order is checked against its account." },
-    fills: { title: "Fills", says: "Each order is matched to the first market trade after it." },
+    fills: { title: "Fills", says: "Spark matches each order to the first market trade after it." },
     positions: { title: "Positions", says: "Each customer's holdings and profit are worked out." },
     ledger: { title: "Bank check", says: "The books are compared with the bank statement." },
   };
   const STEPS = ["bronze", "market", "accounts", "orders", "fills", "positions", "ledger"];
   const EDGES = [
-    ["binance", "bronze"], ["files", "bronze"], ["bronze", "market"], ["bronze", "accounts"], ["bronze", "orders"],
+    ["binance", "lake"], ["files", "lake"], ["lake", "bronze"], ["bronze", "market"], ["bronze", "accounts"], ["bronze", "orders"],
     ["accounts", "orders"], ["market", "fills"], ["orders", "fills"], ["fills", "positions"], ["fills", "ledger"], ["bronze", "ledger"],
   ];
+  // The frames show where things live: everything but the sources is stored in the data lake, and Spark works on the tables.
   const WIDE = {
-    w: 960, h: 350, bw: 140, bh: 54, across: true,
-    at: { binance: [72, 110], files: [72, 240], bronze: [270, 175], market: [480, 70], orders: [480, 175], accounts: [480, 280], fills: [685, 122], positions: [886, 70], ledger: [886, 240] },
-    heads: [["Files", 72], ["Bronze", 270], ["Silver", 582], ["Gold", 886]],
+    w: 1060, h: 440, bw: 134, bh: 54, across: true,
+    at: { binance: [68, 150], files: [68, 280], lake: [262, 215], bronze: [452, 215], market: [640, 120], orders: [640, 215], accounts: [640, 310], fills: [808, 167], positions: [976, 120], ledger: [976, 285] },
+    heads: [["Sources", 68, 82], ["Bronze", 452, 82], ["Silver", 724, 82], ["Gold", 976, 82]],
+    frames: [["Azure Data Lake Storage", 180, 2, 878, 436, 196, 24], ["Apache Spark on Azure Databricks, Delta Lake tables", 370, 36, 680, 372, 386, 58]],
   };
   const TALL = {
-    w: 340, h: 470, bw: 104, bh: 50, across: false,
-    at: { binance: [90, 30], files: [250, 30], bronze: [170, 130], market: [54, 235], orders: [170, 235], accounts: [286, 235], fills: [112, 340], positions: [70, 440], ledger: [262, 440] },
+    w: 340, h: 690, bw: 98, bh: 50, across: false,
+    at: { binance: [90, 28], files: [250, 28], lake: [170, 138], bronze: [170, 268], market: [62, 372], orders: [170, 372], accounts: [278, 372], fills: [116, 476], positions: [72, 580], ledger: [262, 580] },
     heads: [],
+    frames: [["Azure Data Lake Storage", 1, 76, 338, 612, 14, 677], ["Apache Spark, Delta Lake tables", 7, 192, 326, 458, 18, 639]],
   };
 
   const days = run.batches.filter((b) => !b.batch.endsWith("-late")).sort((a, b) => a.batch.localeCompare(b.batch));
@@ -54,22 +58,24 @@ function startReplay(run) {
   function build() {
     const width = $("replay").clientWidth;
     layout = width < 640 ? TALL : WIDE;
-    const { w, h, bw, bh, at, across, heads } = layout;
+    const { w, h, bw, bh, at, across, heads, frames } = layout;
     const svg = $("diagram");
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svg.querySelectorAll("g").forEach((g) => g.remove());
-    const lines = element("g"), dots = element("g"), boxes = element("g");
-    svg.append(lines, dots, boxes);
+    const areas = element("g"), lines = element("g"), dots = element("g"), boxes = element("g");
+    svg.append(areas, lines, dots, boxes);
+    for (const [text, x, y, width, height, left, base] of frames) {
+      areas.append(element("rect", { class: "area", x, y, width, height, rx: 12 }), element("text", { class: "place", x: left, y: base }, text));
+    }
     parts = { nodes: {}, edges: [] };
-    for (const [text, x] of heads) boxes.append(element("text", { class: "layer", x, y: 18, "text-anchor": "middle" }, text));
+    for (const [text, x, y] of heads) boxes.append(element("text", { class: "layer", x, y, "text-anchor": "middle" }, text));
     for (const [from, to] of EDGES) {
       const [a, b] = at[from], [c, d] = at[to];
       let path;
       if (from === "accounts") path = across ? `M${a},${b - bh / 2}V${d + bh / 2}` : `M${a - bw / 2},${b}H${c + bw / 2}`;
       else if (from === "bronze" && to === "ledger") {
-        path = across ? `M${a},${b + bh / 2}V${h - 24}q0,14 14,14H${c - 14}q14,0 14,-14V${d + bh / 2}`
-          : `M228,${b}V${d - 60}Q228,${d - 42} ${c - 20},${d - bh / 2}`;
-        if (!across) path = `M${a + bw / 2},${b}Q228,${b} 228,${b + 30}V${d - 60}Q228,${d - 42} ${c - 14},${d - bh / 2}`;
+        path = across ? `M${a},${b + bh / 2}V${h - 64}q0,14 14,14H${c - 14}q14,0 14,-14V${d + bh / 2}`
+          : `M${a + bw / 2},${b}Q224,${b} 224,${b + 30}V${d - 60}Q224,${d - 42} ${c - 14},${d - bh / 2}`;
       } else if (across) {
         const x1 = a + bw / 2, x2 = c - bw / 2, m = (x1 + x2) / 2;
         path = `M${x1},${b}C${m},${b} ${m},${d} ${x2},${d}`;
@@ -79,7 +85,7 @@ function startReplay(run) {
       }
       const line = element("path", { class: "edge", d: path });
       lines.append(line);
-      const real = from === "binance" || to === "market" || from === "market";
+      const real = from === "binance" || from === "lake" || to === "market" || from === "market";
       const balls = Array.from({ length: 14 }, () => element("circle", { r: across ? 3.5 : 3, class: real ? "dot real" : "dot" }));
       dots.append(...balls);
       parts.edges.push({ from, to, line, balls, real, length: line.getTotalLength() });
@@ -147,6 +153,7 @@ function startReplay(run) {
       g.classList.toggle("on", source ? step === 0 : i === step);
       let text;
       if (id === "binance") text = scene.late ? "SOLUSDT, late" : `${million(trades(b))}`;
+      else if (id === "lake") text = "new files";
       else if (id === "files") text = scene.late ? "bank statement" : scene.i === heldBack ? "no statement" : "orders, cash";
       else text = done || i < step ? `${b.seconds[id].toFixed(0)} s` : i === step ? `${(inside * b.seconds[id]).toFixed(0)} s` : "–";
       if (sub.textContent !== text) sub.textContent = text;
@@ -154,7 +161,7 @@ function startReplay(run) {
 
     const volume = trades(b) / trades(busiest);
     for (const edge of parts.edges) {
-      const on = step >= 0 && edge.to === STEPS[step];
+      const on = step >= 0 && (edge.to === STEPS[step] || (step === 0 && edge.to === "lake"));
       edge.line.classList.toggle("on", on);
       const count = edge.real ? Math.max(3, Math.round(volume * edge.balls.length)) : 4;
       edge.balls.forEach((ball, i) => {

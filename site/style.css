@@ -44,6 +44,8 @@ summary { cursor: pointer; }
 #diagram text { fill: var(--ink); font-size: 15px; font-weight: 600; }
 #diagram .sub { fill: var(--soft); font-size: 13.5px; font-weight: 400; font-variant-numeric: tabular-nums; }
 #diagram .layer { fill: var(--soft); font-size: 14px; font-weight: 400; }
+.area { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+#diagram .place { fill: var(--soft); }
 .node rect { fill: var(--page); stroke: var(--rule); stroke-width: 1.5; transition: fill .25s, stroke .25s; }
 .node.on rect { fill: var(--tint); stroke: var(--bar); }
 .edge { fill: none; stroke: var(--rule); stroke-width: 1.5; transition: stroke .25s; }
