@@ -85,7 +85,7 @@ The only part these cannot cover is Auto Loader, which exists only on Databricks
 
 ## Run it on Azure Databricks
 
-This costs money: Databricks bills serverless compute while a job runs. You need an Azure subscription where you are the owner, the Azure CLI (logged in) and Terraform. Put `subscription_id = "..."` in `infra/terraform.tfvars`, which git ignores.
+This costs money: Databricks bills serverless compute while a job runs. This project cost USD 6.87 on Azure in total: the full month and all the test runs before it. You need an Azure subscription where you are the owner, the Azure CLI (logged in) and Terraform. Put `subscription_id = "..."` in `infra/terraform.tfvars`, which git ignores.
 
 ```sh
 make deploy    # workspace, storage, Unity Catalog, the job, and a budget alert
