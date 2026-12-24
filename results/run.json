@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "file": "ADAUSDT-trades-2026-11-01.zip",
+      "bytes": 348519,
+      "published_sha256": "0bd983dea240a26edf36e4d5f4f33f0c980cfcfa4bef19145e3d5ccdf827d0ea",
+      "actual_sha256": "0bd983dea240a26edf36e4d5f4f33f0c980cfcfa4bef19145e3d5ccdf827d0ea"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-01.zip",
+      "bytes": 1910841,
+      "published_sha256": "d2adc2fe17ac849ea8a9b4f2d6815c73c1029a503c7022838b91ec2e683b69a2",
+      "actual_sha256": "d2adc2fe17ac849ea8a9b4f2d6815c73c1029a503c7022838b91ec2e683b69a2"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-01.zip",
+      "bytes": 4455836,
+      "published_sha256": "363be1ddbca3f85547a85a4b8cc0d14db826251e9c045b8475b58bc0022787a2",
+      "actual_sha256": "363be1ddbca3f85547a85a4b8cc0d14db826251e9c045b8475b58bc0022787a2"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-01.zip",
+      "bytes": 9493726,
+      "published_sha256": "4b8107a0a8c1ede41720871ed3d852833e7bfdafe0e04a3f2180e99a1396560e",
+      "actual_sha256": "4b8107a0a8c1ede41720871ed3d852833e7bfdafe0e04a3f2180e99a1396560e"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-01.zip",
+      "bytes": 1027775,
+      "published_sha256": "ee00d1a36901e12bc7ded5a22e491974de7fe78adc58c9d8e3e225db5fe0b846",
+      "actual_sha256": "ee00d1a36901e12bc7ded5a22e491974de7fe78adc58c9d8e3e225db5fe0b846"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-01.zip",
+      "bytes": 6256126,
+      "published_sha256": "64cb38844c789306f2f51edde0ec6d6ba4d9744c08cf9e8e8f937abf3c13f633",
+      "actual_sha256": "64cb38844c789306f2f51edde0ec6d6ba4d9744c08cf9e8e8f937abf3c13f633"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-01.zip",
+      "bytes": 1947106,
+      "published_sha256": "b59432e52116639040e9e944a64d7fa04aa34c76c3d8f54155f874419eaa368e",
+      "actual_sha256": "b59432e52116639040e9e944a64d7fa04aa34c76c3d8f54155f874419eaa368e"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-01.zip",
+      "bytes": 2616559,
+      "published_sha256": "d386d70ae95975ecf404f507a85735f1b0bdc22b913d9db71c1227c6594b448d",
+      "actual_sha256": "d386d70ae95975ecf404f507a85735f1b0bdc22b913d9db71c1227c6594b448d"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-01.zip",
+      "bytes": 1214890,
+      "published_sha256": "13089dd01468891438a47521493abea17ff029a32e088a1865c7beca35733b66",
+      "actual_sha256": "13089dd01468891438a47521493abea17ff029a32e088a1865c7beca35733b66"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-01.zip",
+      "bytes": 1721208,
+      "published_sha256": "189f23b96594b4d421bcb72021b0d8c7137c500eb3547e3cd592b8b71698488b",
+      "actual_sha256": "189f23b96594b4d421bcb72021b0d8c7137c500eb3547e3cd592b8b71698488b"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-02.zip",
+      "bytes": 581848,
+      "published_sha256": "ec8fb23f9b251356cfb8b929b149ec7d00715595471c8b506bd66aac7792f2f4",
+      "actual_sha256": "ec8fb23f9b251356cfb8b929b149ec7d00715595471c8b506bd66aac7792f2f4"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-02.zip",
+      "bytes": 1623702,
+      "published_sha256": "95aab4e321fad0d30226996f04b1b7e2a97cbd17a0254d74c959108eb9b97eb4",
+      "actual_sha256": "95aab4e321fad0d30226996f04b1b7e2a97cbd17a0254d74c959108eb9b97eb4"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-02.zip",
+      "bytes": 5406344,
+      "published_sha256": "fa8e53ecc7f941ee9122286e22dd22936d2c8f9ddf5f3e765e6d2a760fd8fb8b",
+      "actual_sha256": "fa8e53ecc7f941ee9122286e22dd22936d2c8f9ddf5f3e765e6d2a760fd8fb8b"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-02.zip",
+      "bytes": 21286693,
+      "published_sha256": "bcf9fb483eefa6fd1685a876793a91f53fa761a93ed689b81768715b00c49f03",
+      "actual_sha256": "bcf9fb483eefa6fd1685a876793a91f53fa761a93ed689b81768715b00c49f03"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-02.zip",
+      "bytes": 2101843,
+      "published_sha256": "4f4ea578e4502882e0cdbb9b72c7130c5a6cd2fc8f1aca51674ac5e93cba335d",
+      "actual_sha256": "4f4ea578e4502882e0cdbb9b72c7130c5a6cd2fc8f1aca51674ac5e93cba335d"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-02.zip",
+      "bytes": 14826617,
+      "published_sha256": "b346c91aff9de94c7a78c808201de6108216248f5d1aadbc1b569a0abe5b2125",
+      "actual_sha256": "b346c91aff9de94c7a78c808201de6108216248f5d1aadbc1b569a0abe5b2125"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-02.zip",
+      "bytes": 2583754,
+      "published_sha256": "8d5c77799b84fd1ceb658b9796e471daa8c979cf126d173e7f4033ef83ba6508",
+      "actual_sha256": "8d5c77799b84fd1ceb658b9796e471daa8c979cf126d173e7f4033ef83ba6508"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-02.zip",
+      "bytes": 1940043,
+      "published_sha256": "389527c5507ef3c0b808db4df797edddd33492a8c914b51c85d7358295555c4c",
+      "actual_sha256": "389527c5507ef3c0b808db4df797edddd33492a8c914b51c85d7358295555c4c"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-02.zip",
+      "bytes": 3332706,
+      "published_sha256": "7cf62aaab0b1da39798adcef762e887334b42db49641081b207c428278beb663",
+      "actual_sha256": "7cf62aaab0b1da39798adcef762e887334b42db49641081b207c428278beb663"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-02.zip",
+      "bytes": 5975975,
+      "published_sha256": "4e30fd60c00f57f33054658de87bcab58308a75b12c9099f946d4dc50e6d5cf0",
+      "actual_sha256": "4e30fd60c00f57f33054658de87bcab58308a75b12c9099f946d4dc50e6d5cf0"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-03.zip",
+      "bytes": 455509,
+      "published_sha256": "4b096c58e5d6542f38065ea209e55dfd7a99a044c8f1529577dbe0b7c8f09a20",
+      "actual_sha256": "4b096c58e5d6542f38065ea209e55dfd7a99a044c8f1529577dbe0b7c8f09a20"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-03.zip",
+      "bytes": 1339191,
+      "published_sha256": "8a2c8f0be97c836c9265c163cfe0acaa5279a5ae63b893c628e709e30f8626f1",
+      "actual_sha256": "8a2c8f0be97c836c9265c163cfe0acaa5279a5ae63b893c628e709e30f8626f1"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-03.zip",
+      "bytes": 4558465,
+      "published_sha256": "1709722861e466ea3d174ad9376264f87542f1588db0a0a09a972127c91de40d",
+      "actual_sha256": "1709722861e466ea3d174ad9376264f87542f1588db0a0a09a972127c91de40d"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-03.zip",
+      "bytes": 18770715,
+      "published_sha256": "4d459160812a36e7a98cd5a7e1e360879b8703b88708ed2cd3b5a7f73548b59f",
+      "actual_sha256": "4d459160812a36e7a98cd5a7e1e360879b8703b88708ed2cd3b5a7f73548b59f"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-03.zip",
+      "bytes": 1430444,
+      "published_sha256": "29f72ffd25f2ddd040af1ac140d23b190394bdb968da2f53155a41b807a27d08",
+      "actual_sha256": "29f72ffd25f2ddd040af1ac140d23b190394bdb968da2f53155a41b807a27d08"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-03.zip",
+      "bytes": 10775432,
+      "published_sha256": "0dbbbf6b6bdf915d10f9a9423cee997df66e79b1c9a73936e580179a021c7ac9",
+      "actual_sha256": "0dbbbf6b6bdf915d10f9a9423cee997df66e79b1c9a73936e580179a021c7ac9"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-03.zip",
+      "bytes": 1814342,
+      "published_sha256": "4ef1a5d61a3a59d426ba484b0538c409e63575b360faa269338167236f801a82",
+      "actual_sha256": "4ef1a5d61a3a59d426ba484b0538c409e63575b360faa269338167236f801a82"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-03.zip",
+      "bytes": 3685574,
+      "published_sha256": "e12454ba3117ec0b1f6f29a68ac77d05c32069bf81913ce31c31d7fb9a945496",
+      "actual_sha256": "e12454ba3117ec0b1f6f29a68ac77d05c32069bf81913ce31c31d7fb9a945496"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-03.zip",
+      "bytes": 1724949,
+      "published_sha256": "6dadc2ed63d0bc590b6112a79ac69f2550fc1d212291453a10bbbb62e1e51544",
+      "actual_sha256": "6dadc2ed63d0bc590b6112a79ac69f2550fc1d212291453a10bbbb62e1e51544"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-03.zip",
+      "bytes": 3322908,
+      "published_sha256": "1b618eadba5da168e0604278534649a7d93403bcb128218e39bd1ba27dbe1080",
+      "actual_sha256": "1b618eadba5da168e0604278534649a7d93403bcb128218e39bd1ba27dbe1080"
+    }
+  ],
+  "batches": [
+    {
+      "batch": "2026-11-01",
+      "seconds": {
+        "bronze": 46.9,
+        "market": 22.7,
+        "accounts": 10.3,
+        "orders": 12.2,
+        "fills": 13.4,
+        "positions": 7.4,
+        "ledger": 16.1
+      }
+    },
+    {
+      "batch": "2026-11-02-late",
+      "seconds": {
+        "bronze": 19.9,
+        "market": 11.4,
+        "accounts": 5.4,
+        "orders": 7.0,
+        "fills": 9.8,
+        "positions": 4.7,
+        "ledger": 13.8
+      }
+    },
+    {
+      "batch": "2026-11-02",
+      "seconds": {
+        "bronze": 32.9,
+        "market": 33.4,
+        "accounts": 10.5,
+        "orders": 12.4,
+        "fills": 13.9,
+        "positions": 5.3,
+        "ledger": 14.6
+      }
+    },
+    {
+      "batch": "2026-11-03",
+      "seconds": {
+        "bronze": 35.6,
+        "market": 33.8,
+        "accounts": 10.7,
+        "orders": 10.5,
+        "fills": 13.0,
+        "positions": 5.2,
+        "ledger": 15.4
+      }
+    }
+  ],
+  "rows": {
+    "bronze.market_trades": 16999427,
+    "bronze.account_changes": 25113,
+    "bronze.client_orders": 150919,
+    "bronze.ledger_entries": 12178,
+    "bronze.statement_lines": 6104,
+    "silver.market_trades": 16999427,
+    "silver.trade_minutes": 43160,
+    "silver.accounts": 20600,
+    "silver.account_history": 23900,
+    "silver.client_orders": 147877,
+    "silver.fills": 147560,
+    "silver.ledger": 307048,
+    "silver.statement_lines": 5994,
+    "silver.quarantine": 333,
+    "gold.minute_bars": 43160,
+    "gold.positions": 222113,
+    "gold.breaks": 2116
+  },
+  "market": {
+    "repeated_trade_ids": 0,
+    "binance_bars": {
+      "compared": 43160,
+      "different": 0
+    },
+    "pairs": {
+      "BTCUSDT": {
+        "trades": 6940365,
+        "bar_trades": 6940365,
+        "quantity": "31745.25181000",
+        "bar_quantity": "31745.25181000"
+      },
+      "SUIUSDT": {
+        "trades": 516196,
+        "bar_trades": 516196,
+        "quantity": "70185113.60000000",
+        "bar_quantity": "70185113.60000000"
+      },
+      "BNBUSDT": {
+        "trades": 1494147,
+        "bar_trades": 1494147,
+        "quantity": "306754.08400000",
+        "bar_quantity": "306754.08400000"
+      },
+      "XRPUSDT": {
+        "trades": 868032,
+        "bar_trades": 868032,
+        "quantity": "174875337.90000000",
+        "bar_quantity": "174875337.90000000"
+      },
+      "ETHUSDT": {
+        "trades": 4150234,
+        "bar_trades": 4150234,
+        "quantity": "489865.19160000",
+        "bar_quantity": "489865.19160000"
+      },
+      "AVAXUSDT": {
+        "trades": 521949,
+        "bar_trades": 521949,
+        "quantity": "6052245.59000000",
+        "bar_quantity": "6052245.59000000"
+      },
+      "LINKUSDT": {
+        "trades": 650357,
+        "bar_trades": 650357,
+        "quantity": "5667513.19000000",
+        "bar_quantity": "5667513.19000000"
+      },
+      "DOGEUSDT": {
+        "trades": 536269,
+        "bar_trades": 536269,
+        "quantity": "744715975.00000000",
+        "bar_quantity": "744715975.00000000"
+      },
+      "SOLUSDT": {
+        "trades": 1196044,
+        "bar_trades": 1196044,
+        "quantity": "3863568.90900000",
+        "bar_quantity": "3863568.90900000"
+      },
+      "ADAUSDT": {
+        "trades": 125834,
+        "bar_trades": 125834,
+        "quantity": "153329716.00000000",
+        "bar_quantity": "153329716.00000000"
+      }
+    }
+  },
+  "fills": {
+    "accepted": 147574,
+    "filled": 147560,
+    "too_early": 0,
+    "reference_too_late": 0,
+    "skipped_a_trade": 0,
+    "no_reference": 0,
+    "not_a_market_trade": 0,
+    "unfilled": 14,
+    "unfilled_with_a_later_trade": 0
+  },
+  "positions": {
+    "rows": 222113,
+    "days": 3,
+    "negative": 0,
+    "without_a_price": 0,
+    "profit": "-574293.57827091",
+    "net_cost": "111928951.13294275",
+    "final_value": "111354657.55467184"
+  },
+  "ledger": {
+    "books": {
+      "customers": "101899476.86294275",
+      "bank": "10029474.27000000",
+      "market": "-111928951.13294275"
+    },
+    "unbalanced_movements": 0,
+    "misbooked_fill_entries": 0,
+    "statement_total": "10058245.48000000",
+    "open_break_total": "28771.21000000",
+    "open_breaks": 121,
+    "closed_breaks": 1995
+  },
+  "late": {
+    "pair": "SOLUSDT",
+    "day": "2026-11-02",
+    "before": {
+      "minute_bars": 0,
+      "orders_filled_that_day": 0,
+      "average_slippage_bps": "269.76",
+      "closing_price": "94.53000000",
+      "positions_value": "4525556.56847430",
+      "open_breaks": 1983
+    },
+    "after": {
+      "minute_bars": 1440,
+      "orders_filled_that_day": 5101,
+      "average_slippage_bps": "0.51",
+      "closing_price": "91.98000000",
+      "positions_value": "8150954.68404000",
+      "open_breaks": 32
+    }
+  },
+  "truth": {
+    "accounts": {
+      "compared": 20600,
+      "different": 0
+    },
+    "account_history": {
+      "compared": 23900,
+      "different": 0
+    },
+    "client_orders": {
+      "compared": 147574,
+      "different": 0
+    },
+    "holdings": {
+      "compared": 98867,
+      "different": 0
+    },
+    "cash_entries": {
+      "compared": 11928,
+      "different": 0
+    },
+    "breaks": {
+      "compared": 2116,
+      "different": 0
+    },
+    "quarantine": {
+      "compared": 8,
+      "different": 0
+    }
+  }
+}

@@ -33,6 +33,8 @@ jobs:
         run: make lint
       - name: Tests
         run: make test
+      - name: Check the published results
+        run: uv run python -m brokerage.checker results/run.json
       - name: Tiny Run and checker
         run: make tiny-run
 
