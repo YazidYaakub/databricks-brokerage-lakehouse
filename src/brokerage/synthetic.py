@@ -56,13 +56,20 @@ class Brokerage:
             _write_lines(root / "truth" / f"{table}.jsonl", map(json.dumps, rows))
 
 
-def simulate(days: list[date], pairs: list[str], size: Size, seed: int = 1) -> Brokerage:
+def late_batch(day: date) -> str:
+    return f"{day}-late"
+
+
+def simulate(
+    days: list[date], pairs: list[str], size: Size, seed: int = 1, late_day: date | None = None
+) -> Brokerage:
+    """`late_day` is the day whose bank statement arrives after all the other files."""
     brokerage = Brokerage()
     changes = _account_changes(days, size, random.Random(f"{seed}-accounts"))
     _deliver_account_changes(brokerage, days, changes, random.Random(f"{seed}-delivery"))
     orders = _client_orders(days, pairs, size, changes, random.Random(f"{seed}-orders"))
     _deliver_client_orders(brokerage, days, orders, random.Random(f"{seed}-order-delivery"))
-    _cash(brokerage, days, size, changes, random.Random(f"{seed}-cash"))
+    _cash(brokerage, days, size, changes, late_day, random.Random(f"{seed}-cash"))
     return brokerage
 
 
@@ -295,7 +302,12 @@ def _deliver_client_orders(
 
 
 def _cash(
-    brokerage: Brokerage, days: list[date], size: Size, changes: list[dict], rng: random.Random
+    brokerage: Brokerage,
+    days: list[date],
+    size: Size,
+    changes: list[dict],
+    late_day: date | None,
+    rng: random.Random,
 ) -> None:
     """Deposits and withdrawals in the Ledger, and the bank's statement of the same payments."""
     entries, lines = brokerage.files["ledger_entries"], brokerage.files["statement_lines"]
@@ -303,6 +315,9 @@ def _cash(
     ids = [c["after"]["account_id"] for c in changes if c["op"] == "c"]
     batches = [str(d) for d in days]
     line_numbers = itertools.count(1)
+    # What each batch truly brings, for working out the Breaks.
+    booked: dict[str, dict[str, Decimal]] = defaultdict(dict)
+    stated: dict[str, list[tuple[str, Decimal]]] = defaultdict(list)
 
     def book(batch: str, reference: str, account: str, amount: Decimal, at: int) -> None:
         for name, signed in (("bank", amount), ("customers", -amount)):
@@ -325,6 +340,7 @@ def _cash(
             if rng.random() < 0.02:
                 entries[batch].append(line)
             truth["cash_entries"].append({**entry, "amount": f"{signed:f}"})
+        booked[batch][reference] = amount
 
     def state(batch: str, reference: str, amount: Decimal) -> None:
         line = {
@@ -336,10 +352,7 @@ def _cash(
         lines[batch].append(json.dumps(line))
         if rng.random() < 0.02:
             lines[batch].append(json.dumps(line))
-
-    def expect(reference: str, kind: str, difference: Decimal, closed: bool) -> None:
-        row = {"reference": reference, "type": kind, "difference": f"{difference:f}"}
-        truth["breaks"].append({**row, "closed": closed})
+        stated[batch].append((reference, amount))
 
     for i, (day, batch) in enumerate(zip(days, batches, strict=True)):
         following = batches[i + 1] if i + 1 < len(batches) else None
@@ -359,25 +372,15 @@ def _cash(
 
             if problem == "ledger_late" and following:
                 book(following, reference, account, amount, at)
-                expect(reference, "missing_from_ledger", amount, closed=True)
-            elif problem in ("ledger_late", "ledger_never"):
-                expect(reference, "missing_from_ledger", amount, closed=False)
-            else:
+            elif problem not in ("ledger_late", "ledger_never"):
                 book(batch, reference, account, amount, at)
 
             if problem == "bank_late" and following:
                 state(following, reference, amount)
-                expect(reference, "missing_from_bank", -amount, closed=True)
-            elif problem in ("bank_late", "bank_never"):
-                expect(reference, "missing_from_bank", -amount, closed=False)
-            elif problem == "wrong":
-                state(batch, reference, amount + 1)
-                expect(reference, "amount_differs", Decimal(1), closed=False)
-            else:
-                state(batch, reference, amount)
+            elif problem not in ("bank_late", "bank_never"):
+                state(batch, reference, amount + 1 if problem == "wrong" else amount)
             if problem == "twice":
                 state(batch, reference, amount)
-                expect(reference, "duplicate_statement_line", amount, closed=False)
 
         uneven = {"movement_id": f"X{i}", "kind": "deposit", "account_id": "A000001"}
         uneven["booked_at_us"] = midnight(day)
@@ -408,6 +411,38 @@ def _cash(
         brokerage.quarantined["statement_lines", "malformed"] += 1
         rng.shuffle(entries[batch])
         rng.shuffle(lines[batch])
+
+    if late_day:
+        batches.append(late_batch(late_day))
+        for source in (lines, stated):
+            source[batches[-1]] = source.pop(str(late_day))
+    truth["breaks"] = _breaks([(booked[b], stated[b]) for b in batches])
+
+
+def _breaks(batches: list[tuple[dict, list]]) -> list[dict]:
+    """Every Break found after any batch, and whether it was still there after the last."""
+    ledger, bank = {}, defaultdict(list)
+    seen: dict[tuple[str, str], Decimal] = {}
+    for booked, stated in batches:
+        ledger.update(booked)
+        for reference, amount in stated:
+            bank[reference].append(amount)
+        now = {}
+        for reference in ledger.keys() | bank.keys():
+            entry, lines = ledger.get(reference), bank.get(reference)
+            if lines is None:
+                now[reference, "missing_from_bank"] = -entry
+            elif entry is None:
+                now[reference, "missing_from_ledger"] = sum(lines)
+            elif len(lines) > 1:
+                now[reference, "duplicate_statement_line"] = sum(lines) - entry
+            elif lines[0] != entry:
+                now[reference, "amount_differs"] = lines[0] - entry
+        seen.update(now)
+    return [
+        {"reference": r, "type": t, "difference": f"{d:f}", "closed": (r, t) not in now}
+        for (r, t), d in sorted(seen.items())
+    ]
 
 
 def _round(quantity: Decimal) -> Decimal:

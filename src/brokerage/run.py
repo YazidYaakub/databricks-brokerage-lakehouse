@@ -17,6 +17,7 @@ from brokerage import (
     checker,
     fills,
     generator,
+    late,
     ledger,
     market,
     orders,
@@ -36,8 +37,11 @@ class Run:
         pairs: list[str],
         brokerage: Path,
         market_url: str = binance.PUBLIC_URL,
+        late: tuple[str, date] | None = None,
     ):
-        """`brokerage` holds the generator's files and the Truth file."""
+        """`brokerage` holds the generator's files and the Truth file. `late` is the Trading pair
+        and day whose Market trades are held back until every other day is done."""
+        self.late = late
         self.lake, self.pairs, self.brokerage, self.market_url = lake, pairs, brokerage, market_url
         lake.create_tables()
 
@@ -80,9 +84,28 @@ class Run:
         self._log("batches", batch_id, {"batch": batch_id, "seconds": seconds})
 
     def day(self, day: date) -> None:
-        self.land_market_trades(str(day), day)
+        pairs = [p for p in self.pairs if (p, day) != self.late]
+        self.land_market_trades(str(day), day, pairs)
         self.land_brokerage(str(day))
         self.process(str(day))
+
+    def late_batch(self) -> None:
+        """Land what was held back, and note what the tables said before and after."""
+        pair, day = self.late
+        batch_id = synthetic.late_batch(day)
+        before = self.lake.files / "log" / "late" / "before.json"
+        if not before.exists():  # a retry must not overwrite it with corrected numbers
+            self._log("late", "before", late.snapshot(self.lake, pair, day))
+        self.land_market_trades(batch_id, day, [pair])
+        self.land_brokerage(batch_id)
+        self.process(batch_id)
+        self._log("late", "after", late.snapshot(self.lake, pair, day))
+
+    def _late_results(self) -> dict | None:
+        if self.late is None:
+            return None
+        after, before = self._logged("late")  # in order of file name
+        return {"pair": self.late[0], "day": str(self.late[1]), "before": before, "after": after}
 
     def _log(self, kind: str, name: str, entry: dict) -> None:
         folder = self.lake.files / "log" / kind
@@ -133,6 +156,7 @@ class Run:
             "fills": fills.check(lake),
             "positions": positions.check(lake),
             "ledger": ledger.check(lake),
+            "late": self._late_results(),
             "truth": truth.compare(lake, self.brokerage / "truth"),
         }
 
@@ -156,11 +180,15 @@ def main() -> None:
                 trades = generator.market_trades(pair, day, args.trades)
                 generator.write_binance_file(root / "binance", pair, day, trades)
         lake = Lakehouse(spark, "spark_catalog", root / "files")
-        synthetic.simulate(days, pairs, synthetic.TINY).write(root / "brokerage")
-        run = Run(lake, pairs, root / "brokerage", (root / "binance").as_uri())
+        synthetic.simulate(days, pairs, synthetic.TINY, late_day=days[1]).write(root / "brokerage")
+        run = Run(
+            lake, pairs, root / "brokerage", (root / "binance").as_uri(), late=(pairs[1], days[1])
+        )
         for day in days:
             print(f"Processing {day}", flush=True)
             run.day(day)
+        print("Processing the late files", flush=True)
+        run.late_batch()
         results = run.results()
         lake.table("gold.minute_bars").orderBy("pair", "minute").show(5, truncate=False)
         spark.stop()

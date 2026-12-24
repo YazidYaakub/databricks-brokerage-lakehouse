@@ -37,6 +37,7 @@ def check(results: dict) -> list[str]:
         *_fills(results),
         *_positions(results),
         *_ledger(results),
+        *_late(results),
         *_truth(results),
     ]
 
@@ -135,6 +136,19 @@ def _ledger(results: dict) -> list[str]:
             f"bank and Ledger differ by {gap}, open Breaks explain {ledger['open_break_total']}"
         )
     return problems
+
+
+def _late(results: dict) -> list[str]:
+    """That the late day ends up right is checked with everything else. This checks that it was
+    wrong before, or the Run would show nothing."""
+    late = results["late"]
+    if late is None:
+        return ["no Late batch"]
+    return [
+        f"the Late batch did not change {fact.replace('_', ' ')} for {late['pair']} {late['day']}"
+        for fact, before in late["before"].items()
+        if late["after"][fact] == before
+    ]
 
 
 def _truth(results: dict) -> list[str]:

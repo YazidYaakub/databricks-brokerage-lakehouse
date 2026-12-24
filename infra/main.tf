@@ -127,6 +127,8 @@ locals {
     "--catalog", databricks_catalog.this.name,
     "--files", databricks_volume.files.volume_path,
     "--pairs", join(",", var.pairs),
+    "--late-pair", var.late.pair,
+    "--late-day", var.late.day,
   ]
 }
 
@@ -183,11 +185,26 @@ resource "databricks_job" "run" {
   }
 
   task {
+    task_key        = "late"
+    environment_key = "default"
+    timeout_seconds = 30 * 60
+    max_retries     = 1
+    depends_on {
+      task_key = "days"
+    }
+    python_wheel_task {
+      package_name = "brokerage"
+      entry_point  = "brokerage-job"
+      parameters   = concat(["late"], local.arguments)
+    }
+  }
+
+  task {
     task_key        = "results"
     environment_key = "default"
     timeout_seconds = 15 * 60
     depends_on {
-      task_key = "days"
+      task_key = "late"
     }
     python_wheel_task {
       package_name = "brokerage"
