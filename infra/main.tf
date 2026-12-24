@@ -150,7 +150,21 @@ resource "databricks_job" "run" {
   }
 
   task {
+    task_key        = "generate"
+    environment_key = "default"
+    timeout_seconds = 30 * 60
+    python_wheel_task {
+      package_name = "brokerage"
+      entry_point  = "brokerage-job"
+      parameters   = concat(["generate", "--days", "{{job.parameters.days}}"], local.arguments)
+    }
+  }
+
+  task {
     task_key = "days"
+    depends_on {
+      task_key = "generate"
+    }
     for_each_task {
       inputs      = "{{job.parameters.days}}"
       concurrency = 1

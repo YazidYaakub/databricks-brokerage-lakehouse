@@ -85,5 +85,5 @@ Files for an earlier day that land after later days were processed; the Silver a
 _Avoid_: backfill, late data, Late document (the StarRocks project's term)
 
 **Truth file**:
-What the synthetic data generator writes alongside its data: the exact counts and totals the pipeline must produce, which the checker compares against.
+What the synthetic data generator writes alongside its data: the exact rows the pipeline must produce, which the checker compares against.
 _Avoid_: expected output, oracle, fixture

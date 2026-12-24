@@ -6,13 +6,14 @@ from decimal import Decimal
 from pathlib import Path
 
 VERSION = 1
+TRUTH_TABLES = ("accounts", "account_history", "quarantine")
 
 
 def check(results: dict) -> list[str]:
     """Every problem found, or an empty list."""
     if results.get("version") != VERSION:
         return [f"results file version {results.get('version')}, expected {VERSION}"]
-    return [*_files(results), *_market(results)]
+    return [*_files(results), *_market(results), *_truth(results)]
 
 
 def _files(results: dict) -> list[str]:
@@ -47,6 +48,19 @@ def _market(results: dict) -> list[str]:
         if _number(m["quantity"]) != _number(m["bar_quantity"]):
             problems.append(
                 f"{pair}: Minute bar quantity {m['bar_quantity']}, Silver has {m['quantity']}"
+            )
+    return problems
+
+
+def _truth(results: dict) -> list[str]:
+    truth = results["truth"]
+    problems = [f"{t}: not compared with the Truth file" for t in TRUTH_TABLES if t not in truth]
+    for table, c in truth.items():
+        if not c["compared"]:
+            problems.append(f"{table}: nothing to compare with the Truth file")
+        if c["different"]:
+            problems.append(
+                f"{table}: {c['different']} of {c['compared']} rows differ from the Truth file"
             )
     return problems
 

@@ -4,14 +4,18 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import functions as F
 
 BRONZE = """
     value STRING, source_file STRING, batch_id STRING, loaded_at TIMESTAMP
 """
 
+SOURCES = ("market_trades", "account_changes")
+
 # table -> (columns, partition column)
 TABLES = {
     "bronze.market_trades": (BRONZE, "batch_id"),
+    "bronze.account_changes": (BRONZE, "batch_id"),
     "silver.market_trades": (
         """
         pair STRING, trade_id BIGINT, price DECIMAL(18,8), quantity DECIMAL(18,8),
@@ -26,6 +30,22 @@ TABLES = {
         first_trade STRUCT<traded_at: TIMESTAMP, trade_id: BIGINT, price: DECIMAL(18,8)>,
         last_trade STRUCT<traded_at: TIMESTAMP, trade_id: BIGINT, price: DECIMAL(18,8)>,
         high DECIMAL(18,8), low DECIMAL(18,8), quantity DECIMAL(28,8), trades BIGINT
+        """,
+        None,
+    ),
+    # The latest state of every Account, deleted ones included.
+    "silver.accounts": (
+        """
+        account_id STRING, name STRING, country STRING, tier STRING, deleted BOOLEAN,
+        changed_at TIMESTAMP, sequence BIGINT
+        """,
+        None,
+    ),
+    # One row per change. A deleted row says from when the Account no longer exists.
+    "silver.account_history": (
+        """
+        account_id STRING, name STRING, country STRING, tier STRING, deleted BOOLEAN,
+        sequence BIGINT, valid_from TIMESTAMP, valid_to TIMESTAMP
         """,
         None,
     ),
@@ -60,7 +80,13 @@ class Lakehouse:
     def landing(self, source: str) -> Path:
         return self.files / "landing" / source
 
+    def landed(self, source: str, batch_id: str) -> DataFrame:
+        """One batch's records in Bronze."""
+        return self.table(f"bronze.{source}").where(F.col("batch_id") == batch_id)
+
     def create_tables(self) -> None:
+        for source in SOURCES:
+            self.landing(source).mkdir(parents=True, exist_ok=True)
         for layer in ("bronze", "silver", "gold"):
             self.spark.sql(f"CREATE SCHEMA IF NOT EXISTS {self.catalog}.{self.prefix}{layer}")
         for table, (columns, partition) in TABLES.items():
@@ -78,6 +104,13 @@ class Lakehouse:
             .mode("overwrite")
             .option("replaceWhere", where)
             .saveAsTable(self.name(table))
+        )
+
+    def quarantine(self, source: str, batch_id: str, rejected: DataFrame) -> None:
+        self.replace(
+            "silver.quarantine",
+            rejected.withColumn("source", F.lit(source)),
+            f"source = '{source}' AND batch_id = '{batch_id}'",
         )
 
 
