@@ -104,6 +104,12 @@
       "actual_sha256": "8d5c77799b84fd1ceb658b9796e471daa8c979cf126d173e7f4033ef83ba6508"
     },
     {
+      "file": "SOLUSDT-trades-2026-11-02.zip",
+      "bytes": 5975975,
+      "published_sha256": "4e30fd60c00f57f33054658de87bcab58308a75b12c9099f946d4dc50e6d5cf0",
+      "actual_sha256": "4e30fd60c00f57f33054658de87bcab58308a75b12c9099f946d4dc50e6d5cf0"
+    },
+    {
       "file": "SUIUSDT-trades-2026-11-02.zip",
       "bytes": 1940043,
       "published_sha256": "389527c5507ef3c0b808db4df797edddd33492a8c914b51c85d7358295555c4c",
@@ -114,12 +120,6 @@
       "bytes": 3332706,
       "published_sha256": "7cf62aaab0b1da39798adcef762e887334b42db49641081b207c428278beb663",
       "actual_sha256": "7cf62aaab0b1da39798adcef762e887334b42db49641081b207c428278beb663"
-    },
-    {
-      "file": "SOLUSDT-trades-2026-11-02.zip",
-      "bytes": 5975975,
-      "published_sha256": "4e30fd60c00f57f33054658de87bcab58308a75b12c9099f946d4dc50e6d5cf0",
-      "actual_sha256": "4e30fd60c00f57f33054658de87bcab58308a75b12c9099f946d4dc50e6d5cf0"
     },
     {
       "file": "ADAUSDT-trades-2026-11-03.zip",
@@ -180,222 +180,2199 @@
       "bytes": 3322908,
       "published_sha256": "1b618eadba5da168e0604278534649a7d93403bcb128218e39bd1ba27dbe1080",
       "actual_sha256": "1b618eadba5da168e0604278534649a7d93403bcb128218e39bd1ba27dbe1080"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-04.zip",
+      "bytes": 1144624,
+      "published_sha256": "aaf1f1921833397a1dc288281ecd9b24dfb2a804e778cae3774ad16861191bf8",
+      "actual_sha256": "aaf1f1921833397a1dc288281ecd9b24dfb2a804e778cae3774ad16861191bf8"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-04.zip",
+      "bytes": 1708224,
+      "published_sha256": "5a12a83bc34eafb8fdae9da2d6bbc23655cfea320ad87f8f43f7c760cf7fb503",
+      "actual_sha256": "5a12a83bc34eafb8fdae9da2d6bbc23655cfea320ad87f8f43f7c760cf7fb503"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-04.zip",
+      "bytes": 7180900,
+      "published_sha256": "3c5edea60ae11a40cd955cbeec548d7392249432bacb63f8d07e7ac9cadc5fc0",
+      "actual_sha256": "3c5edea60ae11a40cd955cbeec548d7392249432bacb63f8d07e7ac9cadc5fc0"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-04.zip",
+      "bytes": 30978941,
+      "published_sha256": "c3272c4b8a551e66168f4dda93414f53b27797f41cab894154ca1f29de2f3d9c",
+      "actual_sha256": "c3272c4b8a551e66168f4dda93414f53b27797f41cab894154ca1f29de2f3d9c"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-04.zip",
+      "bytes": 3439472,
+      "published_sha256": "2015848ffc698d2b5668c6370f512fea47e09fcb3b33e991b69eed8018d1e8c9",
+      "actual_sha256": "2015848ffc698d2b5668c6370f512fea47e09fcb3b33e991b69eed8018d1e8c9"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-04.zip",
+      "bytes": 21142350,
+      "published_sha256": "114a0b46c6c20d64e47c766328b449c6aaace4bc7de26e726d57c8f853cbb644",
+      "actual_sha256": "114a0b46c6c20d64e47c766328b449c6aaace4bc7de26e726d57c8f853cbb644"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-04.zip",
+      "bytes": 2833823,
+      "published_sha256": "8c3dab5425260a4e8618c837464f902578883abb11bd417d2f34d9123437f021",
+      "actual_sha256": "8c3dab5425260a4e8618c837464f902578883abb11bd417d2f34d9123437f021"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-04.zip",
+      "bytes": 7720769,
+      "published_sha256": "e62c1f5a8a3aa8420b66dae012cff37e2f61566e8c584192d8ce0cb3770646cc",
+      "actual_sha256": "e62c1f5a8a3aa8420b66dae012cff37e2f61566e8c584192d8ce0cb3770646cc"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-04.zip",
+      "bytes": 3446416,
+      "published_sha256": "d0d1156841e8cfb8a97e9f78ed82354d6660778543b916ccbb3fd3662fc91e54",
+      "actual_sha256": "d0d1156841e8cfb8a97e9f78ed82354d6660778543b916ccbb3fd3662fc91e54"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-04.zip",
+      "bytes": 5732575,
+      "published_sha256": "420cd291848516f8869ad500dc0754c7a5047197591cfaa565d269460c81b795",
+      "actual_sha256": "420cd291848516f8869ad500dc0754c7a5047197591cfaa565d269460c81b795"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-05.zip",
+      "bytes": 1272619,
+      "published_sha256": "e4142b09f41e7bdbfcae7a28730c6ae5db3f0b6f4f33c852f8879267d15793bb",
+      "actual_sha256": "e4142b09f41e7bdbfcae7a28730c6ae5db3f0b6f4f33c852f8879267d15793bb"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-05.zip",
+      "bytes": 1687708,
+      "published_sha256": "3925b71024ef5371670c300a2bb1a46ee435c8b1f053adb1d4cc110e0a0d1d42",
+      "actual_sha256": "3925b71024ef5371670c300a2bb1a46ee435c8b1f053adb1d4cc110e0a0d1d42"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-05.zip",
+      "bytes": 7381451,
+      "published_sha256": "e695d2816f388d462380e96386675907e3f0ea9f598d3000d04a07798f9a3f76",
+      "actual_sha256": "e695d2816f388d462380e96386675907e3f0ea9f598d3000d04a07798f9a3f76"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-05.zip",
+      "bytes": 33980178,
+      "published_sha256": "83665885005a70221be4361be4a1140d3710bbfdb56dc9f20293c77c7dacd099",
+      "actual_sha256": "83665885005a70221be4361be4a1140d3710bbfdb56dc9f20293c77c7dacd099"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-05.zip",
+      "bytes": 3855865,
+      "published_sha256": "b33052daa21bf8a28481f732f52f30466cfe10a4ab2faae45e9ce6daf160864d",
+      "actual_sha256": "b33052daa21bf8a28481f732f52f30466cfe10a4ab2faae45e9ce6daf160864d"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-05.zip",
+      "bytes": 22900948,
+      "published_sha256": "24b8449ac43e73c6b9a0fdfc709f4a969a92400ad30e0522dc459465cf0d38f8",
+      "actual_sha256": "24b8449ac43e73c6b9a0fdfc709f4a969a92400ad30e0522dc459465cf0d38f8"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-05.zip",
+      "bytes": 2688119,
+      "published_sha256": "e4922ee81fe138d9b52c7364c1acf1161e0a62e9255899ad094ae486a623887f",
+      "actual_sha256": "e4922ee81fe138d9b52c7364c1acf1161e0a62e9255899ad094ae486a623887f"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-05.zip",
+      "bytes": 8550777,
+      "published_sha256": "9d9add0840925e63100f44596bd098f0850529d9192b94776452e1b51ed08a6a",
+      "actual_sha256": "9d9add0840925e63100f44596bd098f0850529d9192b94776452e1b51ed08a6a"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-05.zip",
+      "bytes": 3761314,
+      "published_sha256": "6d899ff9557e9bfb33ae9b4e03cad71a06dd6e98fde012fa4d905d18a5a6822f",
+      "actual_sha256": "6d899ff9557e9bfb33ae9b4e03cad71a06dd6e98fde012fa4d905d18a5a6822f"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-05.zip",
+      "bytes": 5971957,
+      "published_sha256": "c2413abcae804d7a03a2641a556be456cad76b148808d685519cfe6f8057db9b",
+      "actual_sha256": "c2413abcae804d7a03a2641a556be456cad76b148808d685519cfe6f8057db9b"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-06.zip",
+      "bytes": 816936,
+      "published_sha256": "1938d20329ca2816c8929469adae42c323270af85690b23188499a1329d382fd",
+      "actual_sha256": "1938d20329ca2816c8929469adae42c323270af85690b23188499a1329d382fd"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-06.zip",
+      "bytes": 1187359,
+      "published_sha256": "2616dca41006bdcfe990ebb28e54d9c4cf80fc879c59f0fc1ed0fe294235f163",
+      "actual_sha256": "2616dca41006bdcfe990ebb28e54d9c4cf80fc879c59f0fc1ed0fe294235f163"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-06.zip",
+      "bytes": 5006861,
+      "published_sha256": "e709d5ef06abede576bece6ac73eab7e7b33aca35450a4e2f8288333d5dd6696",
+      "actual_sha256": "e709d5ef06abede576bece6ac73eab7e7b33aca35450a4e2f8288333d5dd6696"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-06.zip",
+      "bytes": 25319571,
+      "published_sha256": "175f83ca48010291ec410ff0d9896f5d665163ff5f062a74b5303a177586bec5",
+      "actual_sha256": "175f83ca48010291ec410ff0d9896f5d665163ff5f062a74b5303a177586bec5"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-06.zip",
+      "bytes": 2287802,
+      "published_sha256": "cd21935cca9ce6df9b8f03acdea60fdc61d491a95f0e920f2abb48db434f2e41",
+      "actual_sha256": "cd21935cca9ce6df9b8f03acdea60fdc61d491a95f0e920f2abb48db434f2e41"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-06.zip",
+      "bytes": 16188813,
+      "published_sha256": "a040ca4d276df7e36d1c68d78c2ae0f3b091904d8810f009fae922fc413dc6db",
+      "actual_sha256": "a040ca4d276df7e36d1c68d78c2ae0f3b091904d8810f009fae922fc413dc6db"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-06.zip",
+      "bytes": 2008460,
+      "published_sha256": "c113c304e240b8223ddf09f0e364ea18834b9f9b9668c27973ad67ad8e049c07",
+      "actual_sha256": "c113c304e240b8223ddf09f0e364ea18834b9f9b9668c27973ad67ad8e049c07"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-06.zip",
+      "bytes": 5310879,
+      "published_sha256": "087f95d622dfe0394c3b73c29042347101438008279c91b79b388d1fd7bb8806",
+      "actual_sha256": "087f95d622dfe0394c3b73c29042347101438008279c91b79b388d1fd7bb8806"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-06.zip",
+      "bytes": 2095010,
+      "published_sha256": "3c04863188f15c751a1b613954f6e315a5fe222cab80716e53cb8383ad798334",
+      "actual_sha256": "3c04863188f15c751a1b613954f6e315a5fe222cab80716e53cb8383ad798334"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-06.zip",
+      "bytes": 5180036,
+      "published_sha256": "f6eb6eba22827b616f793bc24fd32e69d85277e445dd51cbf525c9c0d9b04e0c",
+      "actual_sha256": "f6eb6eba22827b616f793bc24fd32e69d85277e445dd51cbf525c9c0d9b04e0c"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-07.zip",
+      "bytes": 326947,
+      "published_sha256": "a911187a3ec2103631c7ed42b4ff7d0d977d028674ab004a584db72041d26d74",
+      "actual_sha256": "a911187a3ec2103631c7ed42b4ff7d0d977d028674ab004a584db72041d26d74"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-07.zip",
+      "bytes": 519565,
+      "published_sha256": "38c63ac568254c0542895ff680f794152700f7889b85a75f41d0d3f90132eabc",
+      "actual_sha256": "38c63ac568254c0542895ff680f794152700f7889b85a75f41d0d3f90132eabc"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-07.zip",
+      "bytes": 2882164,
+      "published_sha256": "a67cc4b34482abb74243bc6d148aacf048a21d73310f1c15e92618c0ad384e3e",
+      "actual_sha256": "a67cc4b34482abb74243bc6d148aacf048a21d73310f1c15e92618c0ad384e3e"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-07.zip",
+      "bytes": 6178013,
+      "published_sha256": "30f8814cd59dc204b4a5ccb5c6f95431c24a8e287abb6e8e485251a751317525",
+      "actual_sha256": "30f8814cd59dc204b4a5ccb5c6f95431c24a8e287abb6e8e485251a751317525"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-07.zip",
+      "bytes": 864891,
+      "published_sha256": "fb60e1dbe2e096fa940972c27ed160909395ac53ec598c158b2dd4194f6a11d8",
+      "actual_sha256": "fb60e1dbe2e096fa940972c27ed160909395ac53ec598c158b2dd4194f6a11d8"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-07.zip",
+      "bytes": 4429464,
+      "published_sha256": "317eee86e765107635bf20646756279c234ad861b24c95a990175655a6bca5bc",
+      "actual_sha256": "317eee86e765107635bf20646756279c234ad861b24c95a990175655a6bca5bc"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-07.zip",
+      "bytes": 857548,
+      "published_sha256": "519324299ef89465e6e3537ed2477ceca655dbf824a038908d5f6f1735fd538c",
+      "actual_sha256": "519324299ef89465e6e3537ed2477ceca655dbf824a038908d5f6f1735fd538c"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-07.zip",
+      "bytes": 1816309,
+      "published_sha256": "63b2e6212c36628dfd43f097e5ff16d9f3042bea1550fdf30a7234d7ecec610e",
+      "actual_sha256": "63b2e6212c36628dfd43f097e5ff16d9f3042bea1550fdf30a7234d7ecec610e"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-07.zip",
+      "bytes": 807134,
+      "published_sha256": "840659e6f202fcb2691b898e64f17189bc81f19a128a5e8ef5943e7d036049b4",
+      "actual_sha256": "840659e6f202fcb2691b898e64f17189bc81f19a128a5e8ef5943e7d036049b4"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-07.zip",
+      "bytes": 2741440,
+      "published_sha256": "abe9399e3c54b90d2b500657f9d3ba308e8770fb35fa62210c07a72b481a3d1e",
+      "actual_sha256": "abe9399e3c54b90d2b500657f9d3ba308e8770fb35fa62210c07a72b481a3d1e"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-08.zip",
+      "bytes": 624311,
+      "published_sha256": "e77fdae67d0ab6c2bbf78fce89044824d8eb39ba63152cdd9a1a429b7468905d",
+      "actual_sha256": "e77fdae67d0ab6c2bbf78fce89044824d8eb39ba63152cdd9a1a429b7468905d"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-08.zip",
+      "bytes": 1133305,
+      "published_sha256": "09f24f57e8476ec327724bbd85a666962e09c4be53205bbf945f5dfd644b377e",
+      "actual_sha256": "09f24f57e8476ec327724bbd85a666962e09c4be53205bbf945f5dfd644b377e"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-08.zip",
+      "bytes": 4218291,
+      "published_sha256": "bbf9dab9f599c0d54ecae6fba089948f5b53846766eea8832cf34a4bf14b7fe6",
+      "actual_sha256": "bbf9dab9f599c0d54ecae6fba089948f5b53846766eea8832cf34a4bf14b7fe6"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-08.zip",
+      "bytes": 10498721,
+      "published_sha256": "045088a9e2721349f609e83fe552462b28d3f077e74e24208ae192b7255ff91f",
+      "actual_sha256": "045088a9e2721349f609e83fe552462b28d3f077e74e24208ae192b7255ff91f"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-08.zip",
+      "bytes": 2557739,
+      "published_sha256": "d21e5b57f1f58774f8dcd5e0b34e347b0d728a78ef8d18238bf769a85e932c1a",
+      "actual_sha256": "d21e5b57f1f58774f8dcd5e0b34e347b0d728a78ef8d18238bf769a85e932c1a"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-08.zip",
+      "bytes": 11122777,
+      "published_sha256": "fd57a206ece1476e3d25bca84b0441a86ca88edd3c949a99d70fa7fc1f5324a5",
+      "actual_sha256": "fd57a206ece1476e3d25bca84b0441a86ca88edd3c949a99d70fa7fc1f5324a5"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-08.zip",
+      "bytes": 1241546,
+      "published_sha256": "465a9a4ab59066978f2b8a0a9d16ccafa8be33da6eced07dbd48ae65b7e41b02",
+      "actual_sha256": "465a9a4ab59066978f2b8a0a9d16ccafa8be33da6eced07dbd48ae65b7e41b02"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-08.zip",
+      "bytes": 3938246,
+      "published_sha256": "63491fd280b19401d66311e17342426678ffdac2a78e691c0e0dfb5fac98f8d7",
+      "actual_sha256": "63491fd280b19401d66311e17342426678ffdac2a78e691c0e0dfb5fac98f8d7"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-08.zip",
+      "bytes": 1515793,
+      "published_sha256": "91e89ce83c97aee32d0d16687ff4eeae16eb0c2a6153b87dc175c476aa553c3d",
+      "actual_sha256": "91e89ce83c97aee32d0d16687ff4eeae16eb0c2a6153b87dc175c476aa553c3d"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-08.zip",
+      "bytes": 3769935,
+      "published_sha256": "df44d193400478c6bf6df8c31685e2da2fd96a64234f183daab6dd860593ce95",
+      "actual_sha256": "df44d193400478c6bf6df8c31685e2da2fd96a64234f183daab6dd860593ce95"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-09.zip",
+      "bytes": 833497,
+      "published_sha256": "e552c938b1cab2322cc13b79371835c796ffe216ea802ab72a425d8f996d97ac",
+      "actual_sha256": "e552c938b1cab2322cc13b79371835c796ffe216ea802ab72a425d8f996d97ac"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-09.zip",
+      "bytes": 4013871,
+      "published_sha256": "678f5469c692a8d9a781f85d38eb3b7305d6afeafa30e0056bf30a6654155052",
+      "actual_sha256": "678f5469c692a8d9a781f85d38eb3b7305d6afeafa30e0056bf30a6654155052"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-09.zip",
+      "bytes": 5523118,
+      "published_sha256": "80a2bee5ebd24a728395e2d77675c08ab32f46c7e5e8bdf833a0c9dc03876404",
+      "actual_sha256": "80a2bee5ebd24a728395e2d77675c08ab32f46c7e5e8bdf833a0c9dc03876404"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-09.zip",
+      "bytes": 21732700,
+      "published_sha256": "e801cd08cf28602e3566c3b07e7d120d92ea1fe4dc4f6bce17127326e561be2b",
+      "actual_sha256": "e801cd08cf28602e3566c3b07e7d120d92ea1fe4dc4f6bce17127326e561be2b"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-09.zip",
+      "bytes": 2572421,
+      "published_sha256": "e33c7949c1d5f833331e2f9e7d897a07a5a965c4cd969548aa1cc7cce074d247",
+      "actual_sha256": "e33c7949c1d5f833331e2f9e7d897a07a5a965c4cd969548aa1cc7cce074d247"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-09.zip",
+      "bytes": 20469134,
+      "published_sha256": "c1bd40c41645d90a7cb76a9dc161f776327792edd2d5714fe6511136b25bb449",
+      "actual_sha256": "c1bd40c41645d90a7cb76a9dc161f776327792edd2d5714fe6511136b25bb449"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-09.zip",
+      "bytes": 2435573,
+      "published_sha256": "1de060a0c72f4b06acac576d442bc52ea46181a3fd8fb21b07d67e95e824280a",
+      "actual_sha256": "1de060a0c72f4b06acac576d442bc52ea46181a3fd8fb21b07d67e95e824280a"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-09.zip",
+      "bytes": 5930188,
+      "published_sha256": "3663b3c75db8a45d7b3b12120dafc7f97e9e0500efd081e1bba828f3322a5a35",
+      "actual_sha256": "3663b3c75db8a45d7b3b12120dafc7f97e9e0500efd081e1bba828f3322a5a35"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-09.zip",
+      "bytes": 2246684,
+      "published_sha256": "d0758eccab7bd90734ad4b553fe446ea9db6b9a502b28e9cac06cd20f45f9a50",
+      "actual_sha256": "d0758eccab7bd90734ad4b553fe446ea9db6b9a502b28e9cac06cd20f45f9a50"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-09.zip",
+      "bytes": 6969936,
+      "published_sha256": "d79e03a9b8398db30741861d974a0087b5085d101cce749d9f31a70fd526779e",
+      "actual_sha256": "d79e03a9b8398db30741861d974a0087b5085d101cce749d9f31a70fd526779e"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-10.zip",
+      "bytes": 746759,
+      "published_sha256": "843930ff16e33c202e89ec10e7d05e686464408fdbd848a8fb6f44c763a8ca7d",
+      "actual_sha256": "843930ff16e33c202e89ec10e7d05e686464408fdbd848a8fb6f44c763a8ca7d"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-10.zip",
+      "bytes": 2922559,
+      "published_sha256": "f94af02f5dca8d9fa524302ce0c453fc2ea3c8f34f942d0c2a385bd31782d86f",
+      "actual_sha256": "f94af02f5dca8d9fa524302ce0c453fc2ea3c8f34f942d0c2a385bd31782d86f"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-10.zip",
+      "bytes": 5979441,
+      "published_sha256": "6a3382a0d4b92d07b57c67fb777f380aae5f0dfd0600a3e1d7f7ae6308077ef9",
+      "actual_sha256": "6a3382a0d4b92d07b57c67fb777f380aae5f0dfd0600a3e1d7f7ae6308077ef9"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-10.zip",
+      "bytes": 25840513,
+      "published_sha256": "fb963f6acbdca855b4c8642e49f0565bdcbe0de625fc1b7beecf6ab44cc95ab5",
+      "actual_sha256": "fb963f6acbdca855b4c8642e49f0565bdcbe0de625fc1b7beecf6ab44cc95ab5"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-10.zip",
+      "bytes": 2806962,
+      "published_sha256": "0cfec27d57d65dd788e06dfc8285cc5b0991aa375d1223935ed0d85f7df8bbb8",
+      "actual_sha256": "0cfec27d57d65dd788e06dfc8285cc5b0991aa375d1223935ed0d85f7df8bbb8"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-10.zip",
+      "bytes": 19047118,
+      "published_sha256": "2564cc09b4e0eda3b7e2da7c95c8f044923e09f978e801817f97a7c941918689",
+      "actual_sha256": "2564cc09b4e0eda3b7e2da7c95c8f044923e09f978e801817f97a7c941918689"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-10.zip",
+      "bytes": 2414331,
+      "published_sha256": "f0095dacdb02b01d2509c995e2249422b8f1a1b87635c0bbd5bc5a432775ad38",
+      "actual_sha256": "f0095dacdb02b01d2509c995e2249422b8f1a1b87635c0bbd5bc5a432775ad38"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-10.zip",
+      "bytes": 2266059,
+      "published_sha256": "6a20970cfe48cd3693d35c51dbaf51ec8abb3f3a636816c31f60eb88227829f1",
+      "actual_sha256": "6a20970cfe48cd3693d35c51dbaf51ec8abb3f3a636816c31f60eb88227829f1"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-10.zip",
+      "bytes": 5819787,
+      "published_sha256": "5c1fc3a282070287fe74dbf98a257d6cd59be5a32720f84bbf426b846c90ee85",
+      "actual_sha256": "5c1fc3a282070287fe74dbf98a257d6cd59be5a32720f84bbf426b846c90ee85"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-10.zip",
+      "bytes": 6556301,
+      "published_sha256": "6d6efa26bea2a1e37fa571ae0f0e9f1b3fb3fcb3ea9125f31c0597dc58bfd4cd",
+      "actual_sha256": "6d6efa26bea2a1e37fa571ae0f0e9f1b3fb3fcb3ea9125f31c0597dc58bfd4cd"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-11.zip",
+      "bytes": 829813,
+      "published_sha256": "055acdf023d8dfe91921a3b3db3cdcf6815638ebee6d6f5ac4fa5eea4a72327d",
+      "actual_sha256": "055acdf023d8dfe91921a3b3db3cdcf6815638ebee6d6f5ac4fa5eea4a72327d"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-11.zip",
+      "bytes": 2283135,
+      "published_sha256": "e830f6c201e0e6b0973ac4cf25ef1755d45529b3d7a36c036615b23873108b6f",
+      "actual_sha256": "e830f6c201e0e6b0973ac4cf25ef1755d45529b3d7a36c036615b23873108b6f"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-11.zip",
+      "bytes": 4774290,
+      "published_sha256": "ecdb0adfdee984636d9d2b5c84ff3e556c411098ea32734212fc503cabb09e69",
+      "actual_sha256": "ecdb0adfdee984636d9d2b5c84ff3e556c411098ea32734212fc503cabb09e69"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-11.zip",
+      "bytes": 22911202,
+      "published_sha256": "41452f07ded584d759141a27974a86b45b3956988145a771ac442c5ff8f99b61",
+      "actual_sha256": "41452f07ded584d759141a27974a86b45b3956988145a771ac442c5ff8f99b61"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-11.zip",
+      "bytes": 2210848,
+      "published_sha256": "9ca9214a579a7c597c139d578410177ed2548e493b307c2a69e94adb65a7070f",
+      "actual_sha256": "9ca9214a579a7c597c139d578410177ed2548e493b307c2a69e94adb65a7070f"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-11.zip",
+      "bytes": 13352651,
+      "published_sha256": "cd9d03a229c8e9e27795955981c6bc226987c8973b4fb43578e80b036c9dd788",
+      "actual_sha256": "cd9d03a229c8e9e27795955981c6bc226987c8973b4fb43578e80b036c9dd788"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-11.zip",
+      "bytes": 2177776,
+      "published_sha256": "a7e9db0c697aa170c3a9015f18e5fb9d046aaad5e8dacb9e9abb511e1807e0e2",
+      "actual_sha256": "a7e9db0c697aa170c3a9015f18e5fb9d046aaad5e8dacb9e9abb511e1807e0e2"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-11.zip",
+      "bytes": 4743858,
+      "published_sha256": "71565fe772fff01b06d6463f8d189f29c02d93cde3604ca6237962d708d314b1",
+      "actual_sha256": "71565fe772fff01b06d6463f8d189f29c02d93cde3604ca6237962d708d314b1"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-11.zip",
+      "bytes": 1735509,
+      "published_sha256": "cd2d31c914c677c0a23f231e0f652fa34b2774841c46404e935372277bf8dd2e",
+      "actual_sha256": "cd2d31c914c677c0a23f231e0f652fa34b2774841c46404e935372277bf8dd2e"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-11.zip",
+      "bytes": 4392372,
+      "published_sha256": "936704b5e273ab62a84924c7ac23f86d00edae8b6791d90b7941f2f01ccd0637",
+      "actual_sha256": "936704b5e273ab62a84924c7ac23f86d00edae8b6791d90b7941f2f01ccd0637"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-12.zip",
+      "bytes": 834264,
+      "published_sha256": "c7bed886802e467c1a9103302012fe484b2dd58c4af54ef10eaa253b5ab15994",
+      "actual_sha256": "c7bed886802e467c1a9103302012fe484b2dd58c4af54ef10eaa253b5ab15994"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-12.zip",
+      "bytes": 1961301,
+      "published_sha256": "804e918f1e2fb01ab31078b99b94755e7ec74b0120d17bafa2c3cd17f48c0873",
+      "actual_sha256": "804e918f1e2fb01ab31078b99b94755e7ec74b0120d17bafa2c3cd17f48c0873"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-12.zip",
+      "bytes": 6143372,
+      "published_sha256": "962b28816083f48d8f8a4b9dfe3b53a5ef600d978afd7c141c3e771ad821ef58",
+      "actual_sha256": "962b28816083f48d8f8a4b9dfe3b53a5ef600d978afd7c141c3e771ad821ef58"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-12.zip",
+      "bytes": 24127030,
+      "published_sha256": "229fad8cc3e097c92437de66efe09add2125b21d8e174cc5e45182b0a1892426",
+      "actual_sha256": "229fad8cc3e097c92437de66efe09add2125b21d8e174cc5e45182b0a1892426"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-12.zip",
+      "bytes": 2796040,
+      "published_sha256": "1bb15041032e21fe7d4c0c7aeaccc90963c28b83d151635816526067e64f8c71",
+      "actual_sha256": "1bb15041032e21fe7d4c0c7aeaccc90963c28b83d151635816526067e64f8c71"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-12.zip",
+      "bytes": 16081252,
+      "published_sha256": "a2096596ad9c081b5d6748d6f675f2f784eb31f54a3896a1425339d25edd1799",
+      "actual_sha256": "a2096596ad9c081b5d6748d6f675f2f784eb31f54a3896a1425339d25edd1799"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-12.zip",
+      "bytes": 2049576,
+      "published_sha256": "35f987544a4f4dc6f1ca65ac7717063f7546a4c5e32785f321c7b37e146da5ee",
+      "actual_sha256": "35f987544a4f4dc6f1ca65ac7717063f7546a4c5e32785f321c7b37e146da5ee"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-12.zip",
+      "bytes": 4822590,
+      "published_sha256": "7759a316ade37bc8b52c06fa366516d1491593215b9b9e869a36681059112916",
+      "actual_sha256": "7759a316ade37bc8b52c06fa366516d1491593215b9b9e869a36681059112916"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-12.zip",
+      "bytes": 2035873,
+      "published_sha256": "4aa56326a769cf58e28f32847caf4e558d6c5e37c9d313a4857eb5c7d632dc7f",
+      "actual_sha256": "4aa56326a769cf58e28f32847caf4e558d6c5e37c9d313a4857eb5c7d632dc7f"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-12.zip",
+      "bytes": 4513536,
+      "published_sha256": "3248501e1f1149a2f4afe78c5e519c91f61219133fbc5237e04cadb5e3ce35a9",
+      "actual_sha256": "3248501e1f1149a2f4afe78c5e519c91f61219133fbc5237e04cadb5e3ce35a9"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-13.zip",
+      "bytes": 1220349,
+      "published_sha256": "a3f8d9f644a547be6ae965bd891ff25a09dd99004a969cd3a8894f5b9908a23d",
+      "actual_sha256": "a3f8d9f644a547be6ae965bd891ff25a09dd99004a969cd3a8894f5b9908a23d"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-13.zip",
+      "bytes": 2344995,
+      "published_sha256": "f3411f00849766fc54cd285bde2f657b528b538ffcafa3cff1a02f4bab95c92d",
+      "actual_sha256": "f3411f00849766fc54cd285bde2f657b528b538ffcafa3cff1a02f4bab95c92d"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-13.zip",
+      "bytes": 8362452,
+      "published_sha256": "6926f11ac9e2a95134f7c302f11e219ec25f00fdf0d0c528f6c28cbf925e399a",
+      "actual_sha256": "6926f11ac9e2a95134f7c302f11e219ec25f00fdf0d0c528f6c28cbf925e399a"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-13.zip",
+      "bytes": 41435970,
+      "published_sha256": "bedacb2e278f1fd8fedd49948def6efcb9050818d77b41f5789839b8181e5b8d",
+      "actual_sha256": "bedacb2e278f1fd8fedd49948def6efcb9050818d77b41f5789839b8181e5b8d"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-13.zip",
+      "bytes": 3503992,
+      "published_sha256": "8fac38e7f30037ae2329cb925731ecbb087de189f1799eb7203c9403a0bc0d82",
+      "actual_sha256": "8fac38e7f30037ae2329cb925731ecbb087de189f1799eb7203c9403a0bc0d82"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-13.zip",
+      "bytes": 24725116,
+      "published_sha256": "c8f945753ad9baea773be0ef422e65c0567784cb0f2cd5af2d95476fe04bb25c",
+      "actual_sha256": "c8f945753ad9baea773be0ef422e65c0567784cb0f2cd5af2d95476fe04bb25c"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-13.zip",
+      "bytes": 2788703,
+      "published_sha256": "b8afb45a2ab6f341b80eb991c98195070d0813cdfa5fc6b6988d63730ed914e6",
+      "actual_sha256": "b8afb45a2ab6f341b80eb991c98195070d0813cdfa5fc6b6988d63730ed914e6"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-13.zip",
+      "bytes": 7937900,
+      "published_sha256": "50b317818980afdc9bc1fff2fb8e12d716cedc52b99d0d8bee0002ecd24f278f",
+      "actual_sha256": "50b317818980afdc9bc1fff2fb8e12d716cedc52b99d0d8bee0002ecd24f278f"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-13.zip",
+      "bytes": 2977925,
+      "published_sha256": "a0b1c5511e5dda1fecd4a1f701ec6d79a094587b9c0ea9b01f2e703805b281bd",
+      "actual_sha256": "a0b1c5511e5dda1fecd4a1f701ec6d79a094587b9c0ea9b01f2e703805b281bd"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-13.zip",
+      "bytes": 6104674,
+      "published_sha256": "234cae2f8f01149ff01db44e9483c2d57e0d14cc0679210a3ce05f7e236207f6",
+      "actual_sha256": "234cae2f8f01149ff01db44e9483c2d57e0d14cc0679210a3ce05f7e236207f6"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-14.zip",
+      "bytes": 1907307,
+      "published_sha256": "6dd6ba06ba2b08dfff25c7974bc231fb56c9df46b087b366b49680649991e399",
+      "actual_sha256": "6dd6ba06ba2b08dfff25c7974bc231fb56c9df46b087b366b49680649991e399"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-14.zip",
+      "bytes": 4013823,
+      "published_sha256": "cfd56e217b2db3c5f4ad9f733c86d501afec884642a01bc4445c33d1a6bc6b6b",
+      "actual_sha256": "cfd56e217b2db3c5f4ad9f733c86d501afec884642a01bc4445c33d1a6bc6b6b"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-14.zip",
+      "bytes": 10683027,
+      "published_sha256": "1ef5bad3380b9b812e5d5082190c6264995c96ddd9ac514d4364c2be780efc80",
+      "actual_sha256": "1ef5bad3380b9b812e5d5082190c6264995c96ddd9ac514d4364c2be780efc80"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-14.zip",
+      "bytes": 51251219,
+      "published_sha256": "97787a376fded894fae666baf9770c250477e92e8e04578150a9cdbb22f4ef88",
+      "actual_sha256": "97787a376fded894fae666baf9770c250477e92e8e04578150a9cdbb22f4ef88"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-14.zip",
+      "bytes": 5824917,
+      "published_sha256": "b1c0704bdbefec10a38ee4edcb30da051646dbfc50e463eee480c1155e7adbeb",
+      "actual_sha256": "b1c0704bdbefec10a38ee4edcb30da051646dbfc50e463eee480c1155e7adbeb"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-14.zip",
+      "bytes": 28328099,
+      "published_sha256": "718ade46178c4df127f0b13bbeb2fc2e15571edab010124287ea1e5bbd5bd752",
+      "actual_sha256": "718ade46178c4df127f0b13bbeb2fc2e15571edab010124287ea1e5bbd5bd752"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-14.zip",
+      "bytes": 4145126,
+      "published_sha256": "04aba4321af685b1239c2c1d6db29c6e89fbcb46467d4f50ef1d32f1ea2fb403",
+      "actual_sha256": "04aba4321af685b1239c2c1d6db29c6e89fbcb46467d4f50ef1d32f1ea2fb403"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-14.zip",
+      "bytes": 12363631,
+      "published_sha256": "3282b8911be66c30e6d081c26bbd17c66c1a56e9933d58d5d26c33cef174d1d7",
+      "actual_sha256": "3282b8911be66c30e6d081c26bbd17c66c1a56e9933d58d5d26c33cef174d1d7"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-14.zip",
+      "bytes": 4325053,
+      "published_sha256": "97e2a13cad23e3538d4586aeb009ae702a292361d76d14de1395c10c92677de8",
+      "actual_sha256": "97e2a13cad23e3538d4586aeb009ae702a292361d76d14de1395c10c92677de8"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-14.zip",
+      "bytes": 9793377,
+      "published_sha256": "ba9f1f96e6506eed2d47764e602e7f0ed480dc1a002aae5ac565872ba516f219",
+      "actual_sha256": "ba9f1f96e6506eed2d47764e602e7f0ed480dc1a002aae5ac565872ba516f219"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-15.zip",
+      "bytes": 1516291,
+      "published_sha256": "1150ab5e25a74d26ee15eb366f38a26cf1c95d34cb0ab8d64301284344e5a555",
+      "actual_sha256": "1150ab5e25a74d26ee15eb366f38a26cf1c95d34cb0ab8d64301284344e5a555"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-15.zip",
+      "bytes": 2605540,
+      "published_sha256": "ff79f02e82c46efdb28a335f56efdc1eb85178176767e80a292d71bcf5ae5ee8",
+      "actual_sha256": "ff79f02e82c46efdb28a335f56efdc1eb85178176767e80a292d71bcf5ae5ee8"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-15.zip",
+      "bytes": 7007583,
+      "published_sha256": "f2afb8d11ef33e8f34135896352f431a56e94c5e63b6a7cc5643c18408681ff0",
+      "actual_sha256": "f2afb8d11ef33e8f34135896352f431a56e94c5e63b6a7cc5643c18408681ff0"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-15.zip",
+      "bytes": 48569812,
+      "published_sha256": "730ce3034ed9c2017ef7d8fb29cf0a71808d322efc814a48b7c52cba0f382846",
+      "actual_sha256": "730ce3034ed9c2017ef7d8fb29cf0a71808d322efc814a48b7c52cba0f382846"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-15.zip",
+      "bytes": 4696356,
+      "published_sha256": "9a8fa57015cfcaca04769585b246eceb5ccad120602b38632f5575595a3dc281",
+      "actual_sha256": "9a8fa57015cfcaca04769585b246eceb5ccad120602b38632f5575595a3dc281"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-15.zip",
+      "bytes": 26968267,
+      "published_sha256": "489cd3128cecaa336e16939a486e578f58c4c0e413798f74a39f6e9ced916331",
+      "actual_sha256": "489cd3128cecaa336e16939a486e578f58c4c0e413798f74a39f6e9ced916331"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-15.zip",
+      "bytes": 2827673,
+      "published_sha256": "cc9a528594c681db46946116a161d8cec929e308685fb6e6de0dfce77fb04ce8",
+      "actual_sha256": "cc9a528594c681db46946116a161d8cec929e308685fb6e6de0dfce77fb04ce8"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-15.zip",
+      "bytes": 10582927,
+      "published_sha256": "72d330fff707029ba7b49719fca06e9f287f02cde72f81078e10c6e68a633a31",
+      "actual_sha256": "72d330fff707029ba7b49719fca06e9f287f02cde72f81078e10c6e68a633a31"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-15.zip",
+      "bytes": 2763232,
+      "published_sha256": "058653fe0e323e590a25c345633ebeaf49b0673088c564649f9f6e260084f932",
+      "actual_sha256": "058653fe0e323e590a25c345633ebeaf49b0673088c564649f9f6e260084f932"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-15.zip",
+      "bytes": 7604050,
+      "published_sha256": "52f08769b08417843afb88fbc6f66d9ffd99b1fb6ae974bb4f59d88597143ee1",
+      "actual_sha256": "52f08769b08417843afb88fbc6f66d9ffd99b1fb6ae974bb4f59d88597143ee1"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-16.zip",
+      "bytes": 886228,
+      "published_sha256": "ceb9272455cd56314276425b841c2fa072cfa149cde6cbeab2ebd6105733405b",
+      "actual_sha256": "ceb9272455cd56314276425b841c2fa072cfa149cde6cbeab2ebd6105733405b"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-16.zip",
+      "bytes": 1540072,
+      "published_sha256": "c43cb780d5f746df710be7ef73263fb0fe71e39fceb4cc82cfb4f0eb83244a27",
+      "actual_sha256": "c43cb780d5f746df710be7ef73263fb0fe71e39fceb4cc82cfb4f0eb83244a27"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-16.zip",
+      "bytes": 5141854,
+      "published_sha256": "79929e0472712b28ed23ac29b3a30d778d4d05023bc8686d8bd520185c7eb42c",
+      "actual_sha256": "79929e0472712b28ed23ac29b3a30d778d4d05023bc8686d8bd520185c7eb42c"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-16.zip",
+      "bytes": 29399962,
+      "published_sha256": "a459e994b34dc1e27628dfe8f7932cd3a4bcedb7182bd45c12d6080a7774b246",
+      "actual_sha256": "a459e994b34dc1e27628dfe8f7932cd3a4bcedb7182bd45c12d6080a7774b246"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-16.zip",
+      "bytes": 2796360,
+      "published_sha256": "bb53048a7748a91218c3099479b73be3e2ebc50cdec29bd89d01bcf5f948d038",
+      "actual_sha256": "bb53048a7748a91218c3099479b73be3e2ebc50cdec29bd89d01bcf5f948d038"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-16.zip",
+      "bytes": 20158639,
+      "published_sha256": "bda9185997d13ec0beb8bb143a5bb7f17ee6f2d23a0b5adbead9969808cb7c08",
+      "actual_sha256": "bda9185997d13ec0beb8bb143a5bb7f17ee6f2d23a0b5adbead9969808cb7c08"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-16.zip",
+      "bytes": 1730491,
+      "published_sha256": "71e735c9d49b6e0f98a0914ea52335a90a9fc1e95d7a33859eae361f90185b07",
+      "actual_sha256": "71e735c9d49b6e0f98a0914ea52335a90a9fc1e95d7a33859eae361f90185b07"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-16.zip",
+      "bytes": 7335424,
+      "published_sha256": "5039c4eec9511278ea20fc3d43132df6b44d2309e1cbe30236c061a163f1deeb",
+      "actual_sha256": "5039c4eec9511278ea20fc3d43132df6b44d2309e1cbe30236c061a163f1deeb"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-16.zip",
+      "bytes": 1727475,
+      "published_sha256": "28cf680c75940a62e9a7ff45c98bdb04973785c96a153a2351eb4e3184af223e",
+      "actual_sha256": "28cf680c75940a62e9a7ff45c98bdb04973785c96a153a2351eb4e3184af223e"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-16.zip",
+      "bytes": 4830409,
+      "published_sha256": "c62424055a841f172696b24010c785d9cea08fc9ad192e0dc983c3f0934c1eb7",
+      "actual_sha256": "c62424055a841f172696b24010c785d9cea08fc9ad192e0dc983c3f0934c1eb7"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-17.zip",
+      "bytes": 835828,
+      "published_sha256": "02a268b8db9bf350d100896330c3b788f8bfe600c2865531ad0cd03e89d567ea",
+      "actual_sha256": "02a268b8db9bf350d100896330c3b788f8bfe600c2865531ad0cd03e89d567ea"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-17.zip",
+      "bytes": 1652354,
+      "published_sha256": "915d5c58e1152ed86c8ca834e3946678ecdb2bb78a87f59f8aa08f3431ffd8db",
+      "actual_sha256": "915d5c58e1152ed86c8ca834e3946678ecdb2bb78a87f59f8aa08f3431ffd8db"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-17.zip",
+      "bytes": 5066763,
+      "published_sha256": "031aa8a01f85ef98cc31c3ed53e7d6f5af9e2ac7c7d72cee18092651ea5ac192",
+      "actual_sha256": "031aa8a01f85ef98cc31c3ed53e7d6f5af9e2ac7c7d72cee18092651ea5ac192"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-17.zip",
+      "bytes": 30369426,
+      "published_sha256": "6d8839accf57d9ec51deeb8839c9ad54fefcd9d2ee9558798b9792b3c830d4da",
+      "actual_sha256": "6d8839accf57d9ec51deeb8839c9ad54fefcd9d2ee9558798b9792b3c830d4da"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-17.zip",
+      "bytes": 2850294,
+      "published_sha256": "fcc87ddca748b9b1633d8bec697a3c2b78b5db4acbae3a99983af6a499874035",
+      "actual_sha256": "fcc87ddca748b9b1633d8bec697a3c2b78b5db4acbae3a99983af6a499874035"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-17.zip",
+      "bytes": 25535859,
+      "published_sha256": "aee5c1eeee9896699fd15a6f64b426d94f4da771f250be005c458da24ea63d2b",
+      "actual_sha256": "aee5c1eeee9896699fd15a6f64b426d94f4da771f250be005c458da24ea63d2b"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-17.zip",
+      "bytes": 1675626,
+      "published_sha256": "70c8f812e489731e5c9c90d9a3815d1253d4697211d8ee880f9f0157f94b1860",
+      "actual_sha256": "70c8f812e489731e5c9c90d9a3815d1253d4697211d8ee880f9f0157f94b1860"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-17.zip",
+      "bytes": 7886145,
+      "published_sha256": "6c8cb33aa22371cd158bba4a5ff70c8cd3ede7351ab3fcb5ba183df5bb8afd40",
+      "actual_sha256": "6c8cb33aa22371cd158bba4a5ff70c8cd3ede7351ab3fcb5ba183df5bb8afd40"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-17.zip",
+      "bytes": 2037999,
+      "published_sha256": "3db98d555588cae7459e953a3966328a2c6779133cd302ac830ad24d85ebf3cc",
+      "actual_sha256": "3db98d555588cae7459e953a3966328a2c6779133cd302ac830ad24d85ebf3cc"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-17.zip",
+      "bytes": 4247587,
+      "published_sha256": "1ee93d6ba2935782457137f1aa43e7d66a8680fa05bcab9b7d0439b7eb519094",
+      "actual_sha256": "1ee93d6ba2935782457137f1aa43e7d66a8680fa05bcab9b7d0439b7eb519094"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-18.zip",
+      "bytes": 729497,
+      "published_sha256": "4ed37449508d336c2fb4122f17964d8a90353e57d6006cd542f0bc1dd461d848",
+      "actual_sha256": "4ed37449508d336c2fb4122f17964d8a90353e57d6006cd542f0bc1dd461d848"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-18.zip",
+      "bytes": 1170484,
+      "published_sha256": "d93c94861f2c4e0cda8d18e963e322214d030dcbb2182ca00f1e0c68cdeb4578",
+      "actual_sha256": "d93c94861f2c4e0cda8d18e963e322214d030dcbb2182ca00f1e0c68cdeb4578"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-18.zip",
+      "bytes": 5165728,
+      "published_sha256": "bbc49a214f11f03271f8846305d659e1f8784542af904509a6d65a8ae838908d",
+      "actual_sha256": "bbc49a214f11f03271f8846305d659e1f8784542af904509a6d65a8ae838908d"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-18.zip",
+      "bytes": 23413647,
+      "published_sha256": "ba9360fc4d1526511fac7d8d945868eb7a729a9ba949da3d1e68e0790debbb42",
+      "actual_sha256": "ba9360fc4d1526511fac7d8d945868eb7a729a9ba949da3d1e68e0790debbb42"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-18.zip",
+      "bytes": 2043441,
+      "published_sha256": "2eb085d4cc020d47e67489c50abd2cb8ef286c823efcb6b9968de85b3131c047",
+      "actual_sha256": "2eb085d4cc020d47e67489c50abd2cb8ef286c823efcb6b9968de85b3131c047"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-18.zip",
+      "bytes": 18175743,
+      "published_sha256": "8c3a197ba11a4ec19da254ca92e8ae28f5398838bfab51a2e39f9927d9a20ea8",
+      "actual_sha256": "8c3a197ba11a4ec19da254ca92e8ae28f5398838bfab51a2e39f9927d9a20ea8"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-18.zip",
+      "bytes": 1330035,
+      "published_sha256": "ce21a7da8c601c5ff6ab5e94bf4c0a5a16a09dc69c0503732a371ba2b12304f8",
+      "actual_sha256": "ce21a7da8c601c5ff6ab5e94bf4c0a5a16a09dc69c0503732a371ba2b12304f8"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-18.zip",
+      "bytes": 6279790,
+      "published_sha256": "354deb5402a8bfb6ce45fdbf580d7597f4b4e24297cf0d1ad4900711f0e68013",
+      "actual_sha256": "354deb5402a8bfb6ce45fdbf580d7597f4b4e24297cf0d1ad4900711f0e68013"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-18.zip",
+      "bytes": 1535988,
+      "published_sha256": "3f3214329783a541e971eef2691d234ca1124563ced174f94b2344c13a485914",
+      "actual_sha256": "3f3214329783a541e971eef2691d234ca1124563ced174f94b2344c13a485914"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-18.zip",
+      "bytes": 4102668,
+      "published_sha256": "c2019bd39172a0c1fd37291ccb3ff5626c39026e46f035f04e67753cbfc99b8b",
+      "actual_sha256": "c2019bd39172a0c1fd37291ccb3ff5626c39026e46f035f04e67753cbfc99b8b"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-19.zip",
+      "bytes": 794135,
+      "published_sha256": "edd10546d120f90ebe61c25924bce28583e8b81eee966338d12124bb6e9a6310",
+      "actual_sha256": "edd10546d120f90ebe61c25924bce28583e8b81eee966338d12124bb6e9a6310"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-19.zip",
+      "bytes": 1324158,
+      "published_sha256": "8b4cdaf86dd3d9c8dec4b25e269ee04634e446ccfde192c09a1737dd02d41019",
+      "actual_sha256": "8b4cdaf86dd3d9c8dec4b25e269ee04634e446ccfde192c09a1737dd02d41019"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-19.zip",
+      "bytes": 5204449,
+      "published_sha256": "22ac79df3e94a8fdb7741ad4dc47a84c3629fb1fe9dd34b0c19988860e0e0c80",
+      "actual_sha256": "22ac79df3e94a8fdb7741ad4dc47a84c3629fb1fe9dd34b0c19988860e0e0c80"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-19.zip",
+      "bytes": 25604696,
+      "published_sha256": "c967313cb42b797427c3ae3fdeb4279e785423aa13b1db087cc93bec75cc9078",
+      "actual_sha256": "c967313cb42b797427c3ae3fdeb4279e785423aa13b1db087cc93bec75cc9078"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-19.zip",
+      "bytes": 2227140,
+      "published_sha256": "653a234248a8a77f7accf7ce13690aa0c841baf4ce21e21c60e353c78c92d999",
+      "actual_sha256": "653a234248a8a77f7accf7ce13690aa0c841baf4ce21e21c60e353c78c92d999"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-19.zip",
+      "bytes": 19529807,
+      "published_sha256": "fa0d59d7a49ffe80a31c8cec24ed6dabc223cd1b882a0fa8feccfa8cafcafffa",
+      "actual_sha256": "fa0d59d7a49ffe80a31c8cec24ed6dabc223cd1b882a0fa8feccfa8cafcafffa"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-19.zip",
+      "bytes": 1495967,
+      "published_sha256": "d6deae57b254855d48fdc69863461235417055eea522c9b67747dfdd6103fe22",
+      "actual_sha256": "d6deae57b254855d48fdc69863461235417055eea522c9b67747dfdd6103fe22"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-19.zip",
+      "bytes": 6163272,
+      "published_sha256": "7dd8118136f2c87ee0a3714c92fec6de6e3a2a35f771019552806f35c5b6fd20",
+      "actual_sha256": "7dd8118136f2c87ee0a3714c92fec6de6e3a2a35f771019552806f35c5b6fd20"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-19.zip",
+      "bytes": 1797885,
+      "published_sha256": "5d4972595aada5af0caad80aac91503316b17cace1503f508499dc29574b4373",
+      "actual_sha256": "5d4972595aada5af0caad80aac91503316b17cace1503f508499dc29574b4373"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-19.zip",
+      "bytes": 4127821,
+      "published_sha256": "5738afac1fd662025e41a69b56492e9b71035990acd4a48831e4a30bb27889d4",
+      "actual_sha256": "5738afac1fd662025e41a69b56492e9b71035990acd4a48831e4a30bb27889d4"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-20.zip",
+      "bytes": 1452453,
+      "published_sha256": "cfe5a07c5980ae8088a153324199843c8bcaa5a14a58a5e6fa8faade05e4ceeb",
+      "actual_sha256": "cfe5a07c5980ae8088a153324199843c8bcaa5a14a58a5e6fa8faade05e4ceeb"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-20.zip",
+      "bytes": 1943117,
+      "published_sha256": "5ef9b6bec08fc663a03c1ad31f5180cf9ef3cf202039f5505270e580271330a9",
+      "actual_sha256": "5ef9b6bec08fc663a03c1ad31f5180cf9ef3cf202039f5505270e580271330a9"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-20.zip",
+      "bytes": 8737882,
+      "published_sha256": "7d9051cdfb98f31e256a9b808102850f4d8696020197d8a6465451a6aa2e3c2f",
+      "actual_sha256": "7d9051cdfb98f31e256a9b808102850f4d8696020197d8a6465451a6aa2e3c2f"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-20.zip",
+      "bytes": 43442658,
+      "published_sha256": "2f2adeaf95ebfe3d582606fb0cd7a370c7f0c391d46d446e4eef90de23b28814",
+      "actual_sha256": "2f2adeaf95ebfe3d582606fb0cd7a370c7f0c391d46d446e4eef90de23b28814"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-20.zip",
+      "bytes": 4257100,
+      "published_sha256": "eea43dda4ba61413331b37d4cfe09cc29edcb8b3c647b3a04eea50e2aa33c53f",
+      "actual_sha256": "eea43dda4ba61413331b37d4cfe09cc29edcb8b3c647b3a04eea50e2aa33c53f"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-20.zip",
+      "bytes": 36986814,
+      "published_sha256": "d65b42a9ad8465403a319789a5cdd77a563900d72f04caa894157c8f77c6d1d8",
+      "actual_sha256": "d65b42a9ad8465403a319789a5cdd77a563900d72f04caa894157c8f77c6d1d8"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-20.zip",
+      "bytes": 2905561,
+      "published_sha256": "210913b622bcedc4c854506727f98b23115dd841bda77812eafbabd96c150b24",
+      "actual_sha256": "210913b622bcedc4c854506727f98b23115dd841bda77812eafbabd96c150b24"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-20.zip",
+      "bytes": 10110750,
+      "published_sha256": "2169c76a875edf9acbde1757e9509876e709c1176a42e4ae84ef9f727cf9f943",
+      "actual_sha256": "2169c76a875edf9acbde1757e9509876e709c1176a42e4ae84ef9f727cf9f943"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-20.zip",
+      "bytes": 3803660,
+      "published_sha256": "77d151e72e1fd57bffc1652470b29d8ffd5fefd3fb1540cb95683f4fbcd378b1",
+      "actual_sha256": "77d151e72e1fd57bffc1652470b29d8ffd5fefd3fb1540cb95683f4fbcd378b1"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-20.zip",
+      "bytes": 5646462,
+      "published_sha256": "c033f2469eaed5eceda552b700f34ffbf3c53a15c3c2585b26c7d04ce9071457",
+      "actual_sha256": "c033f2469eaed5eceda552b700f34ffbf3c53a15c3c2585b26c7d04ce9071457"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-21.zip",
+      "bytes": 1299752,
+      "published_sha256": "b473e62529c16e83d7248a631109790ae54c9e6e948fe378ac63c666b8afaaec",
+      "actual_sha256": "b473e62529c16e83d7248a631109790ae54c9e6e948fe378ac63c666b8afaaec"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-21.zip",
+      "bytes": 2101885,
+      "published_sha256": "230d20369a616fa864ab79253f4420e3415d6e30b6048ff124dccef81bf2f651",
+      "actual_sha256": "230d20369a616fa864ab79253f4420e3415d6e30b6048ff124dccef81bf2f651"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-21.zip",
+      "bytes": 8999762,
+      "published_sha256": "20fcb57e883196fa375796fb22282cd6685d6f0b65c20cf0a7cc497929fea55d",
+      "actual_sha256": "20fcb57e883196fa375796fb22282cd6685d6f0b65c20cf0a7cc497929fea55d"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-21.zip",
+      "bytes": 43140151,
+      "published_sha256": "cd9fd16600a78d35ce96077e68efb9097fbb19bb4048daa7f9b2575d0e137586",
+      "actual_sha256": "cd9fd16600a78d35ce96077e68efb9097fbb19bb4048daa7f9b2575d0e137586"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-21.zip",
+      "bytes": 3723036,
+      "published_sha256": "abd74fba5faeab701c54bf206d2ec8cd545197b78c63ce8b500f0c5d4fa4e716",
+      "actual_sha256": "abd74fba5faeab701c54bf206d2ec8cd545197b78c63ce8b500f0c5d4fa4e716"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-21.zip",
+      "bytes": 30534451,
+      "published_sha256": "639888e1f8f77154f58da1eb2b30aebda4cc4f05e71b48e69bcc441ca17d5510",
+      "actual_sha256": "639888e1f8f77154f58da1eb2b30aebda4cc4f05e71b48e69bcc441ca17d5510"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-21.zip",
+      "bytes": 2714873,
+      "published_sha256": "7aa66ca3bd64305bb08c1a914840d1c038b559467c371eb6ee00728808546aa8",
+      "actual_sha256": "7aa66ca3bd64305bb08c1a914840d1c038b559467c371eb6ee00728808546aa8"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-21.zip",
+      "bytes": 9844421,
+      "published_sha256": "4dff8a47e0fa1e7671f9a806b1e615f85ae4f4f4a2661a547cde8e1288d438c6",
+      "actual_sha256": "4dff8a47e0fa1e7671f9a806b1e615f85ae4f4f4a2661a547cde8e1288d438c6"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-21.zip",
+      "bytes": 3364456,
+      "published_sha256": "7e5e9521821b5fbb94637f4ca313368b7050fa2497477c0becf1d35ea3c75ba6",
+      "actual_sha256": "7e5e9521821b5fbb94637f4ca313368b7050fa2497477c0becf1d35ea3c75ba6"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-21.zip",
+      "bytes": 5398781,
+      "published_sha256": "cb1a6585502870e58a3bea9f72ed7fe868de98c59799544ab308c7adf9b9a76e",
+      "actual_sha256": "cb1a6585502870e58a3bea9f72ed7fe868de98c59799544ab308c7adf9b9a76e"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-22.zip",
+      "bytes": 538999,
+      "published_sha256": "cbcee6f6a7781400e254c1a66228bceda31a20ae694dce79059702f9cc237727",
+      "actual_sha256": "cbcee6f6a7781400e254c1a66228bceda31a20ae694dce79059702f9cc237727"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-22.zip",
+      "bytes": 770087,
+      "published_sha256": "779474c1b55bbc3170a3b66d265992dba86b4f2d954ef2709a8a171b8383e838",
+      "actual_sha256": "779474c1b55bbc3170a3b66d265992dba86b4f2d954ef2709a8a171b8383e838"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-22.zip",
+      "bytes": 4735115,
+      "published_sha256": "7833f602d8a28045baa234332b0ad56430f72779d9610d860b2aedc5fc43e546",
+      "actual_sha256": "7833f602d8a28045baa234332b0ad56430f72779d9610d860b2aedc5fc43e546"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-22.zip",
+      "bytes": 29002109,
+      "published_sha256": "7f551ec2663f548e644f129dfa9c707e21d3f7dedc01ea0f9e0115248f66efd4",
+      "actual_sha256": "7f551ec2663f548e644f129dfa9c707e21d3f7dedc01ea0f9e0115248f66efd4"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-22.zip",
+      "bytes": 1719082,
+      "published_sha256": "f6c129f914357393fffd8eada2abccfd1f747125e5b57ef4c4976955d5f1c449",
+      "actual_sha256": "f6c129f914357393fffd8eada2abccfd1f747125e5b57ef4c4976955d5f1c449"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-22.zip",
+      "bytes": 14738803,
+      "published_sha256": "2f11bf49272559a914d540b8bed221b85214beb17a719a841b106d7a1dd8231e",
+      "actual_sha256": "2f11bf49272559a914d540b8bed221b85214beb17a719a841b106d7a1dd8231e"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-22.zip",
+      "bytes": 1275594,
+      "published_sha256": "0d56c2fbdd37b1f991ae1f567a657c64786b8f64f3c7d0b446a963d55bb8c738",
+      "actual_sha256": "0d56c2fbdd37b1f991ae1f567a657c64786b8f64f3c7d0b446a963d55bb8c738"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-22.zip",
+      "bytes": 4907007,
+      "published_sha256": "b40b65ce03ed8b0e55b6fa47642c8455425e75c68eee7cd10e4c016ff3bee3a0",
+      "actual_sha256": "b40b65ce03ed8b0e55b6fa47642c8455425e75c68eee7cd10e4c016ff3bee3a0"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-22.zip",
+      "bytes": 1341386,
+      "published_sha256": "9dc7287ed621cd09beb6745f21faaecdd44ffadf902a5d1c80056bd508fab670",
+      "actual_sha256": "9dc7287ed621cd09beb6745f21faaecdd44ffadf902a5d1c80056bd508fab670"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-22.zip",
+      "bytes": 3014693,
+      "published_sha256": "9f50d95958733e77bff8594bb18d25ba37cdbeab15900dd05370cc0388218225",
+      "actual_sha256": "9f50d95958733e77bff8594bb18d25ba37cdbeab15900dd05370cc0388218225"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-23.zip",
+      "bytes": 1126205,
+      "published_sha256": "621734fa4d0e2020f5caf8768654deb1aa1fefaf1280baa7582c9ffc2849bfe4",
+      "actual_sha256": "621734fa4d0e2020f5caf8768654deb1aa1fefaf1280baa7582c9ffc2849bfe4"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-23.zip",
+      "bytes": 1666870,
+      "published_sha256": "39d25010faec0341f1c5e54ff81eb04e7ab1cf38033ce318b2f6bd91459c6a7f",
+      "actual_sha256": "39d25010faec0341f1c5e54ff81eb04e7ab1cf38033ce318b2f6bd91459c6a7f"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-23.zip",
+      "bytes": 7531708,
+      "published_sha256": "4ea1896edc1638dbdb5325c9c610a2691fbd8f3f76e773b9652920584638f8bb",
+      "actual_sha256": "4ea1896edc1638dbdb5325c9c610a2691fbd8f3f76e773b9652920584638f8bb"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-23.zip",
+      "bytes": 37705072,
+      "published_sha256": "8c93f855e1aa4ed4c5ccfe7298c2b13215e453776f324a96fb5f481b46c9185b",
+      "actual_sha256": "8c93f855e1aa4ed4c5ccfe7298c2b13215e453776f324a96fb5f481b46c9185b"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-23.zip",
+      "bytes": 3261685,
+      "published_sha256": "3775d489160d62598302c66ee908564963827e4e6495c536ed97a868d99f347a",
+      "actual_sha256": "3775d489160d62598302c66ee908564963827e4e6495c536ed97a868d99f347a"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-23.zip",
+      "bytes": 22514303,
+      "published_sha256": "8b9b44788394115da7462a2e0ad7c7717276b64ae78b898654db520d712f9448",
+      "actual_sha256": "8b9b44788394115da7462a2e0ad7c7717276b64ae78b898654db520d712f9448"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-23.zip",
+      "bytes": 2457444,
+      "published_sha256": "3a9afbf6d712ebee4f43c06db7cc21ea01145b94f0dedede4549447d204fc009",
+      "actual_sha256": "3a9afbf6d712ebee4f43c06db7cc21ea01145b94f0dedede4549447d204fc009"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-23.zip",
+      "bytes": 9086260,
+      "published_sha256": "a4cff1ac9817933584fdfe927a8219bcb7cd4c931b3a0b1f10f176d78a1e29b2",
+      "actual_sha256": "a4cff1ac9817933584fdfe927a8219bcb7cd4c931b3a0b1f10f176d78a1e29b2"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-23.zip",
+      "bytes": 3011078,
+      "published_sha256": "c5a84d24103e27a35992111a911a561af6558a21c1ec0460b5b69a1e4b0a7cac",
+      "actual_sha256": "c5a84d24103e27a35992111a911a561af6558a21c1ec0460b5b69a1e4b0a7cac"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-23.zip",
+      "bytes": 6130188,
+      "published_sha256": "8715ffdfabf3eec611434bbde958f6366a8833f8ade82926e4b64769adfad43e",
+      "actual_sha256": "8715ffdfabf3eec611434bbde958f6366a8833f8ade82926e4b64769adfad43e"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-24.zip",
+      "bytes": 805705,
+      "published_sha256": "5d0f03cdb398f658b0744614dc08537f5731b8d44f29a9b3fac47022c9951e20",
+      "actual_sha256": "5d0f03cdb398f658b0744614dc08537f5731b8d44f29a9b3fac47022c9951e20"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-24.zip",
+      "bytes": 1459155,
+      "published_sha256": "ac51bd3843774b99754e7dfddd38a6d0ba85545afd83ae48950b079ec8d104e2",
+      "actual_sha256": "ac51bd3843774b99754e7dfddd38a6d0ba85545afd83ae48950b079ec8d104e2"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-24.zip",
+      "bytes": 4824847,
+      "published_sha256": "8c65c8e1b4a9964c9539381e7362448027116c69504a973f3eaa1564a436b996",
+      "actual_sha256": "8c65c8e1b4a9964c9539381e7362448027116c69504a973f3eaa1564a436b996"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-24.zip",
+      "bytes": 32023374,
+      "published_sha256": "2336fcbe0d60ba867553e1294ad5289663345c8cd66340a1aaf2f5c9201c98a0",
+      "actual_sha256": "2336fcbe0d60ba867553e1294ad5289663345c8cd66340a1aaf2f5c9201c98a0"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-24.zip",
+      "bytes": 2462677,
+      "published_sha256": "8480c291c70a9d22fa22fd5235435272beed42806916743f07c89cbf6c770476",
+      "actual_sha256": "8480c291c70a9d22fa22fd5235435272beed42806916743f07c89cbf6c770476"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-24.zip",
+      "bytes": 20901516,
+      "published_sha256": "7e8f01cb2d2640e5c3c41cb2d18b8f18600b8ff62b710700c24bc01a5c98b516",
+      "actual_sha256": "7e8f01cb2d2640e5c3c41cb2d18b8f18600b8ff62b710700c24bc01a5c98b516"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-24.zip",
+      "bytes": 1967421,
+      "published_sha256": "850968884ad6e47f88c3002c1973d649a507e8c0c79270ab27a52e4a14c0d12e",
+      "actual_sha256": "850968884ad6e47f88c3002c1973d649a507e8c0c79270ab27a52e4a14c0d12e"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-24.zip",
+      "bytes": 6907703,
+      "published_sha256": "4c84e706665634222a91826b475ba302e7386f762f2534f8bcca3e7dc399807b",
+      "actual_sha256": "4c84e706665634222a91826b475ba302e7386f762f2534f8bcca3e7dc399807b"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-24.zip",
+      "bytes": 1994545,
+      "published_sha256": "389543e889800d82a303259597fb15e111998ae614ddb1f3714ea596ca80273b",
+      "actual_sha256": "389543e889800d82a303259597fb15e111998ae614ddb1f3714ea596ca80273b"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-24.zip",
+      "bytes": 4558018,
+      "published_sha256": "adcea5abac0d710a92dc7593b5d0a3b11363e3b376e755d7cd588bf90966cc3e",
+      "actual_sha256": "adcea5abac0d710a92dc7593b5d0a3b11363e3b376e755d7cd588bf90966cc3e"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-25.zip",
+      "bytes": 990086,
+      "published_sha256": "c5cc2905b3284ecea3119cfc21c25cf89997c45f6210f3cf195b3023df82876f",
+      "actual_sha256": "c5cc2905b3284ecea3119cfc21c25cf89997c45f6210f3cf195b3023df82876f"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-25.zip",
+      "bytes": 1325946,
+      "published_sha256": "228034b4b561af0a1761b3fd98633badd36efb75905691ab5dd7c53a97e34bff",
+      "actual_sha256": "228034b4b561af0a1761b3fd98633badd36efb75905691ab5dd7c53a97e34bff"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-25.zip",
+      "bytes": 5526842,
+      "published_sha256": "ded053e5a61aae7c5afc07e382c84a330ffa9f4b2fb51ecbd0c040e932543fa4",
+      "actual_sha256": "ded053e5a61aae7c5afc07e382c84a330ffa9f4b2fb51ecbd0c040e932543fa4"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-25.zip",
+      "bytes": 39287483,
+      "published_sha256": "d9168a62700ffbe6768f09fbdc9435f2c7a14a533e77d99410e9351aae8d7d09",
+      "actual_sha256": "d9168a62700ffbe6768f09fbdc9435f2c7a14a533e77d99410e9351aae8d7d09"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-25.zip",
+      "bytes": 2580794,
+      "published_sha256": "1ad5388cfe5f511bc1e6f072f226b0231a9a2a76b6c1bb0666d0b14431cf4d5d",
+      "actual_sha256": "1ad5388cfe5f511bc1e6f072f226b0231a9a2a76b6c1bb0666d0b14431cf4d5d"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-25.zip",
+      "bytes": 23196171,
+      "published_sha256": "e433da1c21752980d42a9f5d4522b3de76069f9adb3d1feeefb41bfe4c01efb8",
+      "actual_sha256": "e433da1c21752980d42a9f5d4522b3de76069f9adb3d1feeefb41bfe4c01efb8"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-25.zip",
+      "bytes": 2299835,
+      "published_sha256": "dde0675f95803519d13d454e0b19bc80949740cc2e3c5fbb9e23babfe620763e",
+      "actual_sha256": "dde0675f95803519d13d454e0b19bc80949740cc2e3c5fbb9e23babfe620763e"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-25.zip",
+      "bytes": 8044759,
+      "published_sha256": "cd7eaf91a27a0c3ad3ca7494dc00cb860595ae3539805ee3fcff4ddb11e91464",
+      "actual_sha256": "cd7eaf91a27a0c3ad3ca7494dc00cb860595ae3539805ee3fcff4ddb11e91464"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-25.zip",
+      "bytes": 2313585,
+      "published_sha256": "869f9b2211d9529b963e631f18ecebfc5c3cd2e2e0d930a3cc4d671639211fb6",
+      "actual_sha256": "869f9b2211d9529b963e631f18ecebfc5c3cd2e2e0d930a3cc4d671639211fb6"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-25.zip",
+      "bytes": 4547122,
+      "published_sha256": "63a98f734edfc3cfe28632cd90c363b3f06af0af95cd95e186192e4fbdef9a18",
+      "actual_sha256": "63a98f734edfc3cfe28632cd90c363b3f06af0af95cd95e186192e4fbdef9a18"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-26.zip",
+      "bytes": 666335,
+      "published_sha256": "b187b6cfbd24e52a2b957fc29ef17dd5aa301822ab507a9cc38c284a75fea0c0",
+      "actual_sha256": "b187b6cfbd24e52a2b957fc29ef17dd5aa301822ab507a9cc38c284a75fea0c0"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-26.zip",
+      "bytes": 816606,
+      "published_sha256": "10266223cad2b89624bf37a7f888ba9cb36c697c89e550922aac824fa8c6f459",
+      "actual_sha256": "10266223cad2b89624bf37a7f888ba9cb36c697c89e550922aac824fa8c6f459"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-26.zip",
+      "bytes": 4292456,
+      "published_sha256": "43d36a0c6fab5e39280b4547b5e67060b351b476220d25e65ba3e5ec443c63c3",
+      "actual_sha256": "43d36a0c6fab5e39280b4547b5e67060b351b476220d25e65ba3e5ec443c63c3"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-26.zip",
+      "bytes": 26202351,
+      "published_sha256": "1017f82eedfdf200eb898cd9c1bc3c451951bfeda82b674cc2b571dca4ded32a",
+      "actual_sha256": "1017f82eedfdf200eb898cd9c1bc3c451951bfeda82b674cc2b571dca4ded32a"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-26.zip",
+      "bytes": 1545546,
+      "published_sha256": "a48f4c74513e8538145ec64dad9b0ebccf58d965ebbcaf572903cde4543833c2",
+      "actual_sha256": "a48f4c74513e8538145ec64dad9b0ebccf58d965ebbcaf572903cde4543833c2"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-26.zip",
+      "bytes": 12650709,
+      "published_sha256": "ac476c962fb04b586bc29599b929640c8740b7ae33c06ae6f858e67e9c5e76cc",
+      "actual_sha256": "ac476c962fb04b586bc29599b929640c8740b7ae33c06ae6f858e67e9c5e76cc"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-26.zip",
+      "bytes": 1363854,
+      "published_sha256": "47d7b9a351f96b3b47617aea3ba2dca979e58c777a69a2af004087a8eeacf0e6",
+      "actual_sha256": "47d7b9a351f96b3b47617aea3ba2dca979e58c777a69a2af004087a8eeacf0e6"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-26.zip",
+      "bytes": 3837105,
+      "published_sha256": "8048e3ee424bb5405656245070ae23a548c305bb65e246065a619deca41c4d37",
+      "actual_sha256": "8048e3ee424bb5405656245070ae23a548c305bb65e246065a619deca41c4d37"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-26.zip",
+      "bytes": 2083834,
+      "published_sha256": "3b457d13a05ca3c9f52a2b10f6a5721d3afc06812378b097193ff65215dbe453",
+      "actual_sha256": "3b457d13a05ca3c9f52a2b10f6a5721d3afc06812378b097193ff65215dbe453"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-26.zip",
+      "bytes": 3238478,
+      "published_sha256": "d771007d20fb9cc135f71ca23964abb39b0bb26990ca6bf5f2445506f1261ee7",
+      "actual_sha256": "d771007d20fb9cc135f71ca23964abb39b0bb26990ca6bf5f2445506f1261ee7"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-27.zip",
+      "bytes": 767143,
+      "published_sha256": "b822e5a069d9ea7cfdb12ab7a711b0a1cec74c0e48c924bec6c585504f36a70b",
+      "actual_sha256": "b822e5a069d9ea7cfdb12ab7a711b0a1cec74c0e48c924bec6c585504f36a70b"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-27.zip",
+      "bytes": 1038006,
+      "published_sha256": "297111b65b222a31e6c1fb6fdaf136e38f310ef393359b420977f2d5459478e3",
+      "actual_sha256": "297111b65b222a31e6c1fb6fdaf136e38f310ef393359b420977f2d5459478e3"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-27.zip",
+      "bytes": 5152537,
+      "published_sha256": "14140c3588c24ff5d8ea58ffb630fb116c3917d79aeb5327f9b7c13696cfdee1",
+      "actual_sha256": "14140c3588c24ff5d8ea58ffb630fb116c3917d79aeb5327f9b7c13696cfdee1"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-27.zip",
+      "bytes": 31499600,
+      "published_sha256": "80761d9bc58e00755e663da4f534fa580ab9f12455521f3b83f4a7d451639273",
+      "actual_sha256": "80761d9bc58e00755e663da4f534fa580ab9f12455521f3b83f4a7d451639273"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-27.zip",
+      "bytes": 2104373,
+      "published_sha256": "62715d5be61ffa17bf64cf2009bd0a047aefac8856cd3152c5ea3939ea19247a",
+      "actual_sha256": "62715d5be61ffa17bf64cf2009bd0a047aefac8856cd3152c5ea3939ea19247a"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-27.zip",
+      "bytes": 18414856,
+      "published_sha256": "e3f97b6cb886ce43705a2e3b06247e96176ce82581513ee7dd8697f37a4a73d2",
+      "actual_sha256": "e3f97b6cb886ce43705a2e3b06247e96176ce82581513ee7dd8697f37a4a73d2"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-27.zip",
+      "bytes": 1801333,
+      "published_sha256": "5852e20d5e9075c1336849a1150985b31dd679b5a2a89a7b24343fa2c661692e",
+      "actual_sha256": "5852e20d5e9075c1336849a1150985b31dd679b5a2a89a7b24343fa2c661692e"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-27.zip",
+      "bytes": 5488802,
+      "published_sha256": "583a71cc4171e62b3401b7898e13abedd381608e40d491e07c0880740c220431",
+      "actual_sha256": "583a71cc4171e62b3401b7898e13abedd381608e40d491e07c0880740c220431"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-27.zip",
+      "bytes": 1853556,
+      "published_sha256": "79c27f334a0b1b2ee7c1f26e624b8f45d98d8097220305e35ef5838d32d4475f",
+      "actual_sha256": "79c27f334a0b1b2ee7c1f26e624b8f45d98d8097220305e35ef5838d32d4475f"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-27.zip",
+      "bytes": 4296006,
+      "published_sha256": "c260fe4f6bc4c643f884481af47a8e1c50cab048187d89a53ffecab69796219a",
+      "actual_sha256": "c260fe4f6bc4c643f884481af47a8e1c50cab048187d89a53ffecab69796219a"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-28.zip",
+      "bytes": 389799,
+      "published_sha256": "5b25bc1e3c7396c9cfc2273ec54f6062732ed71e0cbb0cff4481cf8af3c55d9c",
+      "actual_sha256": "5b25bc1e3c7396c9cfc2273ec54f6062732ed71e0cbb0cff4481cf8af3c55d9c"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-28.zip",
+      "bytes": 519207,
+      "published_sha256": "2912ef9146017b9851bf1bdbf0ea9870ed29249c2e0ca7e7c175bffba5b6e805",
+      "actual_sha256": "2912ef9146017b9851bf1bdbf0ea9870ed29249c2e0ca7e7c175bffba5b6e805"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-28.zip",
+      "bytes": 3155898,
+      "published_sha256": "d21404241ca7170e468be305ddbd86d0a3a61e24bcf66c7809776213fb025900",
+      "actual_sha256": "d21404241ca7170e468be305ddbd86d0a3a61e24bcf66c7809776213fb025900"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-28.zip",
+      "bytes": 15220540,
+      "published_sha256": "c75ccb8ccb102e8d462650a716c5e7df371ce89fd29c5dd9e7a7b39e327f6672",
+      "actual_sha256": "c75ccb8ccb102e8d462650a716c5e7df371ce89fd29c5dd9e7a7b39e327f6672"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-28.zip",
+      "bytes": 1200109,
+      "published_sha256": "ae4a31768939b25b32bd1d86ec72f0e591df6e9d65dc6b4b8873cb6283e87dd2",
+      "actual_sha256": "ae4a31768939b25b32bd1d86ec72f0e591df6e9d65dc6b4b8873cb6283e87dd2"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-28.zip",
+      "bytes": 9409687,
+      "published_sha256": "92c25965c9ed8a2eaa6d0fe3ca79fe1a18a449608c1fdfdea64e5344b460d7d0",
+      "actual_sha256": "92c25965c9ed8a2eaa6d0fe3ca79fe1a18a449608c1fdfdea64e5344b460d7d0"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-28.zip",
+      "bytes": 948297,
+      "published_sha256": "7976af312283ecb0b8b040f8961578b9338d1ac452127478364f418ee8e30231",
+      "actual_sha256": "7976af312283ecb0b8b040f8961578b9338d1ac452127478364f418ee8e30231"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-28.zip",
+      "bytes": 2934411,
+      "published_sha256": "6b4009b8a756c377418b68ca000da3787d4e5f76eb87922db70fa566174597e4",
+      "actual_sha256": "6b4009b8a756c377418b68ca000da3787d4e5f76eb87922db70fa566174597e4"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-28.zip",
+      "bytes": 1016895,
+      "published_sha256": "f3765b44fe4d30107b3f178a823dc6077e2460d9dbeb46aaf9375012f64a436a",
+      "actual_sha256": "f3765b44fe4d30107b3f178a823dc6077e2460d9dbeb46aaf9375012f64a436a"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-28.zip",
+      "bytes": 1861627,
+      "published_sha256": "621b0e45b9d8bcc39c2842aed66e44815279647bcd5b7cc8e8edcba521802861",
+      "actual_sha256": "621b0e45b9d8bcc39c2842aed66e44815279647bcd5b7cc8e8edcba521802861"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-29.zip",
+      "bytes": 582491,
+      "published_sha256": "5cee86b3e225c89956c05c8cc54a31c534d54dfab891624002d96dc994cc59c3",
+      "actual_sha256": "5cee86b3e225c89956c05c8cc54a31c534d54dfab891624002d96dc994cc59c3"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-29.zip",
+      "bytes": 884321,
+      "published_sha256": "c88c17753ef63b504b040ee07e8ffa62161c55323fc9880f724832be75c444ae",
+      "actual_sha256": "c88c17753ef63b504b040ee07e8ffa62161c55323fc9880f724832be75c444ae"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-29.zip",
+      "bytes": 4058209,
+      "published_sha256": "00c394cb8e030182696c8ff32006daa999147adf44f8f91efbddd122c0f7fc34",
+      "actual_sha256": "00c394cb8e030182696c8ff32006daa999147adf44f8f91efbddd122c0f7fc34"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-29.zip",
+      "bytes": 23706866,
+      "published_sha256": "5954a49a8d92d6a492c208d0a61646e908e604f676feb045a58aba228f64985a",
+      "actual_sha256": "5954a49a8d92d6a492c208d0a61646e908e604f676feb045a58aba228f64985a"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-29.zip",
+      "bytes": 1864178,
+      "published_sha256": "b6e69813336c2573dc4ca2e7c4bab5c8d387b888d02394a3bb49172211ada79c",
+      "actual_sha256": "b6e69813336c2573dc4ca2e7c4bab5c8d387b888d02394a3bb49172211ada79c"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-29.zip",
+      "bytes": 13347938,
+      "published_sha256": "9166c8f54e034cee64d7977e0660b8086d1db31b125a0f26d05e1671ee44beab",
+      "actual_sha256": "9166c8f54e034cee64d7977e0660b8086d1db31b125a0f26d05e1671ee44beab"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-29.zip",
+      "bytes": 1880114,
+      "published_sha256": "e0f802040fb0163ea9c1cdcead9b76cd031b6fcace43d964c5d3d78f533988b0",
+      "actual_sha256": "e0f802040fb0163ea9c1cdcead9b76cd031b6fcace43d964c5d3d78f533988b0"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-29.zip",
+      "bytes": 4621812,
+      "published_sha256": "3caa13f5e25edb599520ed1a3e69d8512afc272525882aae45c60263c19313b9",
+      "actual_sha256": "3caa13f5e25edb599520ed1a3e69d8512afc272525882aae45c60263c19313b9"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-29.zip",
+      "bytes": 1429375,
+      "published_sha256": "f00cc62d87f515ef8c69b913160581248234560ce4bbfae6204db0f836c1a8f6",
+      "actual_sha256": "f00cc62d87f515ef8c69b913160581248234560ce4bbfae6204db0f836c1a8f6"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-29.zip",
+      "bytes": 2762613,
+      "published_sha256": "d76f418e926413877997f393b6d4a30f857c54ec84459cc597716e4c8c5c4757",
+      "actual_sha256": "d76f418e926413877997f393b6d4a30f857c54ec84459cc597716e4c8c5c4757"
+    },
+    {
+      "file": "ADAUSDT-trades-2026-11-30.zip",
+      "bytes": 731839,
+      "published_sha256": "80d51f7b2a721e8ee3078595b9bf86cd5398447b35a200b6cbc09048de47c597",
+      "actual_sha256": "80d51f7b2a721e8ee3078595b9bf86cd5398447b35a200b6cbc09048de47c597"
+    },
+    {
+      "file": "AVAXUSDT-trades-2026-11-30.zip",
+      "bytes": 1225751,
+      "published_sha256": "63ab22b2df2adcc1268172a810c974011dc940def330e2dcf2130a5a9adea662",
+      "actual_sha256": "63ab22b2df2adcc1268172a810c974011dc940def330e2dcf2130a5a9adea662"
+    },
+    {
+      "file": "BNBUSDT-trades-2026-11-30.zip",
+      "bytes": 4528205,
+      "published_sha256": "cd127198dfb0dee7dd46b1e26254f7728306a0fa9310baed87a92bd5f3b1507a",
+      "actual_sha256": "cd127198dfb0dee7dd46b1e26254f7728306a0fa9310baed87a92bd5f3b1507a"
+    },
+    {
+      "file": "BTCUSDT-trades-2026-11-30.zip",
+      "bytes": 33005484,
+      "published_sha256": "cca85d6631267b09fad0bc3fa22fc5ba97e7539f6a61ad644584fa2ea05a5447",
+      "actual_sha256": "cca85d6631267b09fad0bc3fa22fc5ba97e7539f6a61ad644584fa2ea05a5447"
+    },
+    {
+      "file": "DOGEUSDT-trades-2026-11-30.zip",
+      "bytes": 2179132,
+      "published_sha256": "1550da7095fe1d7b4658b73e33cf03ec2c50d1d99e6e7410051dde56b74d946e",
+      "actual_sha256": "1550da7095fe1d7b4658b73e33cf03ec2c50d1d99e6e7410051dde56b74d946e"
+    },
+    {
+      "file": "ETHUSDT-trades-2026-11-30.zip",
+      "bytes": 20321542,
+      "published_sha256": "0711806a99c00cde8d286fc3490bc209bca722e1593e9bfb4f6a19a3e01313ce",
+      "actual_sha256": "0711806a99c00cde8d286fc3490bc209bca722e1593e9bfb4f6a19a3e01313ce"
+    },
+    {
+      "file": "LINKUSDT-trades-2026-11-30.zip",
+      "bytes": 1699993,
+      "published_sha256": "9a9786b74add629d3da1b4d99e2755beff82707488e653fd82a65c33e8909389",
+      "actual_sha256": "9a9786b74add629d3da1b4d99e2755beff82707488e653fd82a65c33e8909389"
+    },
+    {
+      "file": "SOLUSDT-trades-2026-11-30.zip",
+      "bytes": 5238483,
+      "published_sha256": "f664b32c277eba074c54485ac8043c03ce244a75612e98906ef0b6ea04a5da1d",
+      "actual_sha256": "f664b32c277eba074c54485ac8043c03ce244a75612e98906ef0b6ea04a5da1d"
+    },
+    {
+      "file": "SUIUSDT-trades-2026-11-30.zip",
+      "bytes": 1681357,
+      "published_sha256": "130ea803c5454b949155a15a0d1453ce215e98a764f62174473251c7049cf88b",
+      "actual_sha256": "130ea803c5454b949155a15a0d1453ce215e98a764f62174473251c7049cf88b"
+    },
+    {
+      "file": "XRPUSDT-trades-2026-11-30.zip",
+      "bytes": 3109586,
+      "published_sha256": "6ec6bd6f9d18696baed564de85559d44d29380b9aac2ec680cb6fc31c56cfd78",
+      "actual_sha256": "6ec6bd6f9d18696baed564de85559d44d29380b9aac2ec680cb6fc31c56cfd78"
     }
   ],
   "batches": [
     {
       "batch": "2026-11-01",
       "seconds": {
-        "bronze": 46.9,
-        "market": 22.7,
-        "accounts": 10.3,
-        "orders": 12.2,
-        "fills": 13.4,
-        "positions": 7.4,
-        "ledger": 16.1
-      }
-    },
-    {
-      "batch": "2026-11-02-late",
-      "seconds": {
-        "bronze": 19.9,
-        "market": 11.4,
-        "accounts": 5.4,
-        "orders": 7.0,
-        "fills": 9.8,
-        "positions": 4.7,
-        "ledger": 13.8
+        "bronze": 46.6,
+        "market": 23.2,
+        "accounts": 10.0,
+        "orders": 11.3,
+        "fills": 12.1,
+        "positions": 6.5,
+        "ledger": 16.4
       }
     },
     {
       "batch": "2026-11-02",
       "seconds": {
-        "bronze": 32.9,
-        "market": 33.4,
+        "bronze": 36.9,
+        "market": 34.8,
         "accounts": 10.5,
-        "orders": 12.4,
-        "fills": 13.9,
-        "positions": 5.3,
-        "ledger": 14.6
+        "orders": 10.9,
+        "fills": 14.5,
+        "positions": 5.1,
+        "ledger": 15.3
       }
     },
     {
       "batch": "2026-11-03",
       "seconds": {
-        "bronze": 35.6,
-        "market": 33.8,
-        "accounts": 10.7,
-        "orders": 10.5,
-        "fills": 13.0,
+        "bronze": 34.8,
+        "market": 29.6,
+        "accounts": 9.6,
+        "orders": 11.2,
+        "fills": 11.6,
+        "positions": 5.0,
+        "ledger": 16.0
+      }
+    },
+    {
+      "batch": "2026-11-04",
+      "seconds": {
+        "bronze": 39.2,
+        "market": 45.1,
+        "accounts": 9.6,
+        "orders": 11.1,
+        "fills": 12.7,
+        "positions": 5.4,
+        "ledger": 15.3
+      }
+    },
+    {
+      "batch": "2026-11-05",
+      "seconds": {
+        "bronze": 43.4,
+        "market": 48.9,
+        "accounts": 9.3,
+        "orders": 10.6,
+        "fills": 12.3,
         "positions": 5.2,
+        "ledger": 16.2
+      }
+    },
+    {
+      "batch": "2026-11-06",
+      "seconds": {
+        "bronze": 41.3,
+        "market": 39.6,
+        "accounts": 9.6,
+        "orders": 9.6,
+        "fills": 13.0,
+        "positions": 4.9,
+        "ledger": 18.9
+      }
+    },
+    {
+      "batch": "2026-11-07",
+      "seconds": {
+        "bronze": 34.6,
+        "market": 17.6,
+        "accounts": 10.4,
+        "orders": 9.8,
+        "fills": 11.6,
+        "positions": 5.0,
+        "ledger": 14.5
+      }
+    },
+    {
+      "batch": "2026-11-08",
+      "seconds": {
+        "bronze": 37.4,
+        "market": 25.9,
+        "accounts": 10.6,
+        "orders": 10.4,
+        "fills": 12.3,
+        "positions": 5.4,
         "ledger": 15.4
+      }
+    },
+    {
+      "batch": "2026-11-09",
+      "seconds": {
+        "bronze": 41.8,
+        "market": 40.9,
+        "accounts": 10.5,
+        "orders": 10.8,
+        "fills": 13.3,
+        "positions": 5.4,
+        "ledger": 15.9
+      }
+    },
+    {
+      "batch": "2026-11-10-late",
+      "seconds": {
+        "bronze": 21.4,
+        "market": 13.8,
+        "accounts": 5.2,
+        "orders": 6.4,
+        "fills": 11.2,
+        "positions": 6.1,
+        "ledger": 17.1
+      }
+    },
+    {
+      "batch": "2026-11-10",
+      "seconds": {
+        "bronze": 45.6,
+        "market": 40.7,
+        "accounts": 10.1,
+        "orders": 10.6,
+        "fills": 14.8,
+        "positions": 5.5,
+        "ledger": 15.3
+      }
+    },
+    {
+      "batch": "2026-11-11",
+      "seconds": {
+        "bronze": 43.8,
+        "market": 36.4,
+        "accounts": 10.3,
+        "orders": 10.7,
+        "fills": 13.9,
+        "positions": 5.3,
+        "ledger": 19.3
+      }
+    },
+    {
+      "batch": "2026-11-12",
+      "seconds": {
+        "bronze": 44.3,
+        "market": 39.9,
+        "accounts": 10.0,
+        "orders": 10.5,
+        "fills": 13.8,
+        "positions": 5.5,
+        "ledger": 16.2
+      }
+    },
+    {
+      "batch": "2026-11-13",
+      "seconds": {
+        "bronze": 43.6,
+        "market": 54.5,
+        "accounts": 10.0,
+        "orders": 10.3,
+        "fills": 13.4,
+        "positions": 5.3,
+        "ledger": 15.6
+      }
+    },
+    {
+      "batch": "2026-11-14",
+      "seconds": {
+        "bronze": 46.8,
+        "market": 61.5,
+        "accounts": 9.5,
+        "orders": 10.7,
+        "fills": 13.8,
+        "positions": 5.3,
+        "ledger": 17.8
+      }
+    },
+    {
+      "batch": "2026-11-15",
+      "seconds": {
+        "bronze": 45.3,
+        "market": 59.5,
+        "accounts": 10.0,
+        "orders": 13.2,
+        "fills": 14.6,
+        "positions": 5.3,
+        "ledger": 15.7
+      }
+    },
+    {
+      "batch": "2026-11-16",
+      "seconds": {
+        "bronze": 40.0,
+        "market": 44.7,
+        "accounts": 10.0,
+        "orders": 10.8,
+        "fills": 14.3,
+        "positions": 4.8,
+        "ledger": 15.1
+      }
+    },
+    {
+      "batch": "2026-11-17",
+      "seconds": {
+        "bronze": 41.2,
+        "market": 47.9,
+        "accounts": 10.0,
+        "orders": 10.4,
+        "fills": 14.9,
+        "positions": 5.2,
+        "ledger": 18.7
+      }
+    },
+    {
+      "batch": "2026-11-18",
+      "seconds": {
+        "bronze": 40.8,
+        "market": 39.2,
+        "accounts": 9.5,
+        "orders": 10.6,
+        "fills": 13.8,
+        "positions": 5.3,
+        "ledger": 15.6
+      }
+    },
+    {
+      "batch": "2026-11-19",
+      "seconds": {
+        "bronze": 39.8,
+        "market": 41.5,
+        "accounts": 9.7,
+        "orders": 9.9,
+        "fills": 14.0,
+        "positions": 5.2,
+        "ledger": 19.8
+      }
+    },
+    {
+      "batch": "2026-11-20",
+      "seconds": {
+        "bronze": 45.1,
+        "market": 57.4,
+        "accounts": 10.1,
+        "orders": 10.3,
+        "fills": 14.2,
+        "positions": 5.2,
+        "ledger": 15.2
+      }
+    },
+    {
+      "batch": "2026-11-21",
+      "seconds": {
+        "bronze": 43.9,
+        "market": 53.5,
+        "accounts": 9.7,
+        "orders": 9.9,
+        "fills": 15.1,
+        "positions": 5.4,
+        "ledger": 17.6
+      }
+    },
+    {
+      "batch": "2026-11-22",
+      "seconds": {
+        "bronze": 39.5,
+        "market": 39.1,
+        "accounts": 13.0,
+        "orders": 10.0,
+        "fills": 14.9,
+        "positions": 5.1,
+        "ledger": 14.9
+      }
+    },
+    {
+      "batch": "2026-11-23",
+      "seconds": {
+        "bronze": 42.5,
+        "market": 51.5,
+        "accounts": 9.2,
+        "orders": 9.9,
+        "fills": 14.7,
+        "positions": 5.1,
+        "ledger": 16.9
+      }
+    },
+    {
+      "batch": "2026-11-24",
+      "seconds": {
+        "bronze": 45.4,
+        "market": 46.1,
+        "accounts": 9.4,
+        "orders": 10.3,
+        "fills": 14.7,
+        "positions": 5.0,
+        "ledger": 14.9
+      }
+    },
+    {
+      "batch": "2026-11-25",
+      "seconds": {
+        "bronze": 45.2,
+        "market": 51.1,
+        "accounts": 10.0,
+        "orders": 10.5,
+        "fills": 14.5,
+        "positions": 6.7,
+        "ledger": 16.5
+      }
+    },
+    {
+      "batch": "2026-11-26",
+      "seconds": {
+        "bronze": 39.3,
+        "market": 37.8,
+        "accounts": 9.3,
+        "orders": 10.5,
+        "fills": 15.6,
+        "positions": 5.5,
+        "ledger": 17.3
+      }
+    },
+    {
+      "batch": "2026-11-27",
+      "seconds": {
+        "bronze": 41.6,
+        "market": 44.4,
+        "accounts": 10.8,
+        "orders": 13.3,
+        "fills": 15.2,
+        "positions": 5.0,
+        "ledger": 15.3
+      }
+    },
+    {
+      "batch": "2026-11-28",
+      "seconds": {
+        "bronze": 42.3,
+        "market": 26.6,
+        "accounts": 9.4,
+        "orders": 10.3,
+        "fills": 15.4,
+        "positions": 5.2,
+        "ledger": 15.9
+      }
+    },
+    {
+      "batch": "2026-11-29",
+      "seconds": {
+        "bronze": 42.6,
+        "market": 36.8,
+        "accounts": 10.2,
+        "orders": 13.6,
+        "fills": 15.4,
+        "positions": 6.8,
+        "ledger": 17.1
+      }
+    },
+    {
+      "batch": "2026-11-30",
+      "seconds": {
+        "bronze": 47.9,
+        "market": 43.2,
+        "accounts": 9.3,
+        "orders": 10.0,
+        "fills": 18.1,
+        "positions": 5.1,
+        "ledger": 17.9
       }
     }
   ],
   "rows": {
-    "bronze.market_trades": 16999427,
-    "bronze.account_changes": 25113,
-    "bronze.client_orders": 150919,
-    "bronze.ledger_entries": 12178,
-    "bronze.statement_lines": 6104,
-    "silver.market_trades": 16999427,
-    "silver.trade_minutes": 43160,
-    "silver.accounts": 20600,
-    "silver.account_history": 23900,
-    "silver.client_orders": 147877,
-    "silver.fills": 147560,
-    "silver.ledger": 307048,
-    "silver.statement_lines": 5994,
-    "silver.quarantine": 333,
-    "gold.minute_bars": 43160,
-    "gold.positions": 222113,
-    "gold.breaks": 2116
+    "bronze.market_trades": 278302505,
+    "bronze.account_changes": 62038,
+    "bronze.client_orders": 1290873,
+    "bronze.ledger_entries": 122024,
+    "bronze.statement_lines": 61238,
+    "silver.market_trades": 278302505,
+    "silver.trade_minutes": 431707,
+    "silver.accounts": 26000,
+    "silver.account_history": 59000,
+    "silver.client_orders": 1265315,
+    "silver.fills": 1262272,
+    "silver.ledger": 2644076,
+    "silver.statement_lines": 60009,
+    "silver.quarantine": 3330,
+    "gold.minute_bars": 431707,
+    "gold.positions": 4883318,
+    "gold.breaks": 3334
   },
   "market": {
     "repeated_trade_ids": 0,
+    "batches": {
+      "2026-11-01": 3479212,
+      "2026-11-22": 8575246,
+      "2026-11-14": 16512796,
+      "2026-11-04": 10695771,
+      "2026-11-24": 10182232,
+      "2026-11-05": 11430656,
+      "2026-11-18": 8104429,
+      "2026-11-03": 6018078,
+      "2026-11-28": 4985425,
+      "2026-11-02": 7502137,
+      "2026-11-11": 7871733,
+      "2026-11-30": 9872907,
+      "2026-11-10-late": 668298,
+      "2026-11-21": 12819488,
+      "2026-11-16": 9789014,
+      "2026-11-20": 14066618,
+      "2026-11-09": 8499067,
+      "2026-11-08": 4438837,
+      "2026-11-06": 8202662,
+      "2026-11-23": 12202579,
+      "2026-11-07": 2304686,
+      "2026-11-17": 10516331,
+      "2026-11-25": 11088054,
+      "2026-11-26": 7697026,
+      "2026-11-19": 8360934,
+      "2026-11-13": 13070983,
+      "2026-11-12": 8258141,
+      "2026-11-10": 8645078,
+      "2026-11-27": 9633857,
+      "2026-11-15": 15313588,
+      "2026-11-29": 7496642
+    },
     "binance_bars": {
-      "compared": 43160,
+      "compared": 431707,
       "different": 0
     },
     "pairs": {
+      "AVAXUSDT": {
+        "trades": 4996810,
+        "bar_trades": 4996810,
+        "quantity": "59659041.61000000",
+        "bar_quantity": "59659041.61000000"
+      },
       "BTCUSDT": {
-        "trades": 6940365,
-        "bar_trades": 6940365,
-        "quantity": "31745.25181000",
-        "bar_quantity": "31745.25181000"
-      },
-      "SUIUSDT": {
-        "trades": 516196,
-        "bar_trades": 516196,
-        "quantity": "70185113.60000000",
-        "bar_quantity": "70185113.60000000"
-      },
-      "BNBUSDT": {
-        "trades": 1494147,
-        "bar_trades": 1494147,
-        "quantity": "306754.08400000",
-        "bar_quantity": "306754.08400000"
+        "trades": 125072930,
+        "bar_trades": 125072930,
+        "quantity": "624763.52335000",
+        "bar_quantity": "624763.52335000"
       },
       "XRPUSDT": {
-        "trades": 868032,
-        "bar_trades": 868032,
-        "quantity": "174875337.90000000",
-        "bar_quantity": "174875337.90000000"
+        "trades": 14917633,
+        "bar_trades": 14917633,
+        "quantity": "3299207270.90000000",
+        "bar_quantity": "3299207270.90000000"
       },
       "ETHUSDT": {
-        "trades": 4150234,
-        "bar_trades": 4150234,
-        "quantity": "489865.19160000",
-        "bar_quantity": "489865.19160000"
-      },
-      "AVAXUSDT": {
-        "trades": 521949,
-        "bar_trades": 521949,
-        "quantity": "6052245.59000000",
-        "bar_quantity": "6052245.59000000"
+        "trades": 70876523,
+        "bar_trades": 70876523,
+        "quantity": "9326420.86640000",
+        "bar_quantity": "9326420.86640000"
       },
       "LINKUSDT": {
-        "trades": 650357,
-        "bar_trades": 650357,
-        "quantity": "5667513.19000000",
-        "bar_quantity": "5667513.19000000"
+        "trades": 6191782,
+        "bar_trades": 6191782,
+        "quantity": "56922139.38000000",
+        "bar_quantity": "56922139.38000000"
       },
-      "DOGEUSDT": {
-        "trades": 536269,
-        "bar_trades": 536269,
-        "quantity": "744715975.00000000",
-        "bar_quantity": "744715975.00000000"
-      },
-      "SOLUSDT": {
-        "trades": 1196044,
-        "bar_trades": 1196044,
-        "quantity": "3863568.90900000",
-        "bar_quantity": "3863568.90900000"
+      "SUIUSDT": {
+        "trades": 6643302,
+        "bar_trades": 6643302,
+        "quantity": "994308440.00000000",
+        "bar_quantity": "994308440.00000000"
       },
       "ADAUSDT": {
-        "trades": 125834,
-        "bar_trades": 125834,
-        "quantity": "153329716.00000000",
-        "bar_quantity": "153329716.00000000"
+        "trades": 2455180,
+        "bar_trades": 2455180,
+        "quantity": "3150946491.00000000",
+        "bar_quantity": "3150946491.00000000"
+      },
+      "DOGEUSDT": {
+        "trades": 9539676,
+        "bar_trades": 9539676,
+        "quantity": "15211789152.00000000",
+        "bar_quantity": "15211789152.00000000"
+      },
+      "BNBUSDT": {
+        "trades": 17876409,
+        "bar_trades": 17876409,
+        "quantity": "3889426.66600000",
+        "bar_quantity": "3889426.66600000"
+      },
+      "SOLUSDT": {
+        "trades": 19732260,
+        "bar_trades": 19732260,
+        "quantity": "74193540.79500000",
+        "bar_quantity": "74193540.79500000"
       }
     }
   },
   "fills": {
-    "accepted": 147574,
-    "filled": 147560,
+    "accepted": 1262285,
+    "filled": 1262272,
     "too_early": 0,
     "reference_too_late": 0,
     "skipped_a_trade": 0,
     "no_reference": 0,
     "not_a_market_trade": 0,
-    "unfilled": 14,
+    "unfilled": 13,
     "unfilled_with_a_later_trade": 0
   },
   "positions": {
-    "rows": 222113,
-    "days": 3,
+    "rows": 4883318,
+    "days": 30,
     "negative": 0,
     "without_a_price": 0,
-    "profit": "-574293.57827091",
-    "net_cost": "111928951.13294275",
-    "final_value": "111354657.55467184"
+    "profit": "-50703228.31485976",
+    "net_cost": "307406392.65564179",
+    "final_value": "256703164.34078203"
   },
   "ledger": {
     "books": {
-      "customers": "101899476.86294275",
-      "bank": "10029474.27000000",
-      "market": "-111928951.13294275"
+      "bank": "99930955.98000000",
+      "market": "-307406392.65564179",
+      "customers": "207475436.67564179"
     },
     "unbalanced_movements": 0,
     "misbooked_fill_entries": 0,
-    "statement_total": "10058245.48000000",
-    "open_break_total": "28771.21000000",
-    "open_breaks": 121,
-    "closed_breaks": 1995
+    "statement_total": "100330443.59000000",
+    "open_break_total": "399487.61000000",
+    "open_breaks": 942,
+    "closed_breaks": 2392
   },
   "late": {
     "pair": "SOLUSDT",
-    "day": "2026-11-02",
+    "day": "2026-11-10",
     "before": {
       "minute_bars": 0,
       "orders_filled_that_day": 0,
-      "average_slippage_bps": "269.76",
-      "closing_price": "94.53000000",
-      "positions_value": "4525556.56847430",
-      "open_breaks": 1983
+      "average_slippage_bps": "390.82",
+      "closing_price": "86.74000000",
+      "positions_value": "18189319.73760940",
+      "open_breaks": 1986
     },
     "after": {
       "minute_bars": 1440,
-      "orders_filled_that_day": 5101,
-      "average_slippage_bps": "0.51",
-      "closing_price": "91.98000000",
-      "positions_value": "8150954.68404000",
-      "open_breaks": 32
+      "orders_filled_that_day": 4104,
+      "average_slippage_bps": "0.56",
+      "closing_price": "83.35000000",
+      "positions_value": "18371373.57834100",
+      "open_breaks": 25
     }
   },
   "truth": {
     "accounts": {
-      "compared": 20600,
+      "compared": 26000,
       "different": 0
     },
     "account_history": {
-      "compared": 23900,
+      "compared": 59000,
       "different": 0
     },
     "client_orders": {
-      "compared": 147574,
+      "compared": 1262285,
       "different": 0
     },
     "holdings": {
-      "compared": 98867,
+      "compared": 192053,
       "different": 0
     },
     "cash_entries": {
-      "compared": 11928,
+      "compared": 119532,
       "different": 0
     },
     "breaks": {
-      "compared": 2116,
+      "compared": 3334,
       "different": 0
     },
     "quarantine": {
