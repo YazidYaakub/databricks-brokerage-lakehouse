@@ -5,35 +5,31 @@ The back office of a crypto brokerage, built in plain PySpark on Azure Databrick
 This is a demo project, not something that has run in production.
 
 ```mermaid
-flowchart LR
-  subgraph sources [Sources]
-    binance[Binance trades<br>real]
-    brokerage[Brokerage files<br>synthetic]
-  end
+flowchart TB
+  binance[Binance trades<br>real]
+  brokerage[Brokerage files<br>synthetic]
 
   subgraph lake [Azure Data Lake Storage Gen2]
     landing[(Landing area<br>files as delivered)]
     subgraph spark [Delta Lake tables, processed by Apache Spark on Azure Databricks]
-      bronze[(Bronze<br>every record as it landed)]
-      silver[(Silver<br>trades, accounts,<br>orders, fills, ledger)]
-      gold[(Gold<br>minute bars, positions,<br>slippage, bank differences)]
-      quarantine[(Quarantine<br>bad records, with a reason)]
+      direction LR
+      bronze[(Bronze<br>every record<br>as it landed)]
+      silver[(Silver<br>trades, accounts,<br>orders, fills)]
+      gold[(Gold<br>positions, minute bars,<br>bank differences)]
+      bronze e4@-->|PySpark, MERGE| silver
+      silver e5@-->|PySpark| gold
     end
   end
 
   binance e1@--> landing
   brokerage e2@--> landing
-  landing e3@-->|Auto Loader| bronze
-  bronze e4@-->|PySpark, MERGE| silver
-  bronze e5@--> quarantine
-  silver e6@-->|PySpark| gold
+  landing e3@-->|Auto Loader| spark
 
-  e1@{ animate: true }
-  e2@{ animate: true }
-  e3@{ animate: true }
-  e4@{ animate: true }
-  e5@{ animate: true }
-  e6@{ animate: true }
+  e1@{ animation: fast }
+  e2@{ animation: fast }
+  e3@{ animation: fast }
+  e4@{ animation: fast }
+  e5@{ animation: fast }
 ```
 
 ## Watch it run
