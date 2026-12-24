@@ -2,7 +2,7 @@
 
 The back office of a crypto brokerage, built in plain PySpark on Azure Databricks. The market trades are real: Binance's public trade files. The brokerage around them is synthetic, because no public data exists for a brokerage's customers or books.
 
-**[See the results of a recorded Run](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)**
+**[Watch a recorded Run and see its results](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)**
 
 This is a demo project, not something that has run in production.
 

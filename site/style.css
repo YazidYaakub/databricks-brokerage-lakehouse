@@ -1,13 +1,13 @@
 :root {
   color-scheme: light dark;
-  --page: #ffffff; --ink: #191919; --soft: #5c5c5c; --rule: #e2e2e2; --bar: #257de0; --bar-on: #1a5cab;
+  --page: #ffffff; --ink: #191919; --soft: #5c5c5c; --rule: #e2e2e2; --bar: #257de0; --bar-on: #1a5cab; --late: #b45309; --tint: #eaf2fd; --dot: #767676;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #191919; --ink: #efefef; --soft: #a6a6a6; --rule: #363636; --bar: #338ced; --bar-on: #7db7f5; }
+  :root { --page: #191919; --ink: #efefef; --soft: #a6a6a6; --rule: #363636; --bar: #338ced; --bar-on: #7db7f5; --late: #f0a04b; --tint: #1d2c3e; --dot: #a6a6a6; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
-main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+main { max-width: 62rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
 h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .75rem; text-wrap: balance; }
 h2 { font-size: 1.25rem; margin: 3rem 0 .5rem; }
 h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
@@ -34,6 +34,46 @@ svg line { stroke: var(--rule); }
 details { margin-top: 1rem; }
 summary { cursor: pointer; }
 #tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--page); font-size: .85rem; padding: .3rem .55rem; border-radius: 4px; white-space: nowrap; }
+/* The replay */
+#replay { margin-top: 2rem; border-block: 1px solid var(--rule); padding: 1.5rem 0 1rem; }
+.now { display: flex; gap: 1.5rem; justify-content: space-between; align-items: flex-start; min-height: 5rem; }
+.now h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.now p { margin: .3rem 0 0; font-size: 1.05rem; max-width: 48rem; }
+#play { flex: none; min-width: 8.5rem; font: inherit; font-weight: 600; cursor: pointer; padding: .6rem 1.1rem; border: 0; border-radius: 6px; background: var(--ink); color: var(--page); }
+#play:hover { opacity: .85; }
+#diagram text { fill: var(--ink); font-size: 15px; font-weight: 600; }
+#diagram .sub { fill: var(--soft); font-size: 13.5px; font-weight: 400; font-variant-numeric: tabular-nums; }
+#diagram .layer { fill: var(--soft); font-size: 14px; font-weight: 400; }
+.node rect { fill: var(--page); stroke: var(--rule); stroke-width: 1.5; transition: fill .25s, stroke .25s; }
+.node.on rect { fill: var(--tint); stroke: var(--bar); }
+.edge { fill: none; stroke: var(--rule); stroke-width: 1.5; transition: stroke .25s; }
+.edge.on { stroke: var(--bar); }
+.dot { fill: var(--dot); }
+.dot.real { fill: var(--bar); }
+#counters { margin: 1.25rem 0; grid-template-columns: repeat(3, 1fr); }
+#counters dd { font-variant-numeric: tabular-nums; line-height: 1.5; }
+#counters s { color: var(--soft); font-weight: 400; font-size: 1.1rem; line-height: 1; }
+.timeline { position: relative; }
+.ahead { fill: var(--rule); }
+.played { fill: var(--bar); }
+.gap { fill: none; stroke: var(--late); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.gap.filled { fill: var(--late); stroke-dasharray: none; }
+#seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.timeline:focus-within { outline: 2px solid var(--bar); outline-offset: 4px; }
+.note { margin: .75rem 0 0; font-size: .9rem; color: var(--soft); }
+@media (max-width: 640px) {
+  .now { flex-direction: column; gap: .75rem; min-height: 11rem; margin-bottom: 1.25rem; }
+  #play { order: 2; }
+  #diagram { max-width: 26rem; margin-inline: auto; }
+  #diagram text { font-size: 13px; }
+  #diagram .sub { font-size: 12px; }
+  #counters { gap: .75rem; }
+  #counters dt { font-size: .8rem; line-height: 1.3; min-height: 2.1rem; }
+  #counters dd { font-size: 1.05rem; }
+  #counters s { display: block; font-size: .9rem; }
+  #counters div { min-height: 5rem; }
+}
+
 /* On a phone, "With" moves under "Compared" so that "Different" stays in view. */
 @media (max-width: 480px) {
   #checks thead th:nth-child(2) { display: none; }
