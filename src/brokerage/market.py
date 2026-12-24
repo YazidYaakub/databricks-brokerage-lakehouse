@@ -103,3 +103,31 @@ def _minutes(trades: DataFrame) -> DataFrame:
         F.sum("quantity").alias("quantity"),
         F.count("*").alias("trades"),
     )
+
+
+def compare_with_binance(lake: Lakehouse) -> dict:
+    """Compare every Minute bar with the one Binance published for the same minute."""
+    prices = ("open", "high", "low", "close")
+    f = F.split("value", ",")
+    theirs = (
+        lake.spark.read.text(str(lake.files / "reference" / "bars"))
+        .select(
+            F.regexp_extract("_metadata.file_path", r"([A-Z0-9]+)-1m-", 1).alias("pair"),
+            F.timestamp_micros(f[0].cast("bigint")).alias("minute"),
+            *[f[i].cast("decimal(18,8)").alias(c) for i, c in enumerate(prices, 1)],
+            f[5].cast("decimal(28,8)").alias("quantity"),
+            f[8].cast("bigint").alias("trades"),
+        )
+        .where("trades > 0")
+        .alias("theirs")
+    )
+    ours = lake.table("gold.minute_bars").alias("ours")
+    same = F.lit(True)
+    for c in (*prices, "quantity", "trades"):
+        same &= F.col(f"ours.{c}").eqNullSafe(F.col(f"theirs.{c}"))
+    row = (
+        ours.join(theirs, ["pair", "minute"], "full")
+        .agg(F.count("*").alias("compared"), F.count_if(~same).alias("different"))
+        .first()
+    )
+    return {"compared": row.compared, "different": row.different}

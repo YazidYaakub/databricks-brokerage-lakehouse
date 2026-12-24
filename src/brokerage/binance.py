@@ -1,4 +1,4 @@
-"""Binance's public daily trade files: download, verify, land."""
+"""Binance's public daily files: download, verify, unpack."""
 
 import hashlib
 import io
@@ -8,21 +8,26 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
-PUBLIC_URL = "https://data.binance.vision/data/spot/daily/trades"
+PUBLIC_URL = "https://data.binance.vision/data/spot/daily"
 
 
 class ChecksumMismatch(Exception):
     pass
 
 
-def file_name(pair: str, day: date) -> str:
-    return f"{pair}-trades-{day}"
+def trades_file(pair: str, day: date) -> str:
+    return f"trades/{pair}/{pair}-trades-{day}"
 
 
-def land(base_url: str, pair: str, day: date, folder: Path) -> dict:
-    """Put one day's Market trades in the Landing area, if the file matches its checksum."""
-    name = file_name(pair, day)
-    url = f"{base_url}/{pair}/{name}.zip"
+def bars_file(pair: str, day: date) -> str:
+    """Binance's own one-minute bars, used only to check ours."""
+    return f"klines/{pair}/1m/{pair}-1m-{day}"
+
+
+def fetch(base_url: str, file: str, folder: Path) -> dict:
+    """Unpack one daily file into a folder, if it matches its published checksum."""
+    name = file.rsplit("/", 1)[-1]
+    url = f"{base_url}/{file}.zip"
     data = _read(url)
     published = _read(f"{url}.CHECKSUM").decode().split()[0]
     actual = hashlib.sha256(data).hexdigest()

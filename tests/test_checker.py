@@ -14,6 +14,7 @@ GOOD = {
     "rows": {},
     "market": {
         "repeated_trade_ids": 0,
+        "binance_bars": {"compared": 4, "different": 0},
         "pairs": {
             "BTCUSDT": {"trades": 5, "bar_trades": 5, "quantity": "1.50", "bar_quantity": "1.5"}
         },
@@ -54,6 +55,16 @@ def test_wrong_checksum_fails(results):
 def test_repeated_trade_ids_fail(results):
     results["market"]["repeated_trade_ids"] = 3
     expect(results, "3 Market trades appear more than once")
+
+
+def test_bars_that_differ_from_binances_fail(results):
+    results["market"]["binance_bars"]["different"] = 2
+    expect(results, "2 of 4 Minute bars differ from Binance's own")
+
+
+def test_bars_never_compared_with_binances_fail(results):
+    results["market"]["binance_bars"]["compared"] = 0
+    expect(results, "no Minute bars compared")
 
 
 def test_bars_missing_trades_fail(results):

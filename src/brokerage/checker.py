@@ -32,6 +32,13 @@ def _market(results: dict) -> list[str]:
         problems.append("no Market trades in Silver")
     if market["repeated_trade_ids"]:
         problems.append(f"{market['repeated_trade_ids']} Market trades appear more than once")
+    bars = market["binance_bars"]
+    if not bars["compared"]:
+        problems.append("no Minute bars compared with Binance's own")
+    if bars["different"]:
+        problems.append(
+            f"{bars['different']} of {bars['compared']} Minute bars differ from Binance's own"
+        )
     for pair, m in market["pairs"].items():
         if m["trades"] != m["bar_trades"]:
             problems.append(
