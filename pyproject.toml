@@ -7,6 +7,9 @@ requires-python = ">=3.12,<3.13"
 # Databricks provides Spark and Delta, so the wheel itself needs nothing.
 dependencies = []
 
+[project.scripts]
+brokerage-job = "brokerage.job:main"
+
 [dependency-groups]
 dev = ["pyspark==4.2.1", "delta-spark==4.5.0", "pytest>=9", "ruff>=0.14"]
 

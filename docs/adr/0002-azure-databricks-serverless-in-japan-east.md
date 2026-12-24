@@ -10,3 +10,4 @@ Serverless was chosen over a classic single node because it is not capped by the
 
 - Cost is per use and harder to predict, so a hard budget (USD 30) with an Azure budget alert is set, and a small run is measured before any full one.
 - The workspace is created with Terraform and destroyed between recordings.
+- The Landing area and all tables live in the project's own ADLS Gen2 storage account, which Unity Catalog reaches through a managed identity. The workspace creator could register it without help from a directory administrator.

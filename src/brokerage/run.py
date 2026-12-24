@@ -14,16 +14,20 @@ from brokerage.lakehouse import TABLES, Lakehouse
 
 
 class Run:
+    """Every day can be a separate process: what a batch did is kept in files, not in memory."""
+
     def __init__(self, lake: Lakehouse, pairs: list[str], market_url: str = binance.PUBLIC_URL):
         self.lake, self.pairs, self.market_url = lake, pairs, market_url
-        self.files: list[dict] = []
-        self.batches: list[dict] = []
         lake.create_tables()
 
     def land_market_trades(self, batch_id: str, day: date, pairs: list[str] | None = None) -> None:
         folder = self.lake.landing("market_trades") / batch_id
         for pair in self.pairs if pairs is None else pairs:
-            self.files.append(binance.land(self.market_url, pair, day, folder))
+            landed = binance.fetch(self.market_url, binance.trades_file(pair, day), folder)
+            self._log("landed", f"{batch_id}-{pair}-{day}", landed)
+            # Not a source of the pipeline: results() compares our Minute bars with it.
+            reference = self.lake.files / "reference" / "bars"
+            binance.fetch(self.market_url, binance.bars_file(pair, day), reference)
 
     def process(self, batch_id: str) -> None:
         """Process whatever has landed since the last batch."""
@@ -36,11 +40,20 @@ class Run:
             started = time.monotonic()
             step()
             seconds[name] = round(time.monotonic() - started, 1)
-        self.batches.append({"batch": batch_id, "seconds": seconds})
+        self._log("batches", batch_id, {"batch": batch_id, "seconds": seconds})
 
     def day(self, day: date) -> None:
         self.land_market_trades(str(day), day)
         self.process(str(day))
+
+    def _log(self, kind: str, name: str, entry: dict) -> None:
+        folder = self.lake.files / "log" / kind
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{name}.json").write_text(json.dumps(entry))
+
+    def _logged(self, kind: str) -> list[dict]:
+        paths = sorted((self.lake.files / "log" / kind).glob("*.json"))
+        return [json.loads(p.read_text()) for p in paths]
 
     def results(self) -> dict:
         lake = self.lake
@@ -64,11 +77,12 @@ class Run:
         quarantine = lake.table("silver.quarantine").groupBy("source", "reason").count().collect()
         return {
             "version": checker.VERSION,
-            "files": self.files,
-            "batches": self.batches,
+            "files": self._logged("landed"),
+            "batches": self._logged("batches"),
             "rows": {t: lake.table(t).count() for t in TABLES},
             "market": {
                 "repeated_trade_ids": repeated,
+                "binance_bars": market.compare_with_binance(lake),
                 "pairs": {
                     r.pair: {
                         "trades": r.trades,

@@ -20,24 +20,11 @@ BAD_LINES = (
 )
 
 
-def minute(micros: int) -> datetime:
-    return datetime.fromtimestamp(micros // 60_000_000 * 60, UTC).replace(tzinfo=None)
-
-
 def bars_by_hand(trades_by_pair: dict) -> dict:
-    groups = defaultdict(list)
-    for pair, trades in trades_by_pair.items():
-        for t in trades:
-            groups[pair, minute(t[3])].append(t)
     return {
-        key: (
-            ts[0][1],
-            max(t[1] for t in ts),
-            min(t[1] for t in ts),
-            ts[-1][1],
-            sum(t[2] for t in ts),
-        )
-        for key, ts in groups.items()
+        (pair, datetime.fromtimestamp(start / 1e6, UTC).replace(tzinfo=None)): bar
+        for pair, trades in trades_by_pair.items()
+        for start, bar in generator.minute_bars(trades).items()
     }
 
 
@@ -68,7 +55,7 @@ def replayed(spark, tmp_path_factory):
 
 def bars(lake):
     return {
-        (r.pair, r.minute): (r.open, r.high, r.low, r.close, r.quantity)
+        (r.pair, r.minute): (r.open, r.high, r.low, r.close, r.quantity, r.trades)
         for r in lake.table("gold.minute_bars").collect()
     }
 
@@ -116,8 +103,12 @@ def test_a_file_that_does_not_match_its_checksum_never_lands(tmp_path):
     generator.write_binance_file(
         tmp_path / "binance", "BTCUSDT", day, [(1, Decimal(5), Decimal(1), 1793491200000000)]
     )
-    path = tmp_path / "binance" / "BTCUSDT" / f"BTCUSDT-trades-{day}.zip"
+    path = tmp_path / "binance" / "trades" / "BTCUSDT" / f"BTCUSDT-trades-{day}.zip"
     path.write_bytes(path.read_bytes() + b"x")
     with pytest.raises(binance.ChecksumMismatch):
-        binance.land((tmp_path / "binance").as_uri(), "BTCUSDT", day, tmp_path / "landing")
+        binance.fetch(
+            (tmp_path / "binance").as_uri(),
+            binance.trades_file("BTCUSDT", day),
+            tmp_path / "landing",
+        )
     assert not (tmp_path / "landing").exists()
