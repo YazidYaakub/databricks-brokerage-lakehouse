@@ -2,7 +2,7 @@
 
 The back office of a crypto brokerage, built in PySpark for Azure Databricks. Market trades are real (Binance's public trade files). The brokerage around them is synthetic, because no public data exists for a brokerage's customers or books.
 
-**Work in progress.** Working today: Market trades to Minute bars, through Bronze, Silver and Gold tables, on a local machine and on Azure Databricks; and Accounts, with their full history, from change records that arrive out of order; and Client orders, each filled at the first Market trade after it, with its Slippage; and daily Positions with profit and loss. Next: the Ledger and bank reconciliation.
+**Work in progress.** Every layer works on a local machine: Minute bars, Accounts with their history, Fills with Slippage, daily Positions with profit and loss, a balanced Ledger, and Breaks between it and the bank statement. Next: files that arrive late, then a full Run on Azure Databricks.
 
 ## Try it
 

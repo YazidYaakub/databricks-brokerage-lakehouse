@@ -17,6 +17,7 @@ from brokerage import (
     checker,
     fills,
     generator,
+    ledger,
     market,
     orders,
     positions,
@@ -69,6 +70,7 @@ class Run:
             "orders": lambda: orders.process_client_orders(self.lake, batch_id),
             "fills": lambda: fills.process_fills(self.lake, batch_id),
             "positions": lambda: positions.process_positions(self.lake, batch_id),
+            "ledger": lambda: ledger.process_ledger(self.lake, batch_id),
         }
         seconds = {}
         for name, step in steps.items():
@@ -130,6 +132,7 @@ class Run:
             },
             "fills": fills.check(lake),
             "positions": positions.check(lake),
+            "ledger": ledger.check(lake),
             "truth": truth.compare(lake, self.brokerage / "truth"),
         }
 

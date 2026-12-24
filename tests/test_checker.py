@@ -23,6 +23,10 @@ GOOD = {
               **dict.fromkeys(checker.FILL_FACTS, 0)},
     "positions": {"rows": 7, "days": 1, "negative": 0, "without_a_price": 0,
                   "profit": "2.5", "net_cost": "10", "final_value": "12.50"},
+    "ledger": {"books": {"bank": "100", "customers": "-90", "market": "-10"},
+               "unbalanced_movements": 0, "misbooked_fill_entries": 0,
+               "statement_total": "105.0", "open_break_total": "5",
+               "open_breaks": 1, "closed_breaks": 1},
     "truth": {t: {"compared": 3, "different": 0} for t in checker.TRUTH_TABLES},
 }  # fmt: skip
 
@@ -120,4 +124,20 @@ def test_missing_fill_fails(results):
 )
 def test_wrong_positions_fail(results, fact, value, text):
     results["positions"][fact] = value
+    expect(results, text)
+
+
+@pytest.mark.parametrize(
+    "fact, value, text",
+    [
+        ("unbalanced_movements", 1, "1 cash movements do not balance"),
+        ("misbooked_fill_entries", 2, "2 Ledger entries are missing or extra"),
+        ("open_break_total", "4", "bank and Ledger differ by 5.0, open Breaks explain 4"),
+        ("books", {"bank": "100", "customers": "-91", "market": "-10"}, "adds up to -1"),
+        ("books", {"bank": "100", "customers": "-89", "market": "-11"}, "Positions cost 10"),
+        ("books", {"bank": "100"}, "only"),
+    ],
+)
+def test_wrong_ledger_fails(results, fact, value, text):
+    results["ledger"][fact] = value
     expect(results, text)
