@@ -25,6 +25,16 @@
     <p id="about" role="status">Loading the results…</p>
     <p><a href="https://github.com/YazidYaakub/databricks-brokerage-lakehouse">Code and README on GitHub</a></p>
   </header>
+  <section id="replay" aria-label="Replay of the recorded month" hidden>
+    <div class="now"><div><h2 id="scene"></h2><p id="says"></p></div><button id="play" type="button">Play the month</button></div>
+    <svg id="diagram" role="img" aria-label="Binance trades and brokerage files are copied to Bronze, cleaned and matched in Silver, and turned into positions and a bank check in Gold."></svg>
+    <dl id="counters"></dl>
+    <div class="timeline">
+      <svg id="strip" aria-hidden="true"></svg>
+      <input id="seek" type="range" min="0" value="0" aria-label="Day of the month">
+    </div>
+    <p class="note">Bars show each day's real trades. Drag across them to jump to a day. Step times are the recorded ones, sped up.</p>
+  </section>
   <div id="results" hidden>
     <dl id="headline"></dl>
 
@@ -59,6 +69,7 @@
   </footer>
 </main>
 <div id="tip" role="tooltip" hidden></div>
+<script src="replay.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

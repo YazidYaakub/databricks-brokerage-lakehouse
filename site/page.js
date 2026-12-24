@@ -4,7 +4,7 @@ const number = new Intl.NumberFormat("en-US");
 const show = (v) => (typeof v === "number" ? number.format(v) : v);
 
 function element(tag, attributes = {}, text) {
-  const svg = ["svg", "g", "rect", "path", "line", "text"].includes(tag);
+  const svg = ["svg", "g", "rect", "path", "line", "text", "circle"].includes(tag);
   const e = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
   if (text !== undefined) e.textContent = text;
@@ -41,7 +41,7 @@ const LATE = {
 };
 
 function columns(title, unit, data) {
-  const W = Math.min(720, document.querySelector("main").clientWidth - 40), H = 190, left = 46, bottom = 24, top = 10;
+  const W = Math.min(960, document.querySelector("main").clientWidth - 40), H = 190, left = 46, bottom = 24, top = 10;
   const max = Math.max(...data.map((d) => d.value));
   const magnitude = 10 ** Math.floor(Math.log10(max));
   const step = [1, 2, 5, 10].map((m) => (m * magnitude) / 2).find((s) => max / s <= 4);
@@ -145,5 +145,5 @@ function render(run, about) {
 
 const load = (file) => fetch(file).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${file}: ${r.status}`))));
 Promise.all([load("results/run.json"), load("results/about.json")])
-  .then(([run, about]) => render(run, about))
+  .then(([run, about]) => { render(run, about); if (run.market.batches && run.late) startReplay(run); })
   .catch((e) => { $("about").textContent = `The results could not be loaded (${e.message}).`; });
