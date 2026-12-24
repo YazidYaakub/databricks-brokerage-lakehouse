@@ -187,7 +187,7 @@ function startReplay(run) {
     let title = scene.late ? "The late files arrive" : dayName(b.batch), says;
     if (done) {
       title = "The month is done";
-      says = `${show(run.rows["silver.market_trades"])} real trades processed. Every check below found 0 differences.`;
+      says = `${show(run.rows["silver.market_trades"])} real trades processed. Every check found 0 differences.`;
     } else if (scene.late) {
       says = step < 1 ? `The missing ${run.late.pair} trades and bank statement for ${dayName(run.late.day)} are here.`
         : `Only what ${dayName(run.late.day)} affects is worked out again.`;
