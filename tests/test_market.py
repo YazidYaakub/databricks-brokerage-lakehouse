@@ -46,7 +46,7 @@ def replayed(spark, tmp_path_factory):
         root / "brokerage",
         (root / "binance").as_uri(),
     )
-    synthetic.simulate(DAYS, synthetic.TINY).write(root / "brokerage")
+    synthetic.simulate(DAYS, PAIRS, synthetic.TINY).write(root / "brokerage")
     run.day(DAYS[0])
     run.day(DAYS[1])
     # The first day's file is delivered again along with the third day's.

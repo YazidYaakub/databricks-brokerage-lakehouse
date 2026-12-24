@@ -19,6 +19,16 @@ def process_account_changes(lake: Lakehouse, batch_id: str) -> None:
     _update_history(lake, changes)
 
 
+def changed_since(lake: Lakehouse, batch_id: str) -> DataFrame:
+    """The Accounts a batch brought changes for, with the time of the earliest one."""
+    return (
+        _parse(lake.landed("account_changes", batch_id))
+        .where("reason IS NULL")
+        .groupBy("account_id")
+        .agg(F.min("changed_at").alias("changed_since"))
+    )
+
+
 def _parse(landed: DataFrame) -> DataFrame:
     """Change records in Debezium's shape: c(reate), u(pdate) or d(elete), with the row before
     and after. A delete has no row after."""

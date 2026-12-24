@@ -10,7 +10,18 @@ from pathlib import Path
 
 from pyspark.sql import functions as F
 
-from brokerage import accounts, binance, bronze, checker, generator, market, synthetic, truth
+from brokerage import (
+    accounts,
+    binance,
+    bronze,
+    checker,
+    fills,
+    generator,
+    market,
+    orders,
+    synthetic,
+    truth,
+)
 from brokerage.lakehouse import SOURCES, TABLES, Lakehouse
 
 
@@ -54,6 +65,8 @@ class Run:
             "bronze": load_bronze,
             "market": lambda: market.process_market_trades(self.lake, batch_id),
             "accounts": lambda: accounts.process_account_changes(self.lake, batch_id),
+            "orders": lambda: orders.process_client_orders(self.lake, batch_id),
+            "fills": lambda: fills.process_fills(self.lake, batch_id),
         }
         seconds = {}
         for name, step in steps.items():
@@ -113,6 +126,7 @@ class Run:
                     for r in trades.join(bars, "pair", "full").collect()
                 },
             },
+            "fills": fills.check(lake),
             "truth": truth.compare(lake, self.brokerage / "truth"),
         }
 
@@ -129,14 +143,14 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         spark = local_spark(root / "warehouse")
-        pairs = list(generator.START_PRICES)
+        pairs = ["BTCUSDT", "DOGEUSDT"]
         days = generator.days_from(date(2026, 11, 1), args.days)
         for pair in pairs:
             for day in days:
                 trades = generator.market_trades(pair, day, args.trades)
                 generator.write_binance_file(root / "binance", pair, day, trades)
         lake = Lakehouse(spark, "spark_catalog", root / "files")
-        synthetic.simulate(days, synthetic.TINY).write(root / "brokerage")
+        synthetic.simulate(days, pairs, synthetic.TINY).write(root / "brokerage")
         run = Run(lake, pairs, root / "brokerage", (root / "binance").as_uri())
         for day in days:
             print(f"Processing {day}", flush=True)

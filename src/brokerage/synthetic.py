@@ -6,15 +6,18 @@ real sources have: changes out of order, sent twice, or broken. So the right ans
 
 import itertools
 import json
+import math
 import random
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
-from brokerage.generator import DAY, midnight
+from brokerage.generator import DAY, MINUTE, START_PRICES, midnight
 
+HOUR = 60 * MINUTE
 COUNTRIES = ["MY", "SG", "ID", "TH", "JP", "AU"]
 
 
@@ -24,10 +27,11 @@ class Size:
     opened: int  # per day
     updated: int  # per day
     closed: int  # per day
+    orders: int  # per day
 
 
-FULL = Size(accounts=20_000, opened=200, updated=1_000, closed=100)
-TINY = Size(accounts=30, opened=4, updated=10, closed=3)
+FULL = Size(accounts=20_000, opened=200, updated=1_000, closed=100, orders=50_000)
+TINY = Size(accounts=30, opened=4, updated=10, closed=3, orders=60)
 
 
 @dataclass
@@ -51,10 +55,12 @@ class Brokerage:
             _write_lines(root / "truth" / f"{table}.jsonl", map(json.dumps, rows))
 
 
-def simulate(days: list[date], size: Size, seed: int = 1) -> Brokerage:
+def simulate(days: list[date], pairs: list[str], size: Size, seed: int = 1) -> Brokerage:
     brokerage = Brokerage()
     changes = _account_changes(days, size, random.Random(f"{seed}-accounts"))
     _deliver_account_changes(brokerage, days, changes, random.Random(f"{seed}-delivery"))
+    orders = _client_orders(days, pairs, size, changes, random.Random(f"{seed}-orders"))
+    _deliver_client_orders(brokerage, days, orders, random.Random(f"{seed}-order-delivery"))
     return brokerage
 
 
@@ -151,6 +157,136 @@ def _deliver_account_changes(
                 {**state, "valid_from_us": change["source"]["ts_us"], "valid_to_us": following}
             )
         brokerage.truth["accounts"].append(state)
+
+
+def _client_orders(
+    days: list[date], pairs: list[str], size: Size, changes: list[dict], rng: random.Random
+) -> list[dict]:
+    """Every valid order, in the order placed. An Account sells only what it has bought, and
+    sells everything in the last hour before it closes."""
+    opened, closing = {}, {}
+    for change in changes:
+        if change["op"] == "c":
+            opened[change["after"]["account_id"]] = change["source"]["ts_us"]
+        elif change["op"] == "d":
+            closing[change["before"]["account_id"]] = change["source"]["ts_us"]
+
+    events = [(at - rng.randint(1, HOUR), account, None) for account, at in closing.items()]
+    ids = list(opened)
+    for day in days:
+        for _ in range(size.orders):
+            events.append((midnight(day) + rng.randrange(DAY), rng.choice(ids), rng.choice(pairs)))
+        # Just before midnight, so some must wait for the next day's Market trades.
+        events += [(midnight(day) + DAY - rng.randint(1, 50), rng.choice(ids), p) for p in pairs]
+    events.sort(key=lambda e: e[0])
+
+    held: dict[str, dict[str, Decimal]] = defaultdict(dict)
+    orders = []
+
+    def place(at: int, account: str, pair: str, side: str, quantity: Decimal) -> None:
+        orders.append(
+            {
+                "order_id": f"O{len(orders) + 1:08d}",
+                "account_id": account,
+                "pair": pair,
+                "side": side,
+                "quantity": f"{quantity:f}",
+                "placed_at_us": at,
+            }
+        )
+
+    for at, account, pair in events:
+        if pair is None:
+            for held_pair, quantity in held.pop(account, {}).items():
+                place(max(at, opened[account]), account, held_pair, "SELL", quantity)
+            continue
+        if at < opened[account] or at >= closing.get(account, math.inf) - HOUR:
+            continue
+        holding = held[account].get(pair)
+        if holding and rng.random() < 0.5:
+            quantity = holding if rng.random() < 0.3 else _round(holding * rng.randint(1, 9) / 10)
+            side, left = "SELL", holding - quantity
+        else:
+            quantity = _round(rng.randint(20, 2000) / START_PRICES[pair])
+            side, left = "BUY", (holding or 0) + quantity
+        place(at, account, pair, side, quantity)
+        if left:
+            held[account][pair] = left
+        else:
+            held[account].pop(pair)
+    return orders
+
+
+def _deliver_client_orders(
+    brokerage: Brokerage, days: list[date], orders: list[dict], rng: random.Random
+) -> None:
+    files = brokerage.files["client_orders"]
+    batches = [str(d) for d in days]
+    last = len(batches) - 1
+    for order in orders:
+        day = min(last, max(0, (order["placed_at_us"] - midnight(days[0])) // DAY))
+        if rng.random() < 0.02:
+            day = min(last, day + 1)
+        line = json.dumps(order)
+        files[batches[day]].append(line)
+        if rng.random() < 0.02:
+            files[batches[min(last, day + rng.randint(0, 1))]].append(line)
+        brokerage.truth["client_orders"].append(order)
+
+    closed = [r for r in brokerage.truth["accounts"] if r["deleted"]]
+    closed_at = {
+        r["account_id"]: r["valid_from_us"]
+        for r in brokerage.truth["account_history"]
+        if r["deleted"]
+    }
+    template = {"pair": orders[0]["pair"], "side": "BUY", "quantity": "1"}
+    for i, (day, batch) in enumerate(zip(days, batches, strict=True)):
+        noon = midnight(day) + DAY // 2
+        bad = {
+            "malformed": [
+                '{"order_id": "X',
+                json.dumps({**template, "order_id": f"M{i}", "account_id": "A000001"}),
+            ],
+            "not_positive": [
+                json.dumps(
+                    {
+                        **template,
+                        "order_id": f"N{i}",
+                        "account_id": "A000001",
+                        "quantity": "0",
+                        "placed_at_us": noon,
+                    }
+                )
+            ],
+            "unknown_account": [
+                json.dumps(
+                    {**template, "order_id": f"U{i}", "account_id": "B000001", "placed_at_us": noon}
+                )
+            ],
+            # One moment after closing. The closing itself may arrive only a day later.
+            "closed_account": [
+                json.dumps(
+                    {
+                        **template,
+                        "order_id": f"C{r['account_id']}",
+                        "account_id": r["account_id"],
+                        "placed_at_us": closed_at[r["account_id"]] + 1,
+                    }
+                )
+                for r in closed
+                if 0 <= closed_at[r["account_id"]] - midnight(day) < DAY - 1
+            ],
+        }
+        for reason, lines in bad.items():
+            files[batch] += lines
+            if lines:
+                brokerage.quarantined["client_orders", reason] += len(lines)
+        rng.shuffle(files[batch])
+
+
+def _round(quantity: Decimal) -> Decimal:
+    """To five decimals, and never zero."""
+    return max(quantity.quantize(Decimal("0.00001")), Decimal("0.00001"))
 
 
 def _write_lines(path: Path, lines: Iterable[str]) -> None:

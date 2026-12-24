@@ -27,7 +27,7 @@ def main() -> None:
     brokerage = args.files / "brokerage"
     if args.task == "generate":
         days = [date.fromisoformat(d) for d in args.days]
-        synthetic.simulate(days, synthetic.FULL).write(brokerage)
+        synthetic.simulate(days, args.pairs.split(","), synthetic.FULL).write(brokerage)
         return
 
     spark = SparkSession.builder.getOrCreate()

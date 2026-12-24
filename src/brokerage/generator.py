@@ -12,7 +12,19 @@ from brokerage.binance import bars_file, trades_file
 MINUTE = 60_000_000  # microseconds, like Binance's times
 DAY = 24 * 60 * MINUTE
 
-START_PRICES = {"BTCUSDT": Decimal("60000"), "DOGEUSDT": Decimal("0.075")}
+# Roughly what each pair cost at the start of November 2026.
+START_PRICES = {
+    "BTCUSDT": Decimal("77500"),
+    "ETHUSDT": Decimal("2250"),
+    "SOLUSDT": Decimal("95"),
+    "XRPUSDT": Decimal("1.25"),
+    "BNBUSDT": Decimal("700"),
+    "DOGEUSDT": Decimal("0.075"),
+    "ADAUSDT": Decimal("0.19"),
+    "AVAXUSDT": Decimal("8.6"),
+    "LINKUSDT": Decimal("11.7"),
+    "SUIUSDT": Decimal("0.9"),
+}
 
 
 def market_trades(pair: str, day: date, count: int, seed: int = 1) -> list[tuple]:
@@ -20,7 +32,7 @@ def market_trades(pair: str, day: date, count: int, seed: int = 1) -> list[tuple
     rng = random.Random(f"{seed}-{pair}-{day}")
     start = midnight(day)
     times = sorted(rng.randrange(DAY) for _ in range(count))
-    first_id = day.toordinal() * 1_000_000
+    first_id = day.toordinal() * count  # no gaps between days, like Binance
     tick = START_PRICES[pair] / 10_000
     price = START_PRICES[pair]
     trades = []

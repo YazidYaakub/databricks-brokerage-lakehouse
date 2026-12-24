@@ -10,12 +10,13 @@ BRONZE = """
     value STRING, source_file STRING, batch_id STRING, loaded_at TIMESTAMP
 """
 
-SOURCES = ("market_trades", "account_changes")
+SOURCES = ("market_trades", "account_changes", "client_orders")
 
 # table -> (columns, partition column)
 TABLES = {
     "bronze.market_trades": (BRONZE, "batch_id"),
     "bronze.account_changes": (BRONZE, "batch_id"),
+    "bronze.client_orders": (BRONZE, "batch_id"),
     "silver.market_trades": (
         """
         pair STRING, trade_id BIGINT, price DECIMAL(18,8), quantity DECIMAL(18,8),
@@ -49,6 +50,24 @@ TABLES = {
         """,
         None,
     ),
+    # `rejected` says why an order was not accepted. It can change when Account changes arrive.
+    "silver.client_orders": (
+        """
+        order_id STRING, account_id STRING, pair STRING, side STRING, quantity DECIMAL(18,8),
+        placed_at TIMESTAMP, placed_date DATE, rejected STRING,
+        value STRING, source_file STRING, batch_id STRING
+        """,
+        None,
+    ),
+    "silver.fills": (
+        """
+        order_id STRING, account_id STRING, pair STRING, side STRING, quantity DECIMAL(18,8),
+        placed_at TIMESTAMP, trade_id BIGINT, price DECIMAL(18,8), filled_at TIMESTAMP,
+        fill_date DATE, reference_trade_id BIGINT, reference_price DECIMAL(18,8),
+        reference_at TIMESTAMP, slippage_bps DECIMAL(18,4)
+        """,
+        None,
+    ),
     "silver.quarantine": (
         "source STRING, reason STRING, value STRING, source_file STRING, batch_id STRING",
         None,
@@ -60,6 +79,16 @@ TABLES = {
         """,
         None,
     ),
+}
+
+
+# Gold tables that only pick columns from Silver, so there is nothing to keep in step.
+VIEWS = {
+    "gold.slippage": """
+        SELECT order_id, account_id, pair, side, quantity, placed_at, filled_at, fill_date,
+               price, reference_price, slippage_bps
+        FROM {silver}.fills
+    """,
 }
 
 
@@ -95,6 +124,9 @@ class Lakehouse:
                 f"CREATE TABLE IF NOT EXISTS {self.name(table)} ({columns}) "
                 f"USING DELTA {partitioned}"
             )
+        for view, query in VIEWS.items():
+            query = query.format(silver=f"{self.catalog}.{self.prefix}silver")
+            self.spark.sql(f"CREATE OR REPLACE VIEW {self.name(view)} AS {query}")
 
     def replace(self, table: str, rows: DataFrame, where: str) -> None:
         """Swap the rows matching `where` for new ones in one step, so a rerun changes nothing."""
