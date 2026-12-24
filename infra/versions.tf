@@ -13,7 +13,12 @@ terraform {
 }
 
 provider "azurerm" {
-  features {}
+  features {
+    databricks_workspace {
+      # Without this, Azure keeps the workspace's managed resource group and its storage.
+      force_delete = true
+    }
+  }
   subscription_id = var.subscription_id
 }
 
