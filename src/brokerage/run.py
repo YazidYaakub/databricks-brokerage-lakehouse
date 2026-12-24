@@ -135,6 +135,7 @@ class Run:
             .where("count > 1")
             .count()
         )
+        by_batch = lake.table("bronze.market_trades").groupBy("batch_id").count().collect()
         return {
             "version": checker.VERSION,
             "files": self._logged("landed"),
@@ -142,6 +143,7 @@ class Run:
             "rows": {t: lake.table(t).count() for t in TABLES},
             "market": {
                 "repeated_trade_ids": repeated,
+                "batches": {r.batch_id: r["count"] for r in by_batch},
                 "binance_bars": market.compare_with_binance(lake),
                 "pairs": {
                     r.pair: {

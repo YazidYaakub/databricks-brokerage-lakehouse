@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databricks brokerage lakehouse: results</title>
+<meta name="description" content="Results of a recorded Run: real Binance trades and a synthetic brokerage, processed day by day in PySpark on Azure Databricks.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Databricks brokerage lakehouse</h1>
+    <p class="lede">The back office of a crypto brokerage, built in PySpark on Azure Databricks. The market trades are real and come from Binance. The brokerage around them is synthetic, so its correct answers are known.</p>
+    <p id="about" role="status">Loading the results…</p>
+    <p><a href="https://github.com/YazidYaakub/databricks-brokerage-lakehouse">Code and README on GitHub</a></p>
+  </header>
+  <div id="results" hidden>
+    <dl id="headline"></dl>
+
+    <section>
+      <h2>Checks</h2>
+      <p>Each of these is compared, row by row, with an answer the pipeline did not produce. If any row differed, this page would not be published.</p>
+      <div class="scroll"><table id="checks"><thead><tr><th>Compared</th><th>With</th><th class="n">Rows</th><th class="n">Different</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>A late delivery</h2>
+      <p id="late-text"></p>
+      <div class="scroll"><table id="late"><thead><tr><th></th><th class="n">Before</th><th class="n">After</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Day by day</h2>
+      <p>Each day reads only the files that are new.</p>
+      <div id="charts"></div>
+      <details><summary>Show the numbers as a table</summary>
+        <div class="scroll"><table id="days"><thead><tr><th>Batch</th><th class="n">Market trades</th><th class="n">Seconds</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Tables</h2>
+      <div class="scroll"><table id="tables"><thead><tr><th>Layer</th><th>Table</th><th class="n">Rows</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+  <footer>
+    <p>Market data: <a href="https://github.com/binance/binance-public-data">Binance public data</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The Accounts, orders and payments are made up.</p>
+  </footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="page.js"></script>
+</body>
+</html>

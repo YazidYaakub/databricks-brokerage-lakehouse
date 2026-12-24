@@ -1,17 +1,57 @@
 # Databricks brokerage lakehouse
 
-The back office of a crypto brokerage, built in PySpark for Azure Databricks. Market trades are real (Binance's public trade files). The brokerage around them is synthetic, because no public data exists for a brokerage's customers or books.
+The back office of a crypto brokerage, built in plain PySpark on Azure Databricks. The market trades are real: Binance's public trade files. The brokerage around them is synthetic, because no public data exists for a brokerage's customers or books.
 
-**Work in progress.** Every layer works on a local machine: Minute bars, Accounts with their history, Fills with Slippage, daily Positions with profit and loss, a balanced Ledger, and Breaks between it and the bank statement. Files that arrive late correct the days they belong to. Next: a full Run on Azure Databricks.
+**[See the results of a recorded Run](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/)**
+
+This is a demo project, not something that has run in production.
+
+## What it does
+
+A Run replays the days of a month one at a time, as a daily job would. Each day's files land, and only those files are read.
+
+```mermaid
+flowchart LR
+  B[Binance trade files] --> L[Landing area]
+  G[Synthetic brokerage:<br>accounts, orders,<br>payments, bank statement] --> L
+  L -->|Auto Loader| BR[Bronze<br>every record as it landed]
+  BR --> S[Silver<br>cleaned and matched]
+  BR -->|bad records, with a reason| Q[Quarantine]
+  S --> GO[Gold]
+  GO --- M[Minute bars]
+  GO --- P[Daily positions,<br>profit and loss]
+  GO --- SL[Slippage per fill]
+  GO --- K[Differences from<br>the bank statement]
+```
+
+| Problem in the source data | What the pipeline does |
+|---|---|
+| Account changes arrive out of order, days late or twice | Applies them by sequence number with a `MERGE`, and slots late ones into the account's history |
+| An old change arrives for a deleted account | The account stays deleted |
+| An order must be matched to the first market trade after it, among millions, with one pair holding about 40% of them | Sends the orders to the trades and compares them minute by minute, so the trades are never shuffled |
+| The bank statement and the ledger disagree | Lists each difference with its type and amount, and closes it when the missing record arrives |
+| A whole day of trades and a bank statement arrive after later days were processed | Rebuilds only what that day affects |
+| Records are broken, repeated or refer to unknown accounts | Repeats count once; the rest go to quarantine with a reason |
+
+## How it is checked
+
+A checker reads the results of every Run, and the results page is only published if it passes.
+
+- **Minute bars** must equal the ones Binance publishes for the same minutes.
+- **Fills** must be the first possible trade. Binance numbers its trades without gaps, so the trade before an order and the trade that fills it must be neighbours.
+- **Everything synthetic** is compared row by row with a file of correct answers that the generator writes.
+- **The books** must add up to zero, and agree with what the positions cost and with the bank statement.
 
 ## Try it
 
 You need [uv](https://docs.astral.sh/uv/) and Java 17 or 21. No cloud account.
 
 ```sh
-make test      # the pipeline on local Spark, with made-up data
-make tiny-run  # three made-up days, one at a time, then the checker
+make test      # the pipeline on local Spark, with made-up data (a few minutes)
+make tiny-run  # three made-up days and a late delivery, then the checker
 ```
+
+The only part these cannot cover is Auto Loader, which exists only on Databricks. Locally, Spark's own file stream takes its place, and all code after it is the same.
 
 ## Run it on Azure Databricks
 
@@ -19,14 +59,21 @@ This costs money: Databricks bills serverless compute while a job runs. You need
 
 ```sh
 make deploy    # workspace, storage, Unity Catalog, the job, and a budget alert
-make run       # two real days, 10 Trading pairs, about 11 million Market trades
+make run       # three real days, 10 trading pairs, 17 million trades
 make destroy   # removes everything
 ```
 
 The budget only sends alerts; it does not stop spending. The job has timeouts.
 
+## Choices and simplifications
+
+- **Plain PySpark instead of Lakeflow Declarative Pipelines.** Databricks' managed framework would do the incremental loading and change handling in far fewer lines, and is the better choice when a team wants less code to maintain. Here the point is to show that code.
+- One USDT is treated as one US dollar.
+- Orders are filled completely, with no fees.
+- When a late file corrects a fill, its ledger entries are replaced. Real books would add reversing entries.
+
 ## Data
 
-Market trades come from [Binance's public data](https://github.com/binance/binance-public-data), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The raw files are not stored in this repo. The tests use made-up trades in the same format.
+Market trades come from [Binance's public data](https://github.com/binance/binance-public-data), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The raw files are not stored in this repo. The code is under the [MIT licence](LICENSE).
 
 Terms are defined in the [glossary](GLOSSARY.md).

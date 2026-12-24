@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light dark;
+  --page: #ffffff; --ink: #191919; --soft: #5c5c5c; --rule: #e2e2e2; --bar: #257de0; --bar-on: #1a5cab;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #191919; --ink: #efefef; --soft: #a6a6a6; --rule: #363636; --bar: #338ced; --bar-on: #7db7f5; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .75rem; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin: 3rem 0 .5rem; }
+h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+p { margin: 0 0 .75rem; max-width: 40rem; }
+.lede { font-size: 1.1rem; }
+#about, footer { color: var(--soft); }
+footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.25rem; margin: 2rem 0 0; }
+dt { color: var(--soft); font-size: .9rem; }
+dd { margin: 0; font-size: 1.5rem; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-top: .75rem; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .75rem .45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--soft); font-weight: 500; }
+.n { text-align: right; padding-right: 0; padding-left: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--soft); font-size: 12px; }
+svg line { stroke: var(--rule); }
+.bar { fill: var(--bar); }
+.hit { fill: transparent; outline: none; }
+.hit:hover + .bar, .hit:focus-visible + .bar { fill: var(--bar-on); }
+details { margin-top: 1rem; }
+summary { cursor: pointer; }
+#tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--page); font-size: .85rem; padding: .3rem .55rem; border-radius: 4px; white-space: nowrap; }
