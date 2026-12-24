@@ -1,0 +1,105 @@
+"""Market trades: Bronze to Silver, then Minute bars."""
+
+from pyspark.sql import DataFrame
+from pyspark.sql import functions as F
+
+from brokerage.lakehouse import Lakehouse, sql_list
+
+FILE_NAME = r"([A-Z0-9]+)-trades-(\d{4}-\d{2}-\d{2})"
+
+
+def process_market_trades(lake: Lakehouse, batch_id: str) -> None:
+    landed = lake.table("bronze.market_trades").where(F.col("batch_id") == batch_id)
+    affected = (
+        landed.select("source_file")
+        .distinct()
+        .select(
+            F.regexp_extract("source_file", FILE_NAME, 1).alias("pair"),
+            F.regexp_extract("source_file", FILE_NAME, 2).alias("day"),
+        )
+        .collect()
+    )
+    if not affected:
+        return
+    pairs, days = sql_list(r.pair for r in affected), sql_list(r.day for r in affected)
+
+    parsed = _parse(landed)
+    lake.replace(
+        "silver.quarantine",
+        parsed.where("reason IS NOT NULL").withColumn("source", F.lit("market_trades")),
+        f"source = 'market_trades' AND batch_id = '{batch_id}'",
+    )
+
+    parsed.where("reason IS NULL").dropDuplicates(["pair", "trade_id"]).createOrReplaceTempView(
+        "new_market_trades"
+    )
+    # The dates are written out so that only their partitions are read.
+    lake.spark.sql(f"""
+        MERGE INTO {lake.name("silver.market_trades")} t
+        USING new_market_trades s
+        ON t.trade_date IN ({days}) AND t.trade_date = s.trade_date
+           AND t.pair = s.pair AND t.trade_id = s.trade_id
+        WHEN NOT MATCHED THEN INSERT
+            (pair, trade_id, price, quantity, traded_at, trade_date, buyer_is_maker, batch_id)
+            VALUES (s.pair, s.trade_id, s.price, s.quantity, s.traded_at, s.trade_date,
+                    s.buyer_is_maker, s.batch_id)
+    """)
+
+    where = f"trade_date IN ({days}) AND pair IN ({pairs})"
+    lake.replace(
+        "silver.trade_minutes", _minutes(lake.table("silver.market_trades").where(where)), where
+    )
+    bars = lake.table("silver.trade_minutes").where(where)
+    lake.replace(
+        "gold.minute_bars",
+        bars.withColumns({"open": F.col("first_trade.price"), "close": F.col("last_trade.price")}),
+        where,
+    )
+
+
+def _parse(landed: DataFrame) -> DataFrame:
+    """Binance's columns: id, price, quantity, quote quantity, time in microseconds,
+    buyer is maker, best match. There is no header."""
+    f = F.split("value", ",")
+    return (
+        landed.withColumns(
+            {
+                "pair": F.regexp_extract("source_file", FILE_NAME, 1),
+                "file_date": F.regexp_extract("source_file", FILE_NAME, 2).cast("date"),
+                "trade_id": F.get(f, F.lit(0)).try_cast("bigint"),
+                "price": F.get(f, F.lit(1)).try_cast("decimal(18,8)"),
+                "quantity": F.get(f, F.lit(2)).try_cast("decimal(18,8)"),
+                "traded_at": F.timestamp_micros(F.get(f, F.lit(4)).try_cast("bigint")),
+                "buyer_is_maker": F.get(f, F.lit(5)).try_cast("boolean"),
+            }
+        )
+        .withColumn("trade_date", F.to_date("traded_at"))
+        .withColumn(
+            "reason",
+            F.when(
+                (F.size(f) != 7)
+                | F.col("trade_id").isNull()
+                | F.col("price").isNull()
+                | F.col("quantity").isNull()
+                | F.col("traded_at").isNull()
+                | F.col("buyer_is_maker").isNull(),
+                "malformed",
+            )
+            .when((F.col("price") <= 0) | (F.col("quantity") <= 0), "not_positive")
+            .when(F.col("trade_date") != F.col("file_date"), "outside_file_day"),
+        )
+    )
+
+
+def _minutes(trades: DataFrame) -> DataFrame:
+    trade = F.struct("traded_at", "trade_id", "price")
+    return trades.groupBy(
+        "pair", "trade_date", F.date_trunc("minute", "traded_at").alias("minute")
+    ).agg(
+        F.min(trade).alias("first_trade"),
+        F.max(trade).alias("last_trade"),
+        F.max("price").alias("high"),
+        F.min("price").alias("low"),
+        F.sum("quantity").alias("quantity"),
+        F.count("*").alias("trades"),
+    )
