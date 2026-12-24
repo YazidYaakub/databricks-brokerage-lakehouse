@@ -111,6 +111,14 @@ The budget only sends alerts; it does not stop spending. The job has timeouts.
 
 ## Data
 
-Market trades come from [Binance's public data](https://github.com/binance/binance-public-data), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The raw files are not stored in this repo. The code is under the [MIT licence](LICENSE).
+**[Download the full dataset](https://github.com/YazidYaakub/databricks-brokerage-lakehouse/releases/tag/dataset-2026-11)** of the recorded Run (2.3 GB). It is a release, not part of the repo, so cloning stays quick.
+
+| File | What it is | Licence |
+|---|---|---|
+| `binance-trades-<PAIR>.tar` | Real market trades, one file per trading pair, 30 daily zips in each | CC BY-NC-SA 4.0 |
+| `binance-minute-bars.tar` | Binance's own minute bars, used only to check the results | CC BY-NC-SA 4.0 |
+| `brokerage-synthetic.tar.gz` | Made-up account changes, client orders, ledger entries and bank statements, with the correct answers in `truth/` | MIT |
+
+The market data comes from [Binance's public data](https://github.com/binance/binance-public-data), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): share it with credit, not for commercial use, under the same licence. This project is not affiliated with Binance. The code is under the [MIT licence](LICENSE).
 
 Terms are defined in the [glossary](GLOSSARY.md).

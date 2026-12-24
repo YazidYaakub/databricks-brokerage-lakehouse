@@ -1,0 +1,36 @@
+name: Publish the dataset
+
+# Rebuilds the recorded Run's input files, checks them, and attaches them to a release.
+# Started by hand. It fails if the release already exists.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build, check and publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Build and check
+        run: uv run --no-dev python scripts/export_dataset.py
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          The input files of the [recorded Run](https://yazidyaakub.github.io/databricks-brokerage-lakehouse/): November 2026, 10 trading pairs, 278 million real trades. The trade files have the same checksums as the ones the Run used, and the brokerage files have the same record counts.
+
+          - `binance-trades-<PAIR>.tar`: 30 daily zips of real trades, unchanged from Binance. Columns: trade ID, price, quantity, quote quantity, time (microseconds), buyer was maker, best match. No header row.
+          - `binance-minute-bars.tar`: Binance's own one-minute bars, used only to check the results.
+          - `brokerage-synthetic.tar.gz`: made-up data in JSON Lines. `sources/` is what the pipeline reads, `truth/` holds the correct answers.
+
+          **Licences.** The Binance files come from [Binance's public data](https://github.com/binance/binance-public-data) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): share with credit, not for commercial use, under the same licence. The synthetic files are under this repo's MIT licence. Not affiliated with Binance.
+          NOTES
+          gh release create dataset-2026-11 out/dataset/*.tar out/dataset/*.tar.gz --target "$GITHUB_SHA" --title "Dataset: November 2026" --notes-file notes.md
