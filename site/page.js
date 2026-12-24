@@ -97,7 +97,7 @@ function render(run, about) {
     ["Client orders filled", show(run.fills.filled)],
     ["Job time", duration(about.job_seconds)],
   ];
-  if (about.cost_usd) headline.push(["Azure cost", `$${about.cost_usd.toFixed(2)}`]);
+  if (about.cost_usd) headline.push(["Azure cost, all test runs included", `$${about.cost_usd.toFixed(2)}`]);
   for (const [name, value] of headline) {
     const group = element("div");
     group.append(element("dt", {}, name), element("dd", {}, value));
